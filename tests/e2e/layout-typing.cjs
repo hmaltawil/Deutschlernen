@@ -61,7 +61,7 @@ function measure() {
         await page.keyboard.press('Enter');
         await page.waitForSelector('.feedback');
         await page.waitForTimeout(380);
-        await page.click('.next-bar button');
+        await page.click('.next-bar .primary');
       }
       await page.click('button[aria-label="Quit round"]');
       await page.waitForSelector('.hero');
@@ -80,7 +80,7 @@ function measure() {
       await page.keyboard.press('Enter');
       await page.waitForSelector('.feedback');
       await page.waitForTimeout(380);
-      await page.click('.next-bar button');
+      await page.click('.next-bar .primary');
     }
     ok(new Set(widths).size === 1, `${width}px: same-size box for every word (${widths.join(', ')} px)`);
     await page.waitForSelector('.blank-input');

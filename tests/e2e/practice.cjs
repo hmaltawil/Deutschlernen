@@ -41,7 +41,7 @@ const ok = (c, m) => (console.log(`${c ? 'PASS' : 'FAIL'}  ${m}`), c || failed++
   };
   const next = async () => {
     await page.waitForTimeout(380);
-    await page.click('.next-bar button');
+    await page.click('.next-bar .primary');
   };
   const toggle = async (id, on) => {
     await page.goto(U + '#/settings');
