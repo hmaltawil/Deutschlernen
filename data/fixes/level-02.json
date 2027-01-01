@@ -1,0 +1,955 @@
+{
+ "2203987": {
+  "was": "Wer hat gesprochen?",
+  "also": [
+   "geredet"
+  ]
+ },
+ "1560949": {
+  "was": "Es ist alles vorbei.",
+  "also": [
+   "vorüber"
+  ]
+ },
+ "795446": {
+  "was": "Ich werde es bezahlen.",
+  "also": [
+   "zahlen"
+  ]
+ },
+ "12605205": {
+  "was": "Wann hast du Zeit dazu?",
+  "also": [
+   "dafür"
+  ]
+ },
+ "1688253": {
+  "was": "Ich habe keine Zeit dafür.",
+  "also": [
+   "dazu"
+  ]
+ },
+ "1757774": {
+  "was": "Ich bin nicht bereit.",
+  "also": [
+   "fertig"
+  ]
+ },
+ "4197998": {
+  "was": "Ich denke, ich kann das machen.",
+  "also": [
+   "glaube"
+  ]
+ },
+ "948387": {
+  "was": "Ich bin noch nicht fertig.",
+  "also": [
+   "bereit",
+   "soweit"
+  ]
+ },
+ "1846309": {
+  "was": "Sagen Sie das nicht noch mal!",
+  "also": [
+   "einmal"
+  ]
+ },
+ "10003144": {
+  "was": "Ich möchte es nie wieder tun.",
+  "also": [
+   "will"
+  ]
+ },
+ "6644799": {
+  "was": "Hier lebt niemand.",
+  "also": [
+   "wohnt"
+  ]
+ },
+ "12424547": {
+  "was": "Ich finde, jeder sollte helfen.",
+  "also": [
+   "denke",
+   "glaube",
+   "meine"
+  ]
+ },
+ "3306004": {
+  "was": "Ist das dein Fahrrad?",
+  "also": [
+   "Rad"
+  ]
+ },
+ "7339585": {
+  "was": "Ich war nicht die einzige da.",
+  "de": "Ich war nicht die Einzige da."
+ },
+ "6644114": {
+  "was": "Ich möchte es noch einmal machen.",
+  "also": [
+   "mal"
+  ]
+ },
+ "2461580": {
+  "was": "Sie sprechen überhaupt nicht.",
+  "also": [
+   "gar"
+  ]
+ },
+ "2203989": {
+  "was": "Tom hat gesprochen.",
+  "also": [
+   "geredet"
+  ]
+ },
+ "1314607": {
+  "was": "Sie ist gerade nicht zu Hause.",
+  "also": [
+   "momentan",
+   "jetzt",
+   "derzeit"
+  ]
+ },
+ "7354420": {
+  "was": "Ich habe es einfach getan.",
+  "also": [
+   "gemacht"
+  ]
+ },
+ "647702": {
+  "was": "Das ist mir egal.",
+  "also": [
+   "gleich"
+  ]
+ },
+ "8299465": {
+  "was": "Mehr als das kann ich nicht tun.",
+  "also": [
+   "machen"
+  ]
+ },
+ "2453546": {
+  "was": "Tom spricht auch Französisch.",
+  "also": [
+   "kann"
+  ]
+ },
+ "4941582": {
+  "was": "Tun Sie mir den Gefallen.",
+  "en": "Do me the favor."
+ },
+ "1222765": {
+  "was": "Das geht vorbei.",
+  "also": [
+   "vorüber"
+  ]
+ },
+ "6643361": {
+  "was": "Keiner liebt dich.",
+  "also": [
+   "Niemand"
+  ]
+ },
+ "2120818": {
+  "was": "Ich muss das noch einmal machen.",
+  "also": [
+   "mal"
+  ]
+ },
+ "3481860": {
+  "was": "Darum liebe ich dich.",
+  "also": [
+   "Deshalb",
+   "Deswegen",
+   "Daher"
+  ]
+ },
+ "6643142": {
+  "was": "Sag das nicht noch einmal.",
+  "en": "Don't say that again."
+ },
+ "1172": {
+  "was": "Ich werde das Auto nehmen.",
+  "en": "I'm going to take the car."
+ },
+ "2736139": {
+  "was": "Ich bin sofort da.",
+  "also": [
+   "gleich"
+  ]
+ },
+ "899774": {
+  "was": "Wer lebt in diesem Haus?",
+  "also": [
+   "wohnt"
+  ]
+ },
+ "2201818": {
+  "was": "Möchten Sie hier essen?",
+  "en": "Would you like to eat here?",
+  "also": [
+   "Wollen"
+  ]
+ },
+ "7590390": {
+  "was": "Wo wohnt ihr wirklich?",
+  "also": [
+   "lebt"
+  ]
+ },
+ "7705669": {
+  "was": "Du bist wohl nicht von hier.",
+  "en": "You're probably not from around here.",
+  "also": [
+   "wahrscheinlich",
+   "vermutlich"
+  ]
+ },
+ "1383454": {
+  "was": "Was bedeutet USB?",
+  "also": [
+   "heißt"
+  ]
+ },
+ "6644512": {
+  "was": "Ich denke, Tom geht es gut.",
+  "also": [
+   "glaube"
+  ]
+ },
+ "1703062": {
+  "was": "Es ist dann so weit.",
+  "en": "Then it will be time."
+ },
+ "10103412": {
+  "was": "Ich werde es selbst tun müssen.",
+  "also": [
+   "selber"
+  ]
+ },
+ "3109317": {
+  "was": "Es ist niemand zu Hause.",
+  "also": [
+   "keiner"
+  ]
+ },
+ "677922": {
+  "was": "Ich bin draußen.",
+  "en": "I'm outside."
+ },
+ "1774023": {
+  "was": "Keiner glaubt mir.",
+  "also": [
+   "Niemand"
+  ]
+ },
+ "578186": {
+  "was": "Das Fahrrad gehört mir.",
+  "also": [
+   "Rad"
+  ]
+ },
+ "4009903": {
+  "was": "Tom machte alles für Mary.",
+  "also": [
+   "tat"
+  ]
+ },
+ "6641805": {
+  "was": "Warum machst du das hier?",
+  "also": [
+   "tust"
+  ]
+ },
+ "2884600": {
+  "was": "Es ist Ihre Wohnung.",
+  "en": "It's your apartment."
+ },
+ "7592512": {
+  "was": "Ich habe es Tom gerade gesagt.",
+  "also": [
+   "eben",
+   "soeben"
+  ]
+ },
+ "5089862": {
+  "was": "Genau das sagen sie immer.",
+  "en": "That's exactly what they always say."
+ },
+ "3752642": {
+  "was": "Eines weiß ich: dass ich nichts weiß.",
+  "also": [
+   "Eins"
+  ]
+ },
+ "416029": {
+  "was": "Er sah den Himmel.",
+  "en": "He saw the sky."
+ },
+ "3610920": {
+  "was": "Sie haben es wirklich getan.",
+  "also": [
+   "gemacht"
+  ]
+ },
+ "11491579": {
+  "was": "Früher war das einfach so.",
+  "also": [
+   "Damals"
+  ]
+ },
+ "7354417": {
+  "was": "Ich habe es gerade getan.",
+  "also": [
+   "gemacht"
+  ]
+ },
+ "6615464": {
+  "was": "Tom ging alleine.",
+  "also": [
+   "allein"
+  ]
+ },
+ "784324": {
+  "was": "Das passiert jeden Tag.",
+  "also": [
+   "geschieht"
+  ]
+ },
+ "3434515": {
+  "was": "Die Polizei ist hier.",
+  "en": "The police are here."
+ },
+ "1729728": {
+  "was": "Das hat mir keiner gesagt.",
+  "also": [
+   "niemand"
+  ]
+ },
+ "2527657": {
+  "was": "Ich habe jemanden gesehen.",
+  "also": [
+   "jemand"
+  ]
+ },
+ "616074": {
+  "was": "Man lernt nie aus.",
+  "en": "You're never done learning."
+ },
+ "2731043": {
+  "was": "Machst du das oft?",
+  "also": [
+   "Tust"
+  ]
+ },
+ "3608665": {
+  "was": "Sonst war niemand da.",
+  "en": "Nobody else was there."
+ },
+ "1702087": {
+  "was": "Ich muss heute nicht zur Arbeit.",
+  "en": "I don't have to go to work today."
+ },
+ "531811": {
+  "was": "Keiner spricht mit mir.",
+  "also": [
+   "Niemand"
+  ]
+ },
+ "444476": {
+  "was": "Du hast völlig recht.",
+  "also": [
+   "vollkommen",
+   "absolut",
+   "total",
+   "ganz"
+  ]
+ },
+ "6644101": {
+  "was": "Ich möchte mehr über dich wissen.",
+  "en": "I want to know more about you."
+ },
+ "867940": {
+  "was": "Nicht in meinem Garten.",
+  "en": "Not in my garden."
+ },
+ "3411497": {
+  "was": "Möchten Sie welche?",
+  "also": [
+   "Wollen"
+  ]
+ },
+ "6641640": {
+  "was": "Was genau willst du wissen?",
+  "en": "What exactly do you want to know?"
+ },
+ "6738666": {
+  "was": "Machen Sie sich keine Gedanken.",
+  "also": [
+   "Sorgen"
+  ]
+ },
+ "1777725": {
+  "was": "Warum denkst du das?",
+  "also": [
+   "glaubst"
+  ]
+ },
+ "8328756": {
+  "was": "Welches Auto ist dir?",
+  "retire": "Swiss dialect, not standard German"
+ },
+ "2938800": {
+  "was": "Weißt du etwas darüber?",
+  "also": [
+   "davon"
+  ]
+ },
+ "2927467": {
+  "was": "Ich werde es wieder versuchen.",
+  "also": [
+   "probieren"
+  ]
+ },
+ "1938062": {
+  "was": "Tom ist gern allein.",
+  "also": [
+   "gerne"
+  ]
+ },
+ "718839": {
+  "was": "Ich habe gerade nicht viel Zeit.",
+  "also": [
+   "jetzt",
+   "momentan",
+   "derzeit"
+  ]
+ },
+ "2054752": {
+  "was": "Tom ging zum Tisch.",
+  "en": "Tom walked over to the table."
+ },
+ "450015": {
+  "was": "Was bedeutet das?",
+  "also": [
+   "heißt"
+  ]
+ },
+ "2583094": {
+  "was": "Sie können das Buch lesen.",
+  "en": "You can read the book."
+ },
+ "1973801": {
+  "was": "Ich kann jetzt nicht reden.",
+  "also": [
+   "sprechen"
+  ]
+ },
+ "3421304": {
+  "was": "Wie lange wird das brauchen?",
+  "also": [
+   "dauern"
+  ]
+ },
+ "915716": {
+  "was": "Kannst du das noch einmal sagen?",
+  "also": [
+   "Könntest"
+  ]
+ },
+ "375503": {
+  "was": "Er lebt allein.",
+  "also": [
+   "wohnt"
+  ]
+ },
+ "8411303": {
+  "was": "Sie wissen es wahrscheinlich.",
+  "also": [
+   "vermutlich",
+   "wohl"
+  ]
+ },
+ "4695434": {
+  "was": "Das ist nicht meines.",
+  "also": [
+   "meins"
+  ]
+ },
+ "3851252": {
+  "was": "Willst du die Stelle?",
+  "also": [
+   "Arbeit"
+  ]
+ },
+ "12781763": {
+  "was": "Das haben einige getan.",
+  "en": "Some people did that."
+ },
+ "947973": {
+  "was": "Lass mich allein gehen.",
+  "also": [
+   "alleine"
+  ]
+ },
+ "5085891": {
+  "was": "Tom konnte nicht reden.",
+  "also": [
+   "sprechen"
+  ]
+ },
+ "6644813": {
+  "was": "Hier hat niemand ein Auto.",
+  "also": [
+   "keiner"
+  ]
+ },
+ "12183103": {
+  "was": "Hast du das je gemacht?",
+  "also": [
+   "jemals"
+  ]
+ },
+ "403823": {
+  "was": "Ich brauche jemanden.",
+  "also": [
+   "jemand"
+  ]
+ },
+ "7782809": {
+  "was": "Tom tat dies oft.",
+  "also": [
+   "machte"
+  ]
+ },
+ "6004107": {
+  "was": "Aber wie sollen wir das machen?",
+  "also": [
+   "können"
+  ]
+ },
+ "1272371": {
+  "was": "Dies ist mein Zimmer.",
+  "also": [
+   "Das"
+  ]
+ },
+ "1250241": {
+  "was": "Niemand weiß das besser als wir.",
+  "also": [
+   "Keiner"
+  ]
+ },
+ "2145592": {
+  "was": "Ist es so etwas wie meines?",
+  "also": [
+   "meins"
+  ]
+ },
+ "8227517": {
+  "was": "Alles schien wie immer.",
+  "en": "Everything seemed the same as always."
+ },
+ "2991045": {
+  "was": "Wer hat es Tom erzählt?",
+  "also": [
+   "gesagt"
+  ]
+ },
+ "8098800": {
+  "was": "Ich sehe jemanden.",
+  "also": [
+   "jemand"
+  ]
+ },
+ "5166918": {
+  "was": "Ich habe so etwas oft gesehen.",
+  "also": [
+   "häufig"
+  ]
+ },
+ "465571": {
+  "was": "Dies ist mein Auto.",
+  "also": [
+   "Das"
+  ]
+ },
+ "2588838": {
+  "was": "Ich glaube, Tom ist schon da.",
+  "also": [
+   "denke"
+  ]
+ },
+ "5707178": {
+  "was": "Nun verstehen wir.",
+  "also": [
+   "Jetzt"
+  ]
+ },
+ "606257": {
+  "was": "Willst du reich werden?",
+  "en": "Do you want to get rich?"
+ },
+ "453935": {
+  "was": "Alles ist bereit.",
+  "also": [
+   "fertig"
+  ]
+ },
+ "518341": {
+  "was": "Es ist mir egal.",
+  "also": [
+   "gleich"
+  ]
+ },
+ "7645141": {
+  "was": "Wie lange waren Sie weg?",
+  "also": [
+   "fort"
+  ]
+ },
+ "454773": {
+  "was": "Wohnt ihr hier?",
+  "also": [
+   "Lebt"
+  ]
+ },
+ "2157339": {
+  "was": "Das ist allein dein Problem!",
+  "en": "That's your problem alone!"
+ },
+ "1550068": {
+  "was": "Das Leben ist nicht leicht.",
+  "also": [
+   "einfach"
+  ]
+ },
+ "3421429": {
+  "was": "Sie wohnen dort.",
+  "also": [
+   "leben"
+  ]
+ },
+ "1343604": {
+  "was": "Versucht es selbst.",
+  "also": [
+   "Probiert"
+  ]
+ },
+ "7523364": {
+  "was": "Ich will diese Stelle.",
+  "also": [
+   "Arbeit"
+  ]
+ },
+ "782051": {
+  "was": "Ich brauche einen Arzt.",
+  "en": "I need a doctor."
+ },
+ "1600405": {
+  "was": "Mach dich bereit!",
+  "en": "Get ready."
+ },
+ "2884573": {
+  "was": "Wie wird es gemacht?",
+  "also": [
+   "hergestellt"
+  ]
+ },
+ "1819260": {
+  "was": "Tom scheint glücklich.",
+  "also": [
+   "wirkt"
+  ]
+ },
+ "5442765": {
+  "was": "Wir haben darüber gesprochen.",
+  "also": [
+   "geredet"
+  ]
+ },
+ "2830146": {
+  "was": "Versucht es doch!",
+  "also": [
+   "Probiert"
+  ]
+ },
+ "1314803": {
+  "was": "Tom ging zum Arzt.",
+  "en": "Tom went to the doctor."
+ },
+ "452515": {
+  "was": "Ich gehe schlafen.",
+  "en": "I'm going to sleep."
+ },
+ "1824621": {
+  "was": "Möchten Sie ihn?",
+  "also": [
+   "Wollen"
+  ]
+ },
+ "2179811": {
+  "was": "Ich sah jemanden.",
+  "also": [
+   "jemand"
+  ]
+ },
+ "6644501": {
+  "was": "Ich denke, Tom mag Maria.",
+  "also": [
+   "glaube"
+  ]
+ },
+ "736247": {
+  "was": "Wann wirst du zurück kommen?",
+  "de": "Wann wirst du zurückkommen?"
+ },
+ "6611234": {
+  "was": "Wer lebt hier?",
+  "also": [
+   "wohnt"
+  ]
+ },
+ "6641239": {
+  "was": "Wir machen das nicht noch einmal.",
+  "also": [
+   "mal"
+  ]
+ },
+ "939505": {
+  "was": "Lass mich eines sagen.",
+  "also": [
+   "eins"
+  ]
+ },
+ "3405780": {
+  "was": "Was wollt ihr machen?",
+  "also": [
+   "möchtet"
+  ]
+ },
+ "2830116": {
+  "was": "Sollen wir lieber gehen?",
+  "en": "Would it be better if we left?"
+ },
+ "4125705": {
+  "was": "Gehen Sie gern zur Arbeit?",
+  "also": [
+   "gerne"
+  ]
+ },
+ "8333042": {
+  "was": "Tom weiß das bereits.",
+  "also": [
+   "schon"
+  ]
+ },
+ "1851609": {
+  "was": "Bleiben Sie da stehen!",
+  "en": "Stay right there!"
+ },
+ "12454135": {
+  "was": "Sprechen Sie je französisch?",
+  "also": [
+   "jemals"
+  ]
+ },
+ "7908323": {
+  "was": "Was ist dein Problem, Tom?",
+  "en": "What's your problem, Tom?"
+ },
+ "2325666": {
+  "was": "Tom sah jemanden.",
+  "also": [
+   "jemand"
+  ]
+ },
+ "6307351": {
+  "was": "Ihr habt bestimmt recht.",
+  "also": [
+   "sicher",
+   "sicherlich"
+  ]
+ },
+ "12391235": {
+  "was": "Es ist schon Winter.",
+  "also": [
+   "bereits"
+  ]
+ },
+ "2535313": {
+  "was": "Es war nicht meines.",
+  "also": [
+   "meins"
+  ]
+ },
+ "8227532": {
+  "was": "Kannst du bitte Kaffee machen?",
+  "en": "Can you make some coffee, please?"
+ },
+ "508533": {
+  "was": "Sag niemals „nie“!",
+  "also": [
+   "nie"
+  ]
+ },
+ "1002796": {
+  "was": "Alles was ich habe, sind Bücher.",
+  "de": "Alles, was ich habe, sind Bücher."
+ },
+ "6645033": {
+  "was": "Es ist nicht, wie du denkst.",
+  "also": [
+   "glaubst"
+  ]
+ },
+ "884537": {
+  "was": "Sie lebt allein.",
+  "also": [
+   "wohnt"
+  ]
+ },
+ "481481": {
+  "was": "Ich werde dies kaufen.",
+  "also": [
+   "das"
+  ]
+ },
+ "6644140": {
+  "was": "Ich möchte darüber nichts wissen.",
+  "also": [
+   "davon"
+  ]
+ },
+ "3702095": {
+  "was": "Ich hatte keine Zeit dazu.",
+  "also": [
+   "dafür"
+  ]
+ },
+ "6644612": {
+  "was": "Ich denke, er wird kommen.",
+  "also": [
+   "glaube"
+  ]
+ },
+ "782617": {
+  "was": "Glaubst du das?",
+  "also": [
+   "Denkst"
+  ]
+ },
+ "3290186": {
+  "was": "Was weißt du darüber?",
+  "also": [
+   "davon"
+  ]
+ },
+ "1309239": {
+  "was": "Wohnen Sie hier?",
+  "also": [
+   "Leben"
+  ]
+ },
+ "2115996": {
+  "was": "Darf ich das mal sehen?",
+  "also": [
+   "Kann"
+  ]
+ },
+ "2112754": {
+  "was": "Mir doch egal.",
+  "en": "I don't care."
+ },
+ "4185310": {
+  "was": "Warum darf ich nicht gehen?",
+  "also": [
+   "kann"
+  ]
+ },
+ "2263341": {
+  "was": "Ich kann gar kein Französisch.",
+  "also": [
+   "überhaupt"
+  ]
+ },
+ "7456475": {
+  "was": "Ich habe es nicht versucht.",
+  "also": [
+   "probiert"
+  ]
+ },
+ "3753522": {
+  "was": "Ich bin bei Tom gewesen.",
+  "en": "I've been to Tom's."
+ },
+ "899780": {
+  "was": "Das ist ein neues Buch.",
+  "en": "That's a new book."
+ },
+ "7451642": {
+  "was": "Ich bin mir fast sicher.",
+  "also": [
+   "beinahe",
+   "nahezu"
+  ]
+ },
+ "2203953": {
+  "was": "Tom versucht es.",
+  "also": [
+   "probiert"
+  ]
+ },
+ "3491230": {
+  "was": "Soll das geschehen?",
+  "also": [
+   "passieren"
+  ]
+ },
+ "1702084": {
+  "was": "Ich muss heute nicht arbeiten.",
+  "en": "I don't have to work today."
+ },
+ "1127399": {
+  "was": "Ich bin fertig zu gehen.",
+  "retire": "poor German (it should be \"bereit\")"
+ },
+ "1707373": {
+  "was": "Dies ist ein Hund.",
+  "also": [
+   "Das"
+  ]
+ },
+ "4948813": {
+  "was": "Keine versteht mich.",
+  "en": "None of the women understand me."
+ },
+ "2970831": {
+  "was": "Was bedeutet das hier?",
+  "also": [
+   "heißt"
+  ]
+ },
+ "1764368": {
+  "was": "Sie trinken Wasser.",
+  "en": "They drink water."
+ },
+ "2115998": {
+  "was": "Möchtest du Kinder haben?",
+  "also": [
+   "Willst"
+  ]
+ },
+ "8352116": {
+  "was": "Ich mache das nicht gut.",
+  "also": [
+   "tue"
+  ]
+ },
+ "1343408": {
+  "was": "Sie wohnt bei ihm.",
+  "also": [
+   "lebt"
+  ]
+ }
+}

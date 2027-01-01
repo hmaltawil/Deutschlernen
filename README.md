@@ -4,7 +4,7 @@
 
 A cloze-sentence trainer for German. You learn words by filling the gap in real sentences, most common words first. It has spaced repetition, natural audio, points, daily goals and streaks.
 
-- **32,672 sentences** in 30 levels covering ~22,700 words (down to frequency rank ~25,000). Levels get harder in two ways at once: rarer missing words, and longer sentences (up to 22 words) with more complex grammar (clauses, Konjunktiv, passive, …).
+- **31,842 sentences** in 30 levels covering ~21,900 words (down to frequency rank ~25,000). Levels get harder in two ways at once: rarer missing words, and longer sentences (up to 22 words) with more complex grammar (clauses, Konjunktiv, passive, …).
 - **Four ways to answer:** multiple choice (4 pts), typing (8 pts), listening (10 pts) or dictation — hear the sentence and write all of it (12 pts). A streak of correct answers adds up to +50%.
 - **Word info after each answer:** the missing word's base form, der/die/das and plural, verb forms, what form it is and its English meaning, from Wiktionary (can be turned off).
 - **Lists:** star sentences as favourites, and practise "Often missed" sentences (wrong at least twice, until 75%).

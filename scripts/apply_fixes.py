@@ -71,6 +71,7 @@ def main():
         done += len(fixes)
     manifest["total"] = sum(lv["count"] for lv in manifest["levels"])
     manifest["audio"] = sum(lv["audio"] for lv in manifest["levels"])
+    manifest["words"] = len({it["a"].lower() for lv in manifest["levels"] for it in json.loads((DECK / lv["file"]).read_text("utf-8"))})
     if retired:
         manifest["retired"] = sorted(retired)
     mf.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), "utf-8")

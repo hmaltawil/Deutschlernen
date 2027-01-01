@@ -1,0 +1,542 @@
+{
+ "3158598": {
+  "was": "Glücklicherweise habe ich es rechtzeitig zum Unterricht geschafft.",
+  "also": [
+   "Zum Glück"
+  ]
+ },
+ "10088042": {
+  "was": "Tom steht nahezu unter Schock.",
+  "also": [
+   "fast",
+   "beinahe"
+  ]
+ },
+ "5322022": {
+  "was": "Im Juli ist es üblicherweise heiß.",
+  "also": [
+   "gewöhnlich",
+   "normalerweise",
+   "meistens"
+  ]
+ },
+ "12427851": {
+  "was": "Du scheinst als einziger unzufrieden zu sein.",
+  "de": "Du scheinst als Einziger unzufrieden zu sein."
+ },
+ "4941755": {
+  "was": "Fang noch mal von vorne an.",
+  "also": [
+   "Fange"
+  ]
+ },
+ "579268": {
+  "was": "Mutti kaufte mir eine schöne Puppe.",
+  "also": [
+   "Mama"
+  ]
+ },
+ "1370581": {
+  "was": "Johann spielte Gitarre und sein Freund sang.",
+  "en": "Johann played guitar and his friend sang."
+ },
+ "2759114": {
+  "was": "Ich möchte mich nochmals bei dir bedanken.",
+  "also": [
+   "noch einmal",
+   "nochmal"
+  ]
+ },
+ "1934664": {
+  "was": "Ich zweifel an allem, selbst an meinen Zweifeln.",
+  "de": "Ich zweifle an allem, selbst an meinen Zweifeln."
+ },
+ "6972194": {
+  "was": "Fahr an die Seite und lass mich raus!",
+  "also": [
+   "Fahre"
+  ]
+ },
+ "753357": {
+  "was": "Tom ist auf der Suche nach einer Arbeitsstelle.",
+  "also": [
+   "Arbeit",
+   "Stelle"
+  ]
+ },
+ "13931473": {
+  "was": "Farben sind in jeder Sprache verschieden.",
+  "also": [
+   "unterschiedlich",
+   "anders"
+  ]
+ },
+ "3437701": {
+  "was": "Das ist so und so eine blöde Idee.",
+  "also": [
+   "dumme",
+   "doofe"
+  ]
+ },
+ "980579": {
+  "was": "Das Auto stieß mit dem LKW zusammen.",
+  "also": [
+   "Lastwagen",
+   "Laster"
+  ]
+ },
+ "9981134": {
+  "was": "Tom ist ein ziemlich schlauer Kerl.",
+  "also": [
+   "kluger"
+  ]
+ },
+ "2263921": {
+  "was": "Dieses und jenes sind zwei unterschiedliche Geschichten.",
+  "also": [
+   "verschiedene"
+  ]
+ },
+ "2369682": {
+  "was": "Er ist vielmehr reich als arm.",
+  "also": [
+   "eher"
+  ]
+ },
+ "8244971": {
+  "was": "Momentan ist das alles, was ich sagen kann.",
+  "also": [
+   "Derzeit",
+   "Zurzeit"
+  ]
+ },
+ "4683520": {
+  "was": "Leg den Besen auf den Tisch.",
+  "en": "Put the broom on the table."
+ },
+ "12584981": {
+  "was": "Hast du gehört, was ich benötige?",
+  "also": [
+   "brauche"
+  ]
+ },
+ "2581185": {
+  "was": "Ich glaube, wir haben genügend Nahrungsmittel.",
+  "also": [
+   "Lebensmittel"
+  ]
+ },
+ "13311829": {
+  "was": "Sie ist attraktiv, aber sie redet zuviel.",
+  "de": "Sie ist attraktiv, aber sie redet zu viel."
+ },
+ "6947396": {
+  "was": "Diesen ganzen Lärm kann ich nicht vertragen.",
+  "also": [
+   "ertragen",
+   "aushalten"
+  ]
+ },
+ "951567": {
+  "was": "Es ist erstaunlich, wie wenig sie von der Welt weiß.",
+  "also": [
+   "überraschend"
+  ]
+ },
+ "1103272": {
+  "was": "Er ging dort anstelle seines Vaters hin.",
+  "also": [
+   "statt",
+   "anstatt"
+  ]
+ },
+ "5511578": {
+  "was": "Ich übersetze nicht; drum bin ich nicht.",
+  "also": [
+   "deshalb",
+   "darum"
+  ]
+ },
+ "4941748": {
+  "was": "Fang an zu rennen.",
+  "also": [
+   "Fange"
+  ]
+ },
+ "1217690": {
+  "was": "Tom weiß nicht, was Mary nervt.",
+  "also": [
+   "stört"
+  ]
+ },
+ "11363943": {
+  "was": "Hast du dich im Spiegel angeschaut?",
+  "also": [
+   "angesehen"
+  ]
+ },
+ "2757958": {
+  "was": "Du trägst dieselben Sachen wir gestern.",
+  "de": "Du trägst dieselben Sachen wie gestern."
+ },
+ "10052557": {
+  "was": "Wann hast du das letztemal dein Zimmer aufgeräumt?",
+  "de": "Wann hast du das letzte Mal dein Zimmer aufgeräumt?",
+  "en": "When was the last time you cleaned your room?"
+ },
+ "12407816": {
+  "was": "Ich weiß, dass dies merkwürdig ist.",
+  "also": [
+   "seltsam",
+   "komisch",
+   "eigenartig"
+  ]
+ },
+ "13258839": {
+  "was": "So einen Quatsch hätte ich nicht gesagt.",
+  "also": [
+   "Unsinn",
+   "Blödsinn",
+   "Mist"
+  ]
+ },
+ "8958961": {
+  "was": "Wir werden diesen Angriff gewinnen.",
+  "en": "We're going to win this attack."
+ },
+ "13755370": {
+  "was": "Was unterscheidet einen Menschen von einer KI?",
+  "en": "What distinguishes a human from an AI?"
+ },
+ "4941760": {
+  "was": "Fang an zu zählen.",
+  "also": [
+   "Fange"
+  ]
+ },
+ "6934992": {
+  "was": "Die Brücke wurde vor zwei Jahren errichtet.",
+  "also": [
+   "gebaut",
+   "erbaut"
+  ]
+ },
+ "6173078": {
+  "was": "Er war wild wie ein Bär.",
+  "en": "He was as wild as a bear."
+ },
+ "1169832": {
+  "was": "Hast du das Buch mittlerweile zu Ende gelesen?",
+  "also": [
+   "inzwischen"
+  ]
+ },
+ "13359749": {
+  "was": "Der Fahrstuhl ist auf dem Weg nach unten.",
+  "also": [
+   "Aufzug",
+   "Lift"
+  ]
+ },
+ "7329627": {
+  "was": "Tom und Mary meinten sie suchen nach dir.",
+  "de": "Tom und Mary meinten, sie suchen nach dir.",
+  "also": [
+   "sagten"
+  ]
+ },
+ "3234027": {
+  "was": "Versuchst du gerade, witzig zu sein?",
+  "also": [
+   "lustig",
+   "komisch"
+  ]
+ },
+ "1940916": {
+  "was": "Tom ist ob der Neuigkeiten höchst überrascht.",
+  "also": [
+   "sehr",
+   "äußerst"
+  ]
+ },
+ "3868186": {
+  "was": "Verzeihung, was kosten diese hier?",
+  "also": [
+   "Entschuldigung"
+  ]
+ },
+ "12164298": {
+  "was": "Sagt Tom, wo die Bücherei ist.",
+  "also": [
+   "Bibliothek"
+  ]
+ },
+ "2458702": {
+  "was": "Mir ist gerade wirklich zum Heulen zumute.",
+  "also": [
+   "Weinen"
+  ]
+ },
+ "4741259": {
+  "was": "Komm und besuche mich, wann immer du Zeit hast.",
+  "also": [
+   "besuch"
+  ]
+ },
+ "2884619": {
+  "was": "Diese Uhr ist wesentlich teurer als jene.",
+  "also": [
+   "viel",
+   "deutlich",
+   "weit"
+  ]
+ },
+ "1735286": {
+  "was": "Sie dürfen gerne Vorschläge äußern.",
+  "also": [
+   "machen"
+  ]
+ },
+ "1816337": {
+  "was": "Mit der Dummheit kämpfen Götter selbst vergebens.",
+  "also": [
+   "vergeblich"
+  ]
+ },
+ "783185": {
+  "was": "Es regnete den ganzen Tag lang heftig.",
+  "also": [
+   "stark"
+  ]
+ },
+ "8816013": {
+  "was": "Es ist mir wurst, wer gewinnt.",
+  "also": [
+   "egal"
+  ]
+ },
+ "8345019": {
+  "was": "Ich zahle gern Steuern.",
+  "also": [
+   "bezahle"
+  ]
+ },
+ "4275117": {
+  "was": "Tom studiert Philosophie an der Uni.",
+  "also": [
+   "Universität"
+  ]
+ },
+ "10727312": {
+  "was": "Tom war zu allem zu besoffen.",
+  "also": [
+   "betrunken"
+  ]
+ },
+ "584140": {
+  "was": "Der Regen hat soeben aufgehört. Wir können anfangen.",
+  "also": [
+   "gerade",
+   "eben"
+  ]
+ },
+ "757008": {
+  "was": "Ich erkläre dir die Sache nachher.",
+  "also": [
+   "später"
+  ]
+ },
+ "605328": {
+  "was": "Ken kletterte vom Baum herab.",
+  "also": [
+   "herunter",
+   "runter"
+  ]
+ },
+ "1653870": {
+  "was": "Das Abendessen wird neun Uhr dreißig serviert.",
+  "de": "Das Abendessen wird um neun Uhr dreißig serviert."
+ },
+ "13875382": {
+  "was": "Ich mag sie ohnehin nicht besonders leiden.",
+  "also": [
+   "sowieso"
+  ]
+ },
+ "8801728": {
+  "was": "Der Fahrstuhl ist außer Betrieb.",
+  "also": [
+   "Aufzug",
+   "Lift"
+  ]
+ },
+ "4236225": {
+  "was": "Schalte mal CNN ein!",
+  "also": [
+   "Schalt"
+  ]
+ },
+ "3383607": {
+  "was": "Wir können noch mal von vorn beginnen.",
+  "also": [
+   "vorne"
+  ]
+ },
+ "725992": {
+  "was": "Er ist ein kluger Junge, ganz gewiss.",
+  "also": [
+   "schlauer",
+   "intelligenter"
+  ]
+ },
+ "10193366": {
+  "was": "Je mehr man weiß, umso weniger weiß man.",
+  "also": [
+   "desto"
+  ]
+ },
+ "1777706": {
+  "was": "Verlass dich auf deinen Bauch!",
+  "also": [
+   "Verlasse"
+  ]
+ },
+ "12087716": {
+  "was": "Das Kaninchen läuft im Garten umher.",
+  "also": [
+   "herum"
+  ]
+ },
+ "730997": {
+  "was": "Es tut mir leid dir so viel Kummer zu machen.",
+  "de": "Es tut mir leid, dir so viel Kummer zu machen."
+ },
+ "3074158": {
+  "was": "Tom merkte, dass Maria müde war.",
+  "also": [
+   "bemerkte"
+  ]
+ },
+ "2554479": {
+  "was": "Tom hat sich nahezu noch nie verspätet.",
+  "en": "Tom has almost never been late.",
+  "also": [
+   "fast",
+   "beinahe"
+  ]
+ },
+ "2153643": {
+  "was": "Es ist reine Glückssache.",
+  "also": [
+   "pure"
+  ]
+ },
+ "3464368": {
+  "was": "Wir haben ihn unverzüglich ins Krankenhaus gebracht.",
+  "also": [
+   "sofort",
+   "umgehend"
+  ]
+ },
+ "8982599": {
+  "was": "Brauch ich eine Krawatte?",
+  "also": [
+   "Brauche"
+  ]
+ },
+ "13748644": {
+  "was": "Such die Adresse auf der Website!",
+  "also": [
+   "Suche"
+  ]
+ },
+ "6197149": {
+  "was": "Tom schenkte Maria zum Geburtstag einen Schal.",
+  "en": "Tom gave Mary a scarf for her birthday."
+ },
+ "10740741": {
+  "was": "Ich hab keins von diesen Büchern gelesen.",
+  "also": [
+   "keines"
+  ]
+ },
+ "2198777": {
+  "was": "Du hältst dich wohl für witzig, wie?",
+  "also": [
+   "lustig",
+   "komisch"
+  ]
+ },
+ "8336133": {
+  "was": "Ich zahle meine Steuern.",
+  "also": [
+   "bezahle"
+  ]
+ },
+ "365393": {
+  "was": "Sie versuchte vergeblich, nicht zu weinen.",
+  "also": [
+   "vergebens"
+  ]
+ },
+ "5210964": {
+  "was": "Der Hund des Nachbarn bellt dauernd.",
+  "also": [
+   "ständig",
+   "immer"
+  ]
+ },
+ "11432348": {
+  "was": "Such sie, denn sie hat ihn ermordet!",
+  "also": [
+   "Suche"
+  ]
+ },
+ "12901498": {
+  "was": "Der Prinz ward an jenem Tage König.",
+  "retire": "outdated form (today: wurde)"
+ },
+ "13044658": {
+  "was": "Tom merkte gar nicht, wie spät es schon war.",
+  "also": [
+   "bemerkte"
+  ]
+ },
+ "12351717": {
+  "was": "Ich schreibe ausschließlich in meiner Muttersprache.",
+  "also": [
+   "nur"
+  ]
+ },
+ "2777731": {
+  "was": "Wartet, das zahle ich.",
+  "also": [
+   "bezahle"
+  ]
+ },
+ "1360941": {
+  "was": "Wir melden uns gelegentlich bei ihr.",
+  "also": [
+   "manchmal",
+   "ab und zu"
+  ]
+ },
+ "6931566": {
+  "was": "Tom hat seinen Sohn ohne Abendbrot schlafen geschickt.",
+  "also": [
+   "Abendessen"
+  ]
+ },
+ "3014330": {
+  "was": "Vergangene Nacht habe ich gar nicht geschlafen.",
+  "also": [
+   "Letzte"
+  ]
+ },
+ "2128871": {
+  "was": "Hör auf zu reden und fang an zu arbeiten!",
+  "also": [
+   "fange"
+  ]
+ }
+}

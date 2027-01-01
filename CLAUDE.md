@@ -108,9 +108,10 @@ Not in git (rebuildable): `data/raw/` (Tatoeba exports, Wiktionary extract), `da
    meaning (it could be right too). Words without word info keep the first-pass options.
 7. `apply_fixes.py` (after `fetch_audio.py`, before `build_choices.py`) applies the reviewed corrections in
    `data/fixes/`: better translations, punctuation, `also` (other words that are just as right in the gap) and
-   retired sentences. Never reword a sentence that has a recording (the script stops).
+   retired sentences. Never reword a sentence that has a recording (the script stops). All 30 levels were read in
+   Jan 2027, so levels now have 958–1,089 sentences.
 
-Result: 32,672 sentences, 22,685 words, 6,148 with native audio (mostly in early levels — Tatoeba
+Result: 31,842 sentences (830 retired after reading all levels), 21,900 words, 6,132 with native audio (mostly in early levels — Tatoeba
 recordings are short everyday sentences; later levels mostly use the neural voice).
 
 Item format: `{id, de, c:[start,end], a, en, d:[3], r, au?:[audioId, speaker, "BY"|"BY-NC"], ap?:[offset,length], also?:[words]}`.

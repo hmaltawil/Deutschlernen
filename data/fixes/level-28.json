@@ -1,0 +1,4040 @@
+{
+ "6090719": {
+  "was": "Der Arzt verordnete Tom strikte Bettruhe. Er sollte sich richtig erholen.",
+  "also": [
+   "verschrieb"
+  ],
+  "en": "The doctor prescribed strict bed rest for Tom. He was to have a proper rest."
+ },
+ "12308884": {
+  "was": "Sie ist heimtückisch, wie eine Schlange.",
+  "also": [
+   "hinterlistig",
+   "hinterhältig"
+  ],
+  "en": "She is sly, like a snake."
+ },
+ "636765": {
+  "was": "Du brauchst mich doch wohl nicht so zappeln lassen. Warum sagst du es mir nicht geradeheraus?",
+  "de": "Du brauchst mich doch wohl nicht so zappeln zu lassen. Warum sagst du es mir nicht geradeheraus?"
+ },
+ "6965576": {
+  "was": "Tom weiß, dass es mir egal ist, ob er mitkommt oder nicht.",
+  "en": "Tom knows that I don't care whether he comes along or not."
+ },
+ "11308464": {
+  "was": "Machen wir ein halbes Stündchen Kaffeepause!",
+  "en": "Let's take a coffee break for half an hour!"
+ },
+ "3966017": {
+  "was": "Das ist die beste Investition, die ich je getätigt habe.",
+  "also": [
+   "gemacht"
+  ]
+ },
+ "3647974": {
+  "was": "Alter Zank wird leicht erneut.",
+  "retire": "unnatural German"
+ },
+ "3870741": {
+  "was": "Manche sagen, dass jede Stunde Schlafes vor Mitternacht so viel wert ist wie zwei danach.",
+  "also": [
+   "Schlafs",
+   "Schlaf"
+  ],
+  "en": "Some say that every hour of sleep before midnight is worth as much as two after it."
+ },
+ "9005689": {
+  "was": "Dieses Medikament muss man sich vom Arzt verschreiben lassen; sonst darf es der Apotheker nicht herausgeben.",
+  "also": [
+   "ausgeben",
+   "aushändigen"
+  ]
+ },
+ "6145231": {
+  "was": "Die Straße ist so überfüllt, dass wir wahrscheinlich nicht zur verabredeten Zeit ankommen werden.",
+  "also": [
+   "vereinbarten"
+  ],
+  "en": "The road is so crowded that we probably won't arrive at the agreed time."
+ },
+ "4822076": {
+  "was": "Sie ernteten Dutzende Birnen.",
+  "also": [
+   "pflückten"
+  ]
+ },
+ "3402043": {
+  "was": "Das ist nur eine nervige kleine Angewohnheit, die ich habe.",
+  "also": [
+   "lästige"
+  ]
+ },
+ "6332639": {
+  "was": "Am Ende einer Reise steht die Begegnung Liebender.",
+  "retire": "unnatural German"
+ },
+ "8636801": {
+  "was": "Der Schäfer und sein Hund bewachen eine Schafherde auf der Weide.",
+  "en": "The shepherd and his dog are guarding a flock of sheep in the meadow."
+ },
+ "7729332": {
+  "was": "Der Terminus „Brexit“ bezeichnet den Rückzug Großbritanniens aus der Europäischen Union.",
+  "also": [
+   "Begriff",
+   "Ausdruck"
+  ],
+  "en": "The term \"Brexit\" refers to the withdrawal of Great Britain from the European Union."
+ },
+ "8805374": {
+  "was": "Aus dem Diagramm lässt sich eine stetige Verbesserung des Umsatzes in den letzten Monaten ableiten.",
+  "also": [
+   "kontinuierliche"
+  ],
+  "en": "The chart shows a steady improvement in sales over the past few months."
+ },
+ "12598148": {
+  "was": "Die Schule versuchte, das Ganze zu vertuschen.",
+  "en": "The school was trying to cover the whole thing up."
+ },
+ "3549640": {
+  "was": "Sie wurde aufgrund häufigen Fehlens entlassen.",
+  "en": "She was dismissed because of her frequent absences."
+ },
+ "14067187": {
+  "was": "Ich war in Siebenbürgen und habe kein einziges Monster gesehen.",
+  "also": [
+   "Transsilvanien"
+  ],
+  "en": "I was in Transylvania and didn't see a single monster."
+ },
+ "3562511": {
+  "was": "Maria hat als Mädchen Zöpfe zu flechten gelernt.",
+  "en": "As a girl, Mary learned to plait hair."
+ },
+ "5826000": {
+  "was": "Tom suchte nach dem Mann, der versucht hatte in sein Auto einzubrechen.",
+  "de": "Tom suchte nach dem Mann, der versucht hatte, in sein Auto einzubrechen.",
+  "en": "Tom was looking for the man who had tried to break into his car."
+ },
+ "12190471": {
+  "was": "Es ist aber ungewöhnlich, dass du dich beschwerst.",
+  "also": [
+   "beklagst"
+  ]
+ },
+ "7866590": {
+  "was": "Wegen eines Verkehrsstaus kamen wir zur Sitzung zu spät.",
+  "also": [
+   "Staus"
+  ]
+ },
+ "9008131": {
+  "was": "Tom und Maria planten am Nachmittag ihren ersten gemeinsamen Urlaub.",
+  "en": "In the afternoon, Tom and Mary planned their first holiday together."
+ },
+ "10078413": {
+  "was": "Die Hexe setzte sich auf ihren Besenstiel und flog gen Himmel davon.",
+  "also": [
+   "Besen"
+  ]
+ },
+ "12527949": {
+  "was": "Ich wäre schrecklich enttäuscht, wenn ihr nicht zu meiner Feier kämt.",
+  "also": [
+   "kommen würdet"
+  ]
+ },
+ "12819308": {
+  "was": "Die Bombe wurde entschärft, ehe sie hochgehen konnte.",
+  "also": [
+   "explodieren"
+  ]
+ },
+ "12463743": {
+  "was": "Er formte eine Schlinge aus den Bettlaken und erhängte sich in seiner Zelle.",
+  "retire": "not suitable for practice"
+ },
+ "6052363": {
+  "was": "Er wollte absolute Geheimhaltung, und ich war einverstanden.",
+  "also": [
+   "Verschwiegenheit",
+   "Diskretion"
+  ]
+ },
+ "12597452": {
+  "was": "Sie hat da weitergemacht, wo sie aufgehört hatte.",
+  "en": "She carried on where she had left off."
+ },
+ "11719018": {
+  "was": "Es blieb uns nichts anderes übrig, als zu warten, bis er wiederkam.",
+  "also": [
+   "zurückkam"
+  ],
+  "en": "We had no choice but to wait until he came back."
+ },
+ "12983648": {
+  "was": "Manche glauben, dass kleine Kinder von Natur aus egozentrisch sind.",
+  "also": [
+   "egoistisch"
+  ]
+ },
+ "3890519": {
+  "was": "Rutsch mir doch den Buckel runter!",
+  "en": "You can get lost!"
+ },
+ "10262329": {
+  "was": "Sie waren zwar keine Geschwister, liebten sich aber ebensosehr, als wären sie es gewesen.",
+  "retire": "old spelling (today: ebenso sehr)"
+ },
+ "10177472": {
+  "was": "In ihrer Jugend galt Anna als wenig sprachbegabt; später baute sie ihre Kenntnisse aber mit großem Eifer beachtlich aus.",
+  "en": "In her youth Anna was not considered gifted at languages; later, however, she expanded her knowledge considerably with great enthusiasm.",
+  "also": [
+   "beträchtlich",
+   "erheblich"
+  ]
+ },
+ "757": {
+  "was": "Wenn Spenser nicht weiterhin Sätze hinzufügt und übersetzt, werden die anderen Mitwirkenden ihn sicher übertreffen.",
+  "retire": "unclear content"
+ },
+ "8993728": {
+  "was": "Tom ist seither nicht wiedergekommen.",
+  "also": [
+   "zurückgekommen"
+  ]
+ },
+ "9089113": {
+  "was": "Tom gab sich während des Unterrichts Träumereien hin.",
+  "en": "Tom was daydreaming during the lesson.",
+  "also": [
+   "Tagträumen"
+  ]
+ },
+ "12648976": {
+  "was": "Ich schenke dir zum Geburstag ein Fahrrad.",
+  "retire": "spelling mistake in the gap (it should be \"Geburtstag\")"
+ },
+ "9048174": {
+  "was": "Tom hat sich nicht gut in die Gruppe eingefügt.",
+  "also": [
+   "integriert",
+   "eingegliedert"
+  ],
+  "en": "Tom didn't fit into the group well."
+ },
+ "7580168": {
+  "was": "Ich trinke nur sehr selten Instantkaffee.",
+  "also": [
+   "Pulverkaffee"
+  ],
+  "en": "I only very rarely drink instant coffee."
+ },
+ "6051162": {
+  "was": "Erfahrung ist die beste Lehrmeisterin. Nur – das Schulgeld ist teuer!",
+  "also": [
+   "Lehrerin"
+  ]
+ },
+ "8598148": {
+  "was": "Bevor ich zum Studieren nach Paris ziehe, muss ich mein Französisch aufpolieren.",
+  "also": [
+   "auffrischen"
+  ],
+  "en": "Before I move to Paris to study, I have to brush up my French."
+ },
+ "8314319": {
+  "was": "Öffentliche Schulen werden in der Regel als Wahllokale genutzt.",
+  "en": "State schools are usually used as polling stations."
+ },
+ "7329968": {
+  "was": "Tom und Maria meinten, es rieche so, als brenne etwas.",
+  "en": "Tom and Mary said that it smelled as if something was burning."
+ },
+ "10588438": {
+  "was": "Zur Kurzweil bin ich hier, nicht, um mich zu langweilen.",
+  "retire": "old-fashioned German"
+ },
+ "5132509": {
+  "was": "Wer die Gesundheit nicht achtet, dem wird es im Alter leidtun.",
+  "en": "Those who don't look after their health will regret it in old age."
+ },
+ "12709977": {
+  "was": "Als Michael die Polizei sah, machte er sich eilends die Straße hinunter aus dem Staub.",
+  "also": [
+   "schnell",
+   "schleunigst"
+  ],
+  "en": "When Michael saw the police, he quickly made off down the street."
+ },
+ "13933659": {
+  "was": "Ich muss mein Kleid aus Seide bügeln, weil es zerknittert ist.",
+  "also": [
+   "verknittert"
+  ],
+  "en": "I have to iron my silk dress because it's creased."
+ },
+ "3550678": {
+  "was": "Das liegt in der Natur der Bestie.",
+  "retire": "unnatural German"
+ },
+ "5183438": {
+  "was": "Der König befahl, dass die Stadt so gut als möglich zu befestigen sei.",
+  "retire": "old-fashioned German"
+ },
+ "11498054": {
+  "was": "Nahe uns trank ein bunter Distelfink von dem Wasser des Baches.",
+  "also": [
+   "Bachs"
+  ]
+ },
+ "10263326": {
+  "was": "Der Aktienmarkt wird oft als gefährlich bezeichnet.",
+  "en": "The stock market is often described as dangerous."
+ },
+ "7071162": {
+  "was": "Umschlungen schliefen sie ein.",
+  "retire": "unnatural German"
+ },
+ "9976679": {
+  "was": "Lass uns doch nach Boston zurückfahren!",
+  "also": [
+   "zurückkehren"
+  ]
+ },
+ "13012656": {
+  "was": "Die Fußballfans strömten, ihre Lieder singend, aus dem Stadion.",
+  "en": "The football fans streamed out of the stadium, singing their songs."
+ },
+ "1364004": {
+  "was": "Das Gedächtnis ist ein sonderbares Sieb: Es behält alles Gute von uns und alles Üble von den anderen.",
+  "also": [
+   "merkwürdiges",
+   "seltsames"
+  ],
+  "en": "Memory is a strange sieve: it keeps everything good about us and everything bad about others."
+ },
+ "7463958": {
+  "was": "Von Norden her weht ein eisiger Wind.",
+  "also": [
+   "eiskalter"
+  ]
+ },
+ "7823058": {
+  "was": "Und futsch ist meine letzte Chance.",
+  "also": [
+   "weg"
+  ],
+  "en": "And there goes my last chance."
+ },
+ "5298827": {
+  "was": "Es geht nichts über einen gemütlichen Spaziergang.",
+  "en": "There's nothing better than a leisurely walk."
+ },
+ "12382604": {
+  "was": "Das ist unbestreitbar die beste Kurzgeschichte, die dieses Jahr erschienen ist.",
+  "also": [
+   "zweifellos",
+   "unstrittig"
+  ]
+ },
+ "10548056": {
+  "was": "Tom sagte, es war ein aufregendes Spiel.",
+  "also": [
+   "spannendes"
+  ]
+ },
+ "11309082": {
+  "was": "Die Autobahn ist in südlicher Fahrtrichtung wegen eines umgestürzten Baumes gesperrt.",
+  "also": [
+   "umgefallenen"
+  ]
+ },
+ "7718518": {
+  "was": "Vor der Installation muss das Spiel erst heruntergeladen werden.",
+  "en": "Before installation, the game has to be downloaded first."
+ },
+ "12415592": {
+  "was": "Lass uns nicht in Versuchung geraten und erlöse uns von dem Bösen.",
+  "retire": "wrong words of a prayer"
+ },
+ "7818812": {
+  "was": "Wenn der Frühling kommt, werden die Felder gepflügt und Samen gesetzt.",
+  "en": "When spring comes, the fields are ploughed and seeds are planted."
+ },
+ "13973356": {
+  "was": "Der Jäger hörte das Schnarchen des Wolfs.",
+  "also": [
+   "Wolfes"
+  ]
+ },
+ "5746437": {
+  "was": "Tom und Maria haben zu einem Plausch miteinander nicht viel Zeit. Die Kinder verlangen ständige Aufmerksamkeit.",
+  "also": [
+   "Schwatz"
+  ],
+  "en": "Tom and Mary don't have much time for a chat with each other. The children demand constant attention."
+ },
+ "10322761": {
+  "was": "Ich hätte großen Appetit auf Knödel.",
+  "also": [
+   "Klöße"
+  ],
+  "en": "I could really fancy some dumplings."
+ },
+ "12840034": {
+  "was": "Neben der Straße wuchs schön der Mohn.",
+  "en": "Poppies were growing beautifully beside the road."
+ },
+ "11767484": {
+  "was": "Warum liebe ich die griechische Sprache so sehr? Bin ich in einem anderen Leben Griechin gewesen?",
+  "en": "Why do I love the Greek language so much? Was I a Greek woman in another life?"
+ },
+ "7760470": {
+  "was": "Die Kiste hat einen Aufkleber, auf dem „zerbrechlich“ steht.",
+  "also": [
+   "Sticker"
+  ]
+ },
+ "11968883": {
+  "was": "Du kannst dich bei deinen Entscheidungen nicht von Wunschdenken leiten lassen.",
+  "en": "You can't let yourself be guided by wishful thinking in your decisions."
+ },
+ "1882963": {
+  "was": "Bei jedem Abschied zittert mir das Herz, dass du mir nimmer werdest wiederkehren.",
+  "retire": "old poetic German"
+ },
+ "4918870": {
+  "was": "Die Deutschen zeigen ein enormes Engagement für die Europäische Union und deren Institutionen.",
+  "also": [
+   "gewaltiges",
+   "riesiges"
+  ]
+ },
+ "12821791": {
+  "was": "Der Turm war baufällig und musste abgerissen werden.",
+  "also": [
+   "marode"
+  ]
+ },
+ "3981886": {
+  "was": "Im Urlaub habe ich die gesammelten Werke von Milton gelesen.",
+  "en": "On holiday I read the collected works of Milton.",
+  "also": [
+   "gesamten"
+  ]
+ },
+ "6367218": {
+  "was": "Die Wachleute hätten ihn fast zu Tode geprügelt.",
+  "also": [
+   "Wachen",
+   "Wächter"
+  ]
+ },
+ "3522773": {
+  "was": "Tom stieß mit Maria zusammen und überschüttete sie mit seinem Getränk.",
+  "also": [
+   "übergoss"
+  ]
+ },
+ "11082404": {
+  "was": "Der Kapitalismus ist ein verrücktes System, das einer Minderheit ein gutes Leben gewährt, aber die Mehrheit im Elend ertränkt!",
+  "retire": "unnatural German"
+ },
+ "11808606": {
+  "was": "Wir treffen Vorkehrungen, dass niemand zu Schaden kommt.",
+  "also": [
+   "Maßnahmen",
+   "Vorsichtsmaßnahmen"
+  ]
+ },
+ "14007694": {
+  "was": "Deine Treue gegenüber Freunden ist unerschütterlich.",
+  "en": "Your loyalty to your friends is unshakeable."
+ },
+ "11003297": {
+  "was": "Die Übersetzung ist ein Kanal, der die Kommunikation einfacher und effektiver macht.",
+  "also": [
+   "effizienter",
+   "wirksamer"
+  ]
+ },
+ "4437218": {
+  "was": "Es wurde schließlich eine für alle Beteiligten akzeptable Lösung erzielt.",
+  "also": [
+   "annehmbare"
+  ]
+ },
+ "5313302": {
+  "was": "Mit einer solch lebhaften Phantasie wird entweder ein weltberühmter Romancier aus ihm oder ein Verrückter.",
+  "also": [
+   "Romanautor",
+   "Schriftsteller"
+  ]
+ },
+ "10177812": {
+  "was": "Tom ist ziemlich hinterhältig, nicht wahr?",
+  "also": [
+   "hinterlistig"
+  ]
+ },
+ "6139732": {
+  "was": "Tom wurde von seinem Fahrrad geschleudert und verlor das Leben; der Täter beging Fahrerflucht.",
+  "en": "Tom was thrown off his bicycle and lost his life; the driver fled the scene."
+ },
+ "3555457": {
+  "was": "Der Genitiv Singular Femininum des bestimmten Artikels im Deutschen lautet „der“.",
+  "retire": "too specialised"
+ },
+ "10095875": {
+  "was": "Bei Gewittern oder langem Nichtgebrauch bitte den Stecker des Gerätes ziehen!",
+  "also": [
+   "Geräts"
+  ],
+  "en": "Please unplug the device during thunderstorms or when it isn't used for a long time!"
+ },
+ "6554713": {
+  "was": "Die morgendliche Dämmerung kommt bald.",
+  "retire": "unnatural German"
+ },
+ "889871": {
+  "was": "Einkommenssteuer wird auf alle Einkünfte berechnet, die den Freibetrag übersteigen.",
+  "also": [
+   "Einnahmen"
+  ],
+  "en": "Income tax is calculated on all income above the tax-free allowance."
+ },
+ "12445830": {
+  "was": "Algerien hat eine relativ gut ausgebildete Bevölkerung.",
+  "also": [
+   "gebildete"
+  ]
+ },
+ "6213810": {
+  "was": "Der Spielstand kann jetzt nicht gespeichert werden.",
+  "en": "The game can't be saved right now."
+ },
+ "6867321": {
+  "was": "Gratulation zu deinem Geburtstag!",
+  "also": [
+   "Glückwunsch"
+  ],
+  "en": "Congratulations on your birthday!"
+ },
+ "4857088": {
+  "was": "In meinem Garten steht ein Zitronenbaum.",
+  "en": "There's a lemon tree in my garden."
+ },
+ "6131524": {
+  "was": "Ich habe dafür gesorgt, dass keiner hinter mir herkam.",
+  "retire": "unnatural German"
+ },
+ "5805591": {
+  "was": "Tom versprach Maria, ihr alles Geld zurückzuzahlen, das er sich von ihr geliehen hatte.",
+  "also": [
+   "zurückzugeben"
+  ]
+ },
+ "8631839": {
+  "was": "In diesem Schuljahr fängt eine neue Lehrkraft für Kunsterziehung an.",
+  "also": [
+   "Kunst"
+  ]
+ },
+ "13900005": {
+  "was": "Ich melde mich beim Reisebüro, um eine Rückerstattung zu beantragen.",
+  "also": [
+   "Erstattung"
+  ]
+ },
+ "12188751": {
+  "was": "Sie hat das geschrieben, als sie mal ein paar Stunden zu erübrigen hatte.",
+  "en": "She wrote that when she had a few hours to spare."
+ },
+ "10734128": {
+  "was": "Vergewissern Sie sich, dass alle Kabel korrekt eingesteckt sind.",
+  "also": [
+   "angeschlossen"
+  ]
+ },
+ "8126553": {
+  "was": "Dieser Film wird mir zu blöd. Lass uns abschalten, Tom!",
+  "also": [
+   "ausschalten",
+   "umschalten"
+  ],
+  "en": "This film is getting too silly for me. Let's turn it off, Tom!"
+ },
+ "12408020": {
+  "was": "Tom ist von den Taliban enthauptet worden.",
+  "retire": "not suitable for practice"
+ },
+ "1305045": {
+  "was": "Wenn es so weitergeht, ist das Risiko hoch, dass unser Land noch mehr an Wettbewerbsfähigkeit verlieren wird.",
+  "also": [
+   "Konkurrenzfähigkeit"
+  ],
+  "en": "If this goes on, there is a high risk that our country will become even less competitive."
+ },
+ "7999238": {
+  "was": "Lass dir etwas Spielraum, wenn du schätzt, wie lange es dauern wird.",
+  "en": "Leave yourself some leeway when you estimate how long it will take."
+ },
+ "1514583": {
+  "was": "Der Einzige, der gern in einer überfüllten U-Bahn fährt, ist ein Taschendieb.",
+  "en": "The only person who likes travelling on a crowded underground train is a pickpocket."
+ },
+ "7002054": {
+  "was": "Der Plural von „Oktopus“ lautet „Oktopoden“.",
+  "retire": "about a word's plural, the answer is the word itself"
+ },
+ "8290700": {
+  "was": "Ich hatte bald den Eindruck, dass mein Text einer gründlichen Überarbeitung bedurfte.",
+  "also": [
+   "eingehenden"
+  ],
+  "en": "I soon had the impression that my text needed a thorough revision."
+ },
+ "9392563": {
+  "was": "Atomkraftwerke sind gefährlich, ganz zu schweigen von Atomwaffen.",
+  "also": [
+   "Kernkraftwerke"
+  ]
+ },
+ "6119047": {
+  "was": "Während er aus dem Bus ausstieg, verabschiedete er sich laut von mir.",
+  "en": "As he got off the bus, he said a loud goodbye to me."
+ },
+ "12362838": {
+  "was": "Er lachte, und sein Gelächter glich dem Schnurren eines Schwertes, das aus einer seidenen Scheide gleitet.",
+  "retire": "old poetic German"
+ },
+ "6391039": {
+  "was": "Man darf Menschen nicht wegen ihres Geschlechtes diskriminieren.",
+  "also": [
+   "benachteiligen"
+  ]
+ },
+ "6878095": {
+  "was": "Überall in der Stadt tratscht man über uns.",
+  "also": [
+   "klatscht",
+   "redet"
+  ]
+ },
+ "13423910": {
+  "was": "Holländisch wird auch in Südafrika und in der Karibik gesprochen.",
+  "de": "Niederländisch wird auch in Südafrika und in der Karibik gesprochen."
+ },
+ "7287311": {
+  "was": "Sie ist immer wie aus dem Ei gepellt.",
+  "en": "She always looks immaculate."
+ },
+ "804653": {
+  "was": "Wenn du deine Frau mit drei Worten charakterisieren müsstest, welche würdest du nehmen?",
+  "also": [
+   "beschreiben"
+  ],
+  "en": "If you had to describe your wife in three words, which would you choose?"
+ },
+ "10014137": {
+  "was": "Tom ist ziemlich listig, nicht wahr?",
+  "also": [
+   "schlau",
+   "raffiniert"
+  ],
+  "en": "Tom is pretty cunning, isn't he?"
+ },
+ "4885961": {
+  "was": "Auf einem Schild außerhalb des Restaurants ist gestern auf das Rauchverbot aufmerksam gemacht worden.",
+  "en": "Yesterday, a sign outside the restaurant drew attention to the smoking ban."
+ },
+ "4952062": {
+  "was": "Die Liebe, welche ich für ihn empfinde, ist bereits erkaltet.",
+  "also": [
+   "erloschen"
+  ]
+ },
+ "6830117": {
+  "was": "Du darfst auf keinen Fall diesen Schalter anrühren.",
+  "also": [
+   "anfassen",
+   "berühren"
+  ]
+ },
+ "6893837": {
+  "was": "Ich trage fast jeden Tag eine Nietenhose.",
+  "retire": "old-fashioned German (today: Jeans)"
+ },
+ "12681173": {
+  "was": "Sag ihr, dass ich gerade die Wäsche aufhänge.",
+  "en": "Tell her that I'm just hanging up the washing."
+ },
+ "13347954": {
+  "was": "Die Inseln waren das einzige während des Zweiten Weltkrieges von deutschen Truppen besetzte britische Territorium.",
+  "en": "The islands were the only British territory occupied by German troops during the Second World War."
+ },
+ "12182629": {
+  "was": "Das Lied war ein Riesenerfolg.",
+  "also": [
+   "Riesenhit"
+  ]
+ },
+ "2658271": {
+  "was": "Es wurde versucht zu vermeiden, dass die Nachricht publik würde.",
+  "also": [
+   "bekannt",
+   "öffentlich"
+  ],
+  "en": "They tried to avoid the news becoming public."
+ },
+ "12525082": {
+  "was": "Deine Analyse beruht auf fehlerhaften Annahmen.",
+  "also": [
+   "falschen"
+  ],
+  "en": "Your analysis is based on faulty assumptions."
+ },
+ "12644091": {
+  "was": "Wenn man sich schon vorab eine Fahrkarte kauft, ist sie billiger.",
+  "also": [
+   "vorher"
+  ],
+  "en": "If you buy a ticket in advance, it's cheaper."
+ },
+ "5824440": {
+  "was": "Es war ihm schlechterdings unmöglich, nicht zu dieser Party zu gehen.",
+  "also": [
+   "schlicht",
+   "einfach"
+  ],
+  "en": "It was simply impossible for him not to go to that party."
+ },
+ "3376021": {
+  "was": "Ich wusste, dass ich ihr das Herz bräche, doch ich hatte keine andere Wahl.",
+  "also": [
+   "brechen würde"
+  ]
+ },
+ "10496950": {
+  "was": "Wieviel elektromagnetische Strahlung ein Gegenstand abgibt, hängt vorwiegend von seiner Temperatur ab.",
+  "de": "Wie viel elektromagnetische Strahlung ein Gegenstand abgibt, hängt vorwiegend von seiner Temperatur ab.",
+  "also": [
+   "aussendet",
+   "ausstrahlt"
+  ]
+ },
+ "5395147": {
+  "was": "Canopus ist der hellste Stern im Sternbild Kiel des Schiffes.",
+  "retire": "too specialised"
+ },
+ "6477244": {
+  "was": "Es war einmal ein altes Schloss, das stand inmitten eines tiefen, düsteren Waldes, und in dem Schloss lebte eine alte Fee.",
+  "also": [
+   "dunklen",
+   "finsteren"
+  ],
+  "en": "Once upon a time there was an old castle that stood in the middle of a deep, gloomy forest, and in the castle lived an old fairy."
+ },
+ "3352088": {
+  "was": "Hier sind die Gläser, die Teller und die Servietten.",
+  "en": "Here are the glasses, the plates and the napkins."
+ },
+ "3468028": {
+  "was": "Das Klappern von hohen Stöckelschuhen tut meinen Ohren weh. Bemerken die Menschen, die sie tragen, das nicht?",
+  "en": "The clatter of high heels hurts my ears. Don't the people wearing them notice?"
+ },
+ "1966035": {
+  "was": "Du kannst Tom damit nicht ungeschoren davonkommen lassen, dass er Lügen über dich verbreitet.",
+  "also": [
+   "ungestraft"
+  ],
+  "en": "You can't let Tom get away with spreading lies about you."
+ },
+ "7350532": {
+  "was": "Tom und Maria bestritten, von Johannes dazu angestiftet worden zu sein.",
+  "also": [
+   "überredet"
+  ],
+  "en": "Tom and Mary denied that John had put them up to it."
+ },
+ "3754669": {
+  "was": "Das Eichhörnchen sah aus, als ob es lächele.",
+  "also": [
+   "lächle",
+   "lächelte"
+  ]
+ },
+ "8689816": {
+  "was": "Sie halfen sich gegenseitig, das Schulfest zu einem Erfolg zu machen.",
+  "en": "They helped each other to make the school fête a success."
+ },
+ "5075429": {
+  "was": "Agenten vom FBI haben Toms Haus zwei Wochen lang überwacht.",
+  "en": "FBI agents watched Tom's house for two weeks."
+ },
+ "2575822": {
+  "was": "Dieser Füllfederhalter ist so gut wie jeder andere, den ich bislang benutzt habe.",
+  "also": [
+   "Füller"
+  ]
+ },
+ "3457486": {
+  "was": "Es wäre doch schade, wenn solch ein Wort verschwände.",
+  "also": [
+   "verschwinden würde"
+  ]
+ },
+ "10177168": {
+  "was": "Ich habe mich beim Stadtbad auf eine Stelle als Bademeister beworben.",
+  "also": [
+   "Schwimmmeister"
+  ],
+  "en": "I applied for a job as a lifeguard at the municipal pool."
+ },
+ "8042773": {
+  "was": "In Marias Zimmer hingen überall Poster an den Wänden.",
+  "also": [
+   "Plakate"
+  ],
+  "en": "There were posters hanging all over the walls of Mary's room."
+ },
+ "7119048": {
+  "was": "Das Mobiltelefon des Schülers wurde eingezogen, nachdem es im Unterricht zu klingeln angefangen hatte.",
+  "en": "The pupil's mobile phone was confiscated after it started to ring in class."
+ },
+ "2006787": {
+  "was": "Als es aufgehört hatte zu regnen, wurde das Tennisspiel gleich fortgesetzt.",
+  "en": "When it had stopped raining, the tennis match was continued immediately.",
+  "also": [
+   "Tennismatch"
+  ]
+ },
+ "7873372": {
+  "was": "Wir haben das Problem bei einer Tasse Kaffee erörtert.",
+  "also": [
+   "besprochen",
+   "diskutiert"
+  ],
+  "en": "We discussed the problem over a cup of coffee."
+ },
+ "11157318": {
+  "was": "Ich wette, die Titten sind bei der nicht echt.",
+  "retire": "vulgar"
+ },
+ "6972124": {
+  "was": "Sie beugte sich vor und bot einen atemberaubenden Einblick in ihren Ausschnitt.",
+  "retire": "not suitable for practice"
+ },
+ "14042685": {
+  "was": "Ich war nie die wahrscheinlichste Kandidatin für dieses Amt.",
+  "also": [
+   "Anwärterin"
+  ]
+ },
+ "7022173": {
+  "was": "Was geschähe, wenn ein großer Asteroid die Erde träfe?",
+  "also": [
+   "treffen würde"
+  ]
+ },
+ "13065596": {
+  "was": "Tom hat in bezug auf seinen Wohnort gelogen.",
+  "de": "Tom hat in Bezug auf seinen Wohnort gelogen.",
+  "en": "Tom lied about where he lives."
+ },
+ "5763642": {
+  "was": "Es ist dringend notwendig zu verstehen, wie der Klimawandel sich auf unser Leben auswirken wird.",
+  "en": "It is urgently necessary to understand how climate change will affect our lives."
+ },
+ "4007067": {
+  "was": "Sie küsste ihr kleines Töchterlein auf die Stirn, segnete es und starb dann bald darauf.",
+  "en": "She kissed her little daughter on the forehead, blessed her, and died soon afterwards."
+ },
+ "11241714": {
+  "was": "Menschen, die nach illegaler Einreise in die USA Asyl beantragen, wird es viel häufiger verwehrt als gestattet.",
+  "also": [
+   "verweigert"
+  ]
+ },
+ "3681645": {
+  "was": "Toms Bibellesegruppe löste sich nach einigen Monaten wegen Mangels an Interesse in Wohlgefallen auf.",
+  "en": "After a few months, Tom's Bible reading group fizzled out through lack of interest."
+ },
+ "10474036": {
+  "was": "Das Wohlergehen der Welt hängt wesentlich von der Wälder sogenannten grünen Apotheken ab.",
+  "retire": "unnatural German"
+ },
+ "6668827": {
+  "was": "Ich hätte mich mehr um rechtzeitige Fertigstellung des Berichts bemühen sollen.",
+  "en": "I should have tried harder to finish the report on time."
+ },
+ "12684379": {
+  "was": "Die endgültige Abhandlung wurde von jemandem geschrieben, der keine formelle Ausbildung in dem Thema hatte.",
+  "en": "The final treatise was written by someone who had no formal training in the subject."
+ },
+ "7261794": {
+  "was": "Tom hat sich mit den magischen Künsten abgegeben.",
+  "en": "Tom dabbled in the magic arts."
+ },
+ "12432469": {
+  "was": "Es wird keine Fusion geben.",
+  "also": [
+   "Verschmelzung"
+  ]
+ },
+ "10531860": {
+  "was": "Sie zog einen Stachel aus dem Reifen.",
+  "also": [
+   "Dorn"
+  ]
+ },
+ "4723800": {
+  "was": "Sie zünden die Kerzen in Ihrem Zimmer an.",
+  "de": "Sie zünden die Kerzen in ihrem Zimmer an."
+ },
+ "12611955": {
+  "was": "Du hättest uns fragen können, ob wir auch welche abhaben wollen.",
+  "also": [
+   "haben"
+  ]
+ },
+ "8826148": {
+  "was": "Ein Teil des Dachs ist weggeflogen.",
+  "en": "Part of the roof has blown off."
+ },
+ "696625": {
+  "was": "Er fühlte sich so unglücklich, dass er den Tag verfluchte, an dem er geboren wurde.",
+  "also": [
+   "verwünschte"
+  ]
+ },
+ "8158638": {
+  "was": "Sepp wirkt abwesend und schaut stundenlang zum Fenster hinaus.",
+  "en": "Sepp seems absent-minded and spends hours looking out of the window."
+ },
+ "6553129": {
+  "was": "Wir haben das ganze Haus akribisch abgesucht und nichts gefunden.",
+  "also": [
+   "gründlich",
+   "sorgfältig"
+  ]
+ },
+ "6090717": {
+  "was": "Statt überall mit dem Auto hinzufahren, geh zu Fuß oder schwing dich mal aufs Rad.",
+  "en": "Instead of driving everywhere, go on foot or get on your bike for once."
+ },
+ "12433475": {
+  "was": "Angstzustände sind in den Vereinigten Staaten die häufigste psychische Störung.",
+  "also": [
+   "Angststörungen"
+  ]
+ },
+ "12706828": {
+  "was": "Ein Mann namens George übernachtete in einem Hotel.",
+  "en": "A man named George spent the night at a hotel."
+ },
+ "7935566": {
+  "was": "Habt ihr überlegt, welche Komplikationen auftreten können?",
+  "also": [
+   "Probleme",
+   "Schwierigkeiten"
+  ]
+ },
+ "10455782": {
+  "was": "Gütiger Himmel, Holmes! Sind Sie sich dessen sicher, was Sie da sagen?",
+  "also": [
+   "Großer"
+  ]
+ },
+ "5928762": {
+  "was": "Es ist allen schnuppe, was sie denkt.",
+  "also": [
+   "egal",
+   "gleichgültig",
+   "schnurz"
+  ]
+ },
+ "1198689": {
+  "was": "Das Signal mahnt alle Personen, die nicht mitfahren wollen, das Schiff zu verlassen.",
+  "en": "The signal tells everyone who does not intend to travel to leave the ship."
+ },
+ "12432609": {
+  "was": "Der Attentäter erstickte sein Opfer mit einem Kissen.",
+  "retire": "not suitable for practice"
+ },
+ "12666886": {
+  "was": "Kannst du mir Toms Adresse heraussuchen?",
+  "also": [
+   "raussuchen"
+  ]
+ },
+ "2099154": {
+  "was": "Die meisten von den Menschen, die hier arbeiten, sind zweisprachig, dreisprachig oder mehrsprachig.",
+  "en": "Most of the people who work here are bilingual, trilingual or multilingual."
+ },
+ "4882679": {
+  "was": "Hättest du das nur bedacht, bevor du deine große Klappe aufgerissen hättest!",
+  "en": "If only you had thought of that before you opened your big mouth!"
+ },
+ "8801790": {
+  "was": "Tom ist zu schnell gefahren und wurde geblitzt.",
+  "en": "Tom was driving too fast and got caught by a speed camera."
+ },
+ "9265811": {
+  "was": "Tom wurde nichts geschenkt. Er musste sich alles erarbeiten.",
+  "en": "Tom wasn't given anything for free. He had to work for everything."
+ },
+ "13865537": {
+  "was": "„Pop“ ist in den USA ein regionaler Begriff für Sprudel.",
+  "also": [
+   "Limonade"
+  ],
+  "en": "In the US, \"pop\" is a regional word for fizzy drinks."
+ },
+ "6853477": {
+  "was": "Ich helf dir bei der Wohnungssuche.",
+  "en": "I'll help you look for a flat."
+ },
+ "12378031": {
+  "was": "Die haben ihren Hunden ein paar Kunststücke beigebracht.",
+  "also": [
+   "Tricks"
+  ],
+  "en": "They have taught their dogs a few tricks."
+ },
+ "8649396": {
+  "was": "Um sie zu üben, schrieb Tom die Vokabel wieder und wieder auf.",
+  "en": "To practise it, Tom wrote the word out again and again."
+ },
+ "6042569": {
+  "was": "Ich erlebe keine Mittlebenskrise!",
+  "retire": "unnatural German"
+ },
+ "9456880": {
+  "was": "Senke die Lautstärke!",
+  "also": [
+   "Senk",
+   "Reduziere",
+   "Verringere"
+  ]
+ },
+ "8644269": {
+  "was": "Tom hat einen Mietwagen mit Navigationssystem.",
+  "also": [
+   "Leihwagen"
+  ],
+  "en": "Tom has a hire car with a sat nav."
+ },
+ "7012074": {
+  "was": "Tom hat dichtes blondes Haar.",
+  "also": [
+   "volles"
+  ]
+ },
+ "8695672": {
+  "was": "Meine Prüfungsergebnisse waren nicht so, wie ich sie erwartet hatte.",
+  "en": "My exam results weren't what I had expected."
+ },
+ "10101766": {
+  "was": "Eine meiner Großmütter ist Jüdin und die andere ist ein Antisemit.",
+  "retire": "unclear content"
+ },
+ "13933630": {
+  "was": "Ihr Rücken ist verspannt. Ich empfehle Ihnen eine Massage im Spa.",
+  "also": [
+   "verkrampft"
+  ],
+  "en": "Your back is tense. I recommend a massage at the spa."
+ },
+ "10675610": {
+  "was": "Der Müllcontainer ist gestopft voll; da passt nichts mehr rein.",
+  "en": "The skip is crammed full; nothing more will fit in."
+ },
+ "13086640": {
+  "was": "Die Auffassung, dass sich Menschen anhand ihrer Hautfarbe, Sprache und Religion in verschiedene genetische Rassen unterteilen ließen, ist grober Unfug.",
+  "en": "The view that people can be divided into different genetic races by skin colour, language and religion is utter nonsense."
+ },
+ "2942321": {
+  "was": "Menschen, die nur an sich denken und nur über sich reden, sind hoffnungslos ungebildet.",
+  "en": "People who think only of themselves and talk only about themselves are hopelessly uneducated."
+ },
+ "5797738": {
+  "was": "Die Soldaten marschierten im Gleichschritt.",
+  "en": "The soldiers marched in step."
+ },
+ "442336": {
+  "was": "Eine objektive Definition von Terrorismus ist schwierig: für nahezu jeden Staat existiert eine andere Definition von Terror.",
+  "de": "Eine objektive Definition von Terrorismus ist schwierig: Für nahezu jeden Staat existiert eine andere Definition von Terror."
+ },
+ "3232600": {
+  "was": "Tom und Maria haben seit der Geburt ihres Babys vor einem halben Jahr noch keine Nacht ordentlich durchgeschlafen.",
+  "en": "Tom and Mary haven't slept through the night properly since their baby was born six months ago."
+ },
+ "5643146": {
+  "was": "Jemand hat mir die Wäsche gestohlen, nachdem ich sie in den Trockner getan hatte.",
+  "also": [
+   "Wäschetrockner"
+  ],
+  "en": "Someone stole my laundry after I had put it in the dryer."
+ },
+ "3860519": {
+  "was": "Ich befürchte, er wird alles ausplaudern.",
+  "also": [
+   "verraten"
+  ],
+  "en": "I'm afraid he's going to give everything away."
+ },
+ "6997072": {
+  "was": "Frankreich hat bei der Weltmeisterschaft gesiegt.",
+  "also": [
+   "gewonnen"
+  ]
+ },
+ "787475": {
+  "was": "Erkenntnisse der Psychologie besagen, dass konservative Menschen durchschnittlich weniger intelligent sind als progressive.",
+  "retire": "unclear content"
+ },
+ "6671703": {
+  "was": "Es missfiel mir, dass Tom mit Maria ausging.",
+  "en": "It bothered me that Tom was going out with Mary."
+ },
+ "6712535": {
+  "was": "Die Berichte vom Tod des Schauspielers verbreiten sich wie ein Lauffeuer im Netz.",
+  "en": "Reports of the actor's death are spreading across the internet like wildfire."
+ },
+ "3608200": {
+  "was": "Sie ist wirklich eine sympathische Person.",
+  "also": [
+   "nette"
+  ]
+ },
+ "11571491": {
+  "was": "Dies war einst ein blühender Hafen.",
+  "also": [
+   "florierender"
+  ]
+ },
+ "3500025": {
+  "was": "Seine Sprechweise ist sehr bildhaft.",
+  "also": [
+   "Ausdrucksweise",
+   "Redeweise"
+  ],
+  "en": "His way of speaking is very vivid."
+ },
+ "12647127": {
+  "was": "Du wirktest nervös, als du anriefst.",
+  "en": "You seemed nervous when you called."
+ },
+ "8749583": {
+  "was": "Er kann Klavier, Querflöte, Gitarre und noch weitere Instrumente spielen.",
+  "en": "He can play the piano, the flute, the guitar and other instruments."
+ },
+ "8116969": {
+  "was": "Maria schrieb dem Weihnachtsmann, dass sie gern mal ein Jahr als Elfe in seiner Werkstatt arbeiten würde.",
+  "also": [
+   "Elfin"
+  ]
+ },
+ "5763620": {
+  "was": "Manche im Gesundheitswesen Beschäftigte kümmern sich mehr um Papierkram als um die Versorgung der Patienten.",
+  "also": [
+   "Schreibkram"
+  ]
+ },
+ "3128843": {
+  "was": "Rote Beete wurde Apollo in seinem Tempel in Delphi geopfert.",
+  "also": [
+   "Bete"
+  ]
+ },
+ "1719513": {
+  "was": "Die Orgel wird durch Säulen aus rotem Marmor gestützt und von unzähligen Verzierungen verschönert.",
+  "en": "The organ is supported by columns of red marble and decorated with countless ornaments."
+ },
+ "12962225": {
+  "was": "Eine Frau hatte während des Fluges einen Herzanfall.",
+  "also": [
+   "Flugs"
+  ],
+  "en": "A woman had a heart attack during the flight."
+ },
+ "8902226": {
+  "was": "Der Wanderweg verläuft längs des Flusses.",
+  "also": [
+   "entlang"
+  ],
+  "en": "The hiking trail runs along the river."
+ },
+ "8548424": {
+  "was": "Tom hat beteuert, niemandem unser Geheimnis preisgegeben zu haben.",
+  "also": [
+   "verraten"
+  ],
+  "en": "Tom swore that he hadn't told anyone our secret."
+ },
+ "12422737": {
+  "was": "Sie schilderte mir auf humorvolle Weise ihre Begegnung mit ihm.",
+  "also": [
+   "beschrieb"
+  ],
+  "en": "She described her meeting with him to me in a humorous way."
+ },
+ "13716326": {
+  "was": "Ab sofort werde ich diesen fiesen Luca nicht mehr grüßen!",
+  "also": [
+   "gemeinen"
+  ]
+ },
+ "6208719": {
+  "was": "Es gibt viele, die uns etwas einreden wollen, und wenige, die uns ausreden lassen.",
+  "en": "There are many who want to talk us into something, and few who let us finish speaking."
+ },
+ "11102879": {
+  "was": "Franziskus rief die Gläubigen dazu auf, denen, die am Rande des Lebens litten, zu helfen, da Jesus in jenen Menschen gegenwärtig sei.",
+  "retire": "long, unnatural German"
+ },
+ "4878091": {
+  "was": "Tom versuchte, durch Rückgabe des von ihm gestohlenen Geldes Wiedergutmachung zu leisten.",
+  "also": [
+   "Rückzahlung"
+  ],
+  "en": "Tom tried to make amends by returning the money he had stolen."
+ },
+ "1393880": {
+  "was": "Die Leidenden wünschten, dass er sie anschauen und seine Hände auf ihre Köpfe legen möge.",
+  "retire": "unnatural German"
+ },
+ "13404121": {
+  "was": "Der Mann scheint das fehlende Bindeglied zwischen Menschenaffen und Menschen zu sein.",
+  "en": "Man seems to be the missing link between apes and human beings."
+ },
+ "10351002": {
+  "was": "Als Kind habe ich meiner Mutter immer den Rücken massiert; daher kann ich das ganz gut.",
+  "en": "As a child I always massaged my mother's back, so I'm pretty good at it."
+ },
+ "6215986": {
+  "was": "Die alte Frau wurde von ihrer Enkeltochter begleitet.",
+  "also": [
+   "Enkelin"
+  ]
+ },
+ "5370187": {
+  "was": "Nachdem die Menschen aus der Stadt verschwunden waren, eroberte sich die Natur alles zurück.",
+  "also": [
+   "holte"
+  ],
+  "en": "After the people had disappeared from the city, nature took everything back."
+ },
+ "6742176": {
+  "was": "Wir wandten uns an die Experten mit der Bitte um Einschätzung unserer Erfolgsaussichten.",
+  "also": [
+   "Erfolgschancen"
+  ],
+  "en": "We turned to the experts and asked them to assess our chances of success."
+ },
+ "10324459": {
+  "was": "Ich wusste, dass das Geldverschwendung sein würde.",
+  "en": "I knew that would be a waste of money."
+ },
+ "10466568": {
+  "was": "Künstliche Intelligenz ist ein Zweig der Informatik, der sich mit der Mechanik des Denkens und des automatischen Lernens beschäftigt.",
+  "also": [
+   "Funktionsweise"
+  ]
+ },
+ "7480139": {
+  "was": "Er sagte, dass er Klaustrophobie habe.",
+  "also": [
+   "Platzangst"
+  ]
+ },
+ "6999447": {
+  "was": "Als sie starb, versuchte sie noch, mit ihrem eigenen Blut den Namen des Mörders zu schreiben.",
+  "retire": "not suitable for practice"
+ },
+ "4890538": {
+  "was": "Ich glaube nicht, dass diese Kette der Belastung standhalten wird.",
+  "en": "I don't think this chain will withstand the strain."
+ },
+ "7831191": {
+  "was": "Der Hund markierte sein Revier.",
+  "also": [
+   "Territorium"
+  ]
+ },
+ "8697502": {
+  "was": "Lehn dich zurück und genieß die Fahrt!",
+  "also": [
+   "genieße"
+  ]
+ },
+ "5052697": {
+  "was": "Tom ist ein glücklicher Mann, der seine Arbeit mag und sich an seinem Arbeitplatz wohl fühlt.",
+  "retire": "spelling mistake in the gap (it should be \"Arbeitsplatz\")"
+ },
+ "10089628": {
+  "was": "Jedes Buch der Bibel ist in Kapitel eingeteilt und die Kapitel in Verse.",
+  "also": [
+   "unterteilt",
+   "aufgeteilt"
+  ]
+ },
+ "13207503": {
+  "was": "Der Toaster stellt seinen Sinn infrage, seit jemand ihn an eine philosophische KI angeschlossen hat.",
+  "also": [
+   "in Frage"
+  ]
+ },
+ "12896551": {
+  "was": "Seine Ehefrau wurde krank, und das verschlimmerte die Situation.",
+  "also": [
+   "verschlechterte"
+  ],
+  "en": "His wife fell ill, and that made the situation worse."
+ },
+ "6865497": {
+  "was": "Dein buntes Hemd ist echt auffallend.",
+  "also": [
+   "farbenfrohes"
+  ]
+ },
+ "12685283": {
+  "was": "Lassen Sie uns doch Strohhalme ziehen!",
+  "also": [
+   "Hölzchen"
+  ]
+ },
+ "12255111": {
+  "was": "Tom hatte Maria zwar Hilfe zusagt, kam dem aber nicht nach.",
+  "retire": "contains a mistake (it should be \"zugesagt\")"
+ },
+ "2406694": {
+  "was": "Im Französischen richten sich Adjektive in Numerus und Genus nach dem Substantiv, welches sie näher bestimmen.",
+  "also": [
+   "Geschlecht"
+  ]
+ },
+ "4674680": {
+  "was": "Der Mann hat eingewilligt, aber die Frau blieb unerbittlich.",
+  "also": [
+   "hart"
+  ],
+  "en": "The man agreed, but the woman would not give in."
+ },
+ "11084831": {
+  "was": "Er schaufelt sich mit seinen Taten sein eigenes Grab.",
+  "also": [
+   "gräbt"
+  ]
+ },
+ "11163589": {
+  "was": "Tom ist nicht so beweglich wie Maria.",
+  "also": [
+   "gelenkig",
+   "flexibel"
+  ],
+  "en": "Tom isn't as supple as Mary."
+ },
+ "12304850": {
+  "was": "Hast du Belege, dass das wirklich passiert ist?",
+  "also": [
+   "Beweise"
+  ]
+ },
+ "3284628": {
+  "was": "Sein Kopf wackelte, als er die Straße überquerte, während er nach dem Mädchen hinter ihm starrte.",
+  "retire": "unnatural German"
+ },
+ "9841776": {
+  "was": "Der Mann drohte zu verhungern und zu verdursten.",
+  "en": "The man was in danger of dying of hunger and thirst."
+ },
+ "8795184": {
+  "was": "Ich kapiere nicht, was er sagt.",
+  "also": [
+   "verstehe",
+   "begreife"
+  ],
+  "en": "I don't get what he's saying."
+ },
+ "13553991": {
+  "was": "Zufälligerweise bin ich darin sehr bewandert.",
+  "also": [
+   "versiert",
+   "erfahren"
+  ],
+  "en": "As it happens, I know a lot about that."
+ },
+ "12685006": {
+  "was": "Ich kann meine Gliedmaßen nicht mehr spüren.",
+  "also": [
+   "Glieder"
+  ],
+  "en": "I can't feel my arms and legs any more."
+ },
+ "11488199": {
+  "was": "Seine Abwesenheit war sonderbar und unerklärlich.",
+  "also": [
+   "unerklärbar"
+  ]
+ },
+ "3985477": {
+  "was": "Spanien hatte einst die Hoheit über die Philippinen inne.",
+  "also": [
+   "Herrschaft"
+  ],
+  "en": "Spain once had sovereignty over the Philippines."
+ },
+ "12323858": {
+  "was": "Ich habe mir schon wieder in die Hose geschissen.",
+  "retire": "vulgar"
+ },
+ "1871024": {
+  "was": "Es ist erforderlich, dass die Hallen sauber gereinigt sind.",
+  "retire": "unnatural German"
+ },
+ "6932506": {
+  "was": "Uns flatterte eine Nachricht ins Haus, die eine Nachbarin geschrieben hatte. Sie bat uns, ihre verlorene Katze suchen zu helfen.",
+  "en": "A note arrived at our house, written by a neighbour. She asked us to help look for her lost cat."
+ },
+ "11633123": {
+  "was": "Diese Sprache wäre interessanter, wenn sie nicht so viele Beschränkungen hätte.",
+  "also": [
+   "Einschränkungen"
+  ]
+ },
+ "11916926": {
+  "was": "Tom wurde heute zum Rektor geschickt.",
+  "also": [
+   "Direktor",
+   "Schulleiter"
+  ],
+  "en": "Tom was sent to the headmaster today."
+ },
+ "4606782": {
+  "was": "Als der Prinz über die Schwelle trat, erblickte er eine gar wunderschöne Maid; die hatte braune Augen und blondes, lockiges Haar.",
+  "retire": "old fairy-tale German"
+ },
+ "5064283": {
+  "was": "Ich habe mir selbst eingeredet, dass das eine gute Idee sei.",
+  "en": "I talked myself into believing that it was a good idea."
+ },
+ "7580059": {
+  "was": "Er wachte schweißgebadet auf.",
+  "en": "He woke up bathed in sweat."
+ },
+ "10162334": {
+  "was": "Das Familientreffen findet dieses Jahr bei Tom statt.",
+  "en": "This year, the family reunion is at Tom's house."
+ },
+ "3641887": {
+  "was": "Sie beschützte die Schwachen.",
+  "also": [
+   "schützte"
+  ]
+ },
+ "3384377": {
+  "was": "Die beiden Liebenden schworen, einander zu lieben bis in alle Ewigkeit.",
+  "en": "The two lovers swore to love each other for all eternity."
+ },
+ "10526906": {
+  "was": "Tom schäkert da in der Kneipe mit irgendeinem Mädchen herum.",
+  "also": [
+   "flirtet"
+  ]
+ },
+ "8170283": {
+  "was": "Man warf Tom vor, er sei parteiisch.",
+  "also": [
+   "voreingenommen",
+   "befangen"
+  ]
+ },
+ "13374535": {
+  "was": "Wilhelm war davon beeindruckt, wie fürsorglich sich die Flugbegleiterinnen kümmerten.",
+  "retire": "unnatural German"
+ },
+ "4899925": {
+  "was": "Tom vollbringt Außerordentliches.",
+  "also": [
+   "leistet"
+  ],
+  "en": "Tom is achieving extraordinary things."
+ },
+ "10242434": {
+  "was": "Das Böse auf der Welt rührt fast immer von Ahnungslosigkeit her.",
+  "also": [
+   "Unwissenheit",
+   "Ignoranz"
+  ]
+ },
+ "3428759": {
+  "was": "Sie bezogen in einem sehr teuren Hotel Quartier.",
+  "en": "They took a room in a very expensive hotel."
+ },
+ "4368517": {
+  "was": "Sport treibe ich lieber als ihm zuzuschauen.",
+  "also": [
+   "zuzusehen"
+  ],
+  "de": "Sport treibe ich lieber, als ihm zuzuschauen."
+ },
+ "5805822": {
+  "was": "Tom bat um polizeilichen Schutz, nachdem Maria und Johannes gedroht hatten, ihn umzubringen.",
+  "en": "Tom asked for police protection after Mary and John had threatened to kill him."
+ },
+ "3371067": {
+  "was": "Alter, du musst unbedingt vorbeikommen und bei mir pennen!",
+  "also": [
+   "schlafen",
+   "übernachten"
+  ]
+ },
+ "11704007": {
+  "was": "Sie hatte ordentlich Wodka intus und war schon ziemlich wackelig auf den Beinen.",
+  "also": [
+   "wacklig",
+   "unsicher"
+  ]
+ },
+ "3076747": {
+  "was": "Dichtung wird erst nach langen, schmerzhaften Reisen in die ausgedehnten Regionen des Denkens geboren.",
+  "retire": "old poetic German"
+ },
+ "1931854": {
+  "was": "Tom versuchte, das köstlich aussehende Fleisch mit einem stumpfen Messer zu zerteilen.",
+  "en": "Tom tried to cut up the delicious-looking meat with a blunt knife."
+ },
+ "11492990": {
+  "was": "Wir haben uns gerade über den Fall unterhalten, als Sie hereinkamen, Herr Inspektor. Vielleicht können Sie uns einige Einzelheiten mitteilen.",
+  "also": [
+   "Kommissar"
+  ]
+ },
+ "12544109": {
+  "was": "Sie müssen Ihre emotionale Intelligenz ausbauen.",
+  "also": [
+   "entwickeln",
+   "verbessern"
+  ]
+ },
+ "7335523": {
+  "was": "Drei Monate bevor Tom seinen Hochschulabschluss machen sollte, starb er.",
+  "en": "Three months before Tom was due to graduate from university, he died."
+ },
+ "4201821": {
+  "was": "Clyde fertigte sehr genaue Zeichnungen seiner mit dem Teleskop gemachten Beobachtungen des Jupiter und des Mars an.",
+  "en": "Clyde made very precise drawings of the observations of Jupiter and Mars he had made with the telescope."
+ },
+ "6044047": {
+  "was": "Die Präsidentschaftswahlen gewinnen ist für jemanden wie ihn ein leichtes Spiel.",
+  "retire": "contains a mistake (\"zu gewinnen\")"
+ },
+ "10705432": {
+  "was": "Wir helfen unentgeltlich. Wenn jemand Geld von Ihnen verlangt, so ist das ein Betrüger.",
+  "also": [
+   "kostenlos",
+   "umsonst"
+  ]
+ },
+ "8688888": {
+  "was": "Was ist der Grund für den Tod des beliebtesten Sängers der Welt?",
+  "retire": "unnatural German"
+ },
+ "8215848": {
+  "was": "Die einzige Sprache, wo man vor einem Fragezeichen gewöhnlich einen Freiraum lässt, ist Französisch.",
+  "retire": "wrong German (it should be \"Leerzeichen\")"
+ },
+ "5412395": {
+  "was": "Der Heilige Abend ist in Deutschland kein gesetzlicher Feiertag.",
+  "en": "In Germany, Christmas Eve is not a public holiday."
+ },
+ "12653281": {
+  "was": "Jede vermeintliche Verschwörungstheorie hat sich leider als Realität herausgestellt.",
+  "retire": "unclear content"
+ },
+ "3759657": {
+  "was": "Der Knabe war sehr blass und zitterte an allen Gliedern vor Kälte.",
+  "retire": "old fairy-tale German"
+ },
+ "10718402": {
+  "was": "Tom wurde in einem Stall geboren und in eine Krippe gelegt.",
+  "en": "Tom was born in a stable and laid in a manger."
+ },
+ "10957620": {
+  "was": "Der Wind trieb die Luftballons davon.",
+  "also": [
+   "Ballons"
+  ]
+ },
+ "7850582": {
+  "was": "Beschreibe einmal deine Traumfrau!",
+  "en": "Describe your dream woman!"
+ },
+ "2192558": {
+  "was": "Die Ehe ist eine Gemeinschaft, bestehend aus einem Herrn, einer Herrin und zwei Sklaven, insgesamt zwei Personen.",
+  "retire": "unnatural German"
+ },
+ "9082809": {
+  "was": "Sie tranken zusammen eine Tasse Tee und plauderten über dies und das.",
+  "also": [
+   "schwatzten",
+   "redeten"
+  ],
+  "en": "They drank a cup of tea together and chatted about this and that."
+ },
+ "13949368": {
+  "was": "Sie wägt noch immer ihre Möglichkeiten ab.",
+  "en": "She is still weighing up her options."
+ },
+ "13725166": {
+  "was": "Wer von allem etwas versteht, beherrscht nichts zur Gänze.",
+  "retire": "unnatural German"
+ },
+ "5121305": {
+  "was": "Das ist eine groteske Geschichte.",
+  "also": [
+   "absurde"
+  ]
+ },
+ "11539182": {
+  "was": "Der Lkw musste anhalten, weil die Fracht heruntergefallen war.",
+  "also": [
+   "Ladung"
+  ]
+ },
+ "6631249": {
+  "was": "Wir haben im Sommerlager viel über das Leben und die Natur erfahren.",
+  "also": [
+   "Ferienlager"
+  ]
+ },
+ "9196873": {
+  "was": "Wir konnten nichts von ihr erfahren, da sie sehr alt und gebrechlich ist.",
+  "also": [
+   "schwach"
+  ],
+  "en": "We couldn't learn anything from her, as she is very old and frail."
+ },
+ "2434548": {
+  "was": "Nachdem er sie erblickt hatte, geriet er in eine gewaltige Verwirrung der Gedanken, wurde regungslos und, mit einem Wort, zu Stein verwandelt.",
+  "retire": "unnatural German"
+ },
+ "10285523": {
+  "was": "Obwohl er nur einen Steinwurf weit von der Schule weg wohnt, verspätet er sich oft.",
+  "en": "Although he lives only a stone's throw from the school, he is often late."
+ },
+ "11684473": {
+  "was": "Wir fanden das Pferd, das hinter einem verfallenen Schuppen Schutz vor den Elementen suchte.",
+  "also": [
+   "baufälligen"
+  ]
+ },
+ "4032724": {
+  "was": "Was für ein wundervoller Morgen! Ich könnte Bäume ausreißen.",
+  "also": [
+   "wunderbarer"
+  ],
+  "en": "What a wonderful morning! I'm bursting with energy."
+ },
+ "12450517": {
+  "was": "Matthias zeltet lieber in der freien Natur als auf dem Zeltplatz.",
+  "also": [
+   "campt"
+  ],
+  "en": "Matthias prefers camping in the wild to staying at a campsite."
+ },
+ "4838615": {
+  "was": "Die Kerzen strahlten hell.",
+  "also": [
+   "leuchteten"
+  ],
+  "en": "The candles were shining brightly."
+ },
+ "13022746": {
+  "was": "Ein froher Sinn ist wie der Frühling. Er öffnet die Blüten der menschlichen Natur.",
+  "en": "A cheerful mind is like spring. It opens the blossoms of human nature.",
+  "also": [
+   "heiterer",
+   "fröhlicher"
+  ]
+ },
+ "12417663": {
+  "was": "Er prüft die Motoren jeden Tag.",
+  "en": "He checks the engines every day."
+ },
+ "1905258": {
+  "was": "Es ist kaum möglich, die politische Bedeutung der Türkei in dieser Region zu überschätzen.",
+  "also": [
+   "überbewerten"
+  ]
+ },
+ "5299589": {
+  "was": "Da ich den ganzen Tag vor einem Computerbildschirm hocke, werde ich ganz schön von elektromagnetischen Wellen unter Beschuss genommen.",
+  "en": "As I sit in front of a computer screen all day, I get bombarded pretty heavily with electromagnetic waves."
+ },
+ "10019562": {
+  "was": "Gähne nicht herum, sondern konzentriere dich!",
+  "also": [
+   "Gähn"
+  ],
+  "en": "Stop yawning and concentrate!"
+ },
+ "6019245": {
+  "was": "Ich habe beschlossen, glücklich zu sein, da dies für die Gesundheit förderlich ist.",
+  "also": [
+   "gut"
+  ]
+ },
+ "12706831": {
+  "was": "Nichts würde mich dazu verleiten, ihn zu täuschen.",
+  "also": [
+   "bringen",
+   "bewegen"
+  ]
+ },
+ "6815242": {
+  "was": "Tom saß auf der Mülltonne und spielte Mundharmonika.",
+  "en": "Tom sat on the dustbin and played the harmonica."
+ },
+ "7581011": {
+  "was": "Sie haben am Vormittag vier Unterrichtsstunden.",
+  "also": [
+   "Stunden"
+  ],
+  "en": "They have four lessons in the morning."
+ },
+ "6116118": {
+  "was": "Das Argumentieren lag ihm nicht, das Festhalten an seiner Meinung aber um so mehr.",
+  "de": "Das Argumentieren lag ihm nicht, das Festhalten an seiner Meinung aber umso mehr.",
+  "en": "Arguing wasn't his thing, but sticking to his opinion certainly was."
+ },
+ "12463786": {
+  "was": "Ich vermute, sie steht auf Fesseln und Unterwerfung.",
+  "retire": "not suitable for practice"
+ },
+ "11078344": {
+  "was": "Die Ärzte griffen zu drastischen Maßnahmen, um der Jugendlichen das Leben zu retten.",
+  "en": "The doctors took drastic measures to save the teenager's life."
+ },
+ "5285721": {
+  "was": "Als ich heute Morgen aufwachte, hatte ich überall Mückenstiche an den Beinen.",
+  "en": "When I woke up this morning, I had mosquito bites all over my legs."
+ },
+ "13010576": {
+  "was": "Das Fleisch wird die Hunde anlocken, weshalb wir es brauchen, damit der Überfall gelingen kann.",
+  "en": "The meat will attract the dogs, which is why we need it for the raid to succeed."
+ },
+ "7819881": {
+  "was": "Als ich zum ersten Mal nach Boston kam, war ich wie in Trance.",
+  "en": "When I came to Boston for the first time, it was as if I was in a trance."
+ },
+ "10649960": {
+  "was": "Wilhelm, der Kutscher. Dem wurde durchs Herz geschossen.",
+  "retire": "not suitable for practice"
+ },
+ "11022709": {
+  "was": "Sein Humor ist zu banal, um provokant zu sein.",
+  "also": [
+   "platt"
+  ],
+  "en": "His humour is too trite to be provocative."
+ },
+ "9694518": {
+  "was": "Das Schiff ist auf einer Sandbank gestrandet.",
+  "en": "The ship has run aground on a sandbank.",
+  "also": [
+   "aufgelaufen"
+  ]
+ },
+ "12400369": {
+  "was": "Wurst mit scharfem deutschem Senf ist das Allerbeste.",
+  "en": "Sausage with hot German mustard is the best there is."
+ },
+ "8652002": {
+  "was": "Ich unterscheide mich nicht von anderen Müttern.",
+  "en": "I'm no different from other mothers."
+ },
+ "5433123": {
+  "was": "Ich bin überzeugt, dass du mich verdächtigst.",
+  "en": "I'm convinced that you suspect me."
+ },
+ "11139232": {
+  "was": "Sie blickte hinab und sah, dass ihr Fischschwanz verschwunden war.",
+  "en": "She looked down and saw that her fish tail had disappeared."
+ },
+ "12480189": {
+  "was": "Der große Deutsche ließ einen Furz los, nachdem er sein Bier ausgetrunken hatte.",
+  "retire": "vulgar"
+ },
+ "9794620": {
+  "was": "Der Abschleppwagen brachte das Auto zur Werkstatt.",
+  "en": "The tow truck took the car to the garage."
+ },
+ "6098814": {
+  "was": "Tom realisierte, dass Mary ihn angelogen hat.",
+  "also": [
+   "merkte",
+   "erkannte"
+  ]
+ },
+ "12424606": {
+  "was": "Leidest du unter Platzangst?",
+  "also": [
+   "Klaustrophobie"
+  ]
+ },
+ "996": {
+  "was": "Käse ist ein festes Nahrungsmittel, das aus der Milch von Kühen, Ziegen, Schafen oder anderen Säugetieren hergestellt wird.",
+  "en": "Cheese is a solid food made from the milk of cows, goats, sheep or other mammals."
+ },
+ "12420514": {
+  "was": "Der Damm brach, wodurch entfesselte Wassermassen ins Tal stürzten.",
+  "en": "The dam broke, sending masses of water crashing into the valley."
+ },
+ "5377366": {
+  "was": "Weitere Todesopfer wurden nicht gemeldet.",
+  "also": [
+   "Tote"
+  ],
+  "en": "No further deaths were reported."
+ },
+ "6637903": {
+  "was": "Das ist das letzte Mal, dass du meine Pläne vereitelt hast!",
+  "also": [
+   "durchkreuzt"
+  ]
+ },
+ "14008857": {
+  "was": "Sie lernt Französisch, ich hingegen Flämisch.",
+  "en": "She is learning French, whereas I am learning Flemish."
+ },
+ "11563867": {
+  "was": "Er wies die gegen ihn erhobenen Vorwürfe entschieden zurück.",
+  "en": "He firmly rejected the accusations made against him."
+ },
+ "12730804": {
+  "was": "Den Rechner, den er wollte, konnte sich Tom nicht leisten; daher kaufte er sich einen billigeren.",
+  "also": [
+   "günstigeren"
+  ],
+  "en": "Tom couldn't afford the computer he wanted, so he bought a cheaper one."
+ },
+ "13029548": {
+  "was": "Ich glaube an einen Gott und nicht mehr, und ich hoffe auf Glück jenseits des Diesseits.",
+  "retire": "unnatural German"
+ },
+ "5329477": {
+  "was": "Das Lernen einer Sprache bringt es mit sich, dass man sich viele tausend Wörter einprägen muss.",
+  "also": [
+   "merken"
+  ],
+  "en": "Learning a language means memorising many thousands of words."
+ },
+ "4344855": {
+  "was": "Ich bin eine ehrgeizige Person — jemand, der sehr gut weiß, was er will.",
+  "de": "Ich bin eine ehrgeizige Person – jemand, der sehr gut weiß, was er will.",
+  "also": [
+   "ambitionierte"
+  ]
+ },
+ "8210771": {
+  "was": "Eine Menge von der Kardinalität der natürlichen Zahlen bezeichnet man als „abzählbar unendlich“.",
+  "retire": "too specialised"
+ },
+ "10190720": {
+  "was": "Tom nennt mich immer beim falschen Namen, aber ich berichtige ihn nie.",
+  "also": [
+   "korrigiere",
+   "verbessere"
+  ]
+ },
+ "13931960": {
+  "was": "Der König mochte den Bischof nicht, weil er ihn oft kritisierte.",
+  "also": [
+   "tadelte"
+  ]
+ },
+ "6995937": {
+  "was": "Hat jemand schon einmal den Nachthimmel in dunkler Nacht abseits von Lichtverschmutzung gesehen?",
+  "en": "Has anyone ever seen the sky on a dark night, away from light pollution?"
+ },
+ "13311782": {
+  "was": "Ich vergleiche gewöhnlich erst einmal die Angebote, bevor ich etwas kaufe.",
+  "en": "I usually compare the offers before I buy something."
+ },
+ "10450045": {
+  "was": "Tom und Maria wurden zum süßesten Paar der Klasse gewählt.",
+  "also": [
+   "niedlichsten"
+  ]
+ },
+ "11265086": {
+  "was": "Der von rechts kommende Verkehr hat immer Vorfahrt.",
+  "en": "Traffic coming from the right always has right of way."
+ },
+ "5750485": {
+  "was": "Gibst du mir bitte den Salzstreuer? Die Kartoffeln sind zu wenig gesalzen.",
+  "en": "Could you pass me the salt shaker, please? There isn't enough salt on the potatoes."
+ },
+ "12947867": {
+  "was": "Um Mitternacht knallt das Feuerwerk.",
+  "en": "At midnight, the fireworks go bang."
+ },
+ "13927287": {
+  "was": "Die Kirche benötigt neue Spenden für die Renovierung des Doms.",
+  "also": [
+   "Restaurierung",
+   "Sanierung"
+  ]
+ },
+ "753509": {
+  "was": "Aus Sicherheitsgründen lesen Sie bitte die Gebrauchsanweisung, bevor Sie dieses Produkt benützen.",
+  "de": "Aus Sicherheitsgründen lesen Sie bitte die Gebrauchsanweisung, bevor Sie dieses Produkt benutzen.",
+  "en": "For safety reasons, please read the instructions before you use this product."
+ },
+ "7859220": {
+  "was": "Eine Idee kann dein ganzes Leben verändern. Wenn wir unsere Ideen kombinieren, können wir die ganze Welt verändern.",
+  "also": [
+   "verbinden"
+  ]
+ },
+ "11902078": {
+  "was": "Der Doktor hat ihr Morphin verabreicht.",
+  "also": [
+   "Morphium"
+  ]
+ },
+ "6849481": {
+  "was": "Die Mädchen trugen Röckchen aus Gräsern und um den Hals Blumen.",
+  "also": [
+   "Röcke"
+  ]
+ },
+ "399659": {
+  "was": "Die Relativitätstheorie ist sogar für Menschen, die sich gut in den Wissenschaften auskennen, schwer verständlich.",
+  "en": "The theory of relativity is hard to understand even for people who know a lot about science."
+ },
+ "1925171": {
+  "was": "Du solltest Proviant einpacken, damit du während deiner Wanderung etwas zu essen hast.",
+  "also": [
+   "Verpflegung"
+  ],
+  "en": "You should pack some provisions so that you have something to eat during your hike."
+ },
+ "1898686": {
+  "was": "Alle im Zimmer lachten los, als sie Tom auf der Bananenschale ausrutschen sahen.",
+  "also": [
+   "ausgleiten"
+  ]
+ },
+ "4450111": {
+  "was": "Er gestattete es ihnen, im Garten zu wandeln.",
+  "also": [
+   "erlaubte"
+  ],
+  "en": "He allowed them to stroll in the garden."
+ },
+ "8541550": {
+  "was": "Es widerstrebt ihm, sich von einem Jüngeren berichtigen zu lassen.",
+  "also": [
+   "korrigieren",
+   "verbessern"
+  ],
+  "en": "He doesn't like being corrected by someone younger."
+ },
+ "14045208": {
+  "was": "Unsere Familie macht gern zusammen Ausflüge.",
+  "en": "Our family likes going on outings together."
+ },
+ "9381501": {
+  "was": "Es behagt mir sehr, wie bedachtsam und einfühlsam die Japaner anderen und der Gesellschaft als Ganzem gegenüber sind.",
+  "en": "I really like how considerate and sensitive the Japanese are towards others and society as a whole."
+ },
+ "426076": {
+  "was": "Es wird oft gesagt, dass Japanisch eine schwer zu erlernende Sprache ist.",
+  "also": [
+   "lernende"
+  ]
+ },
+ "5328753": {
+  "was": "Im Brandfall die Scheibe einschlagen und den roten Knopf drücken.",
+  "en": "In case of fire, break the glass and press the red button."
+ },
+ "4787670": {
+  "was": "Solange du keinen Beleg für deine Behauptungen hast, werde ich dieses Gespräch nicht führen.",
+  "also": [
+   "Beweis"
+  ]
+ },
+ "826437": {
+  "was": "Bitte schauen Sie sich die häufig gestellten Fragen an, bevor Sie den technischen Kundendienst anrufen.",
+  "en": "Please look at the frequently asked questions before you call technical support."
+ },
+ "3944602": {
+  "was": "Mein Mandant hätte nie festgenommen werden sollen.",
+  "also": [
+   "Klient"
+  ]
+ },
+ "7590010": {
+  "was": "Der Manager verlieh ihm eine Trophäe.",
+  "also": [
+   "Auszeichnung"
+  ],
+  "en": "The manager presented him with a trophy."
+ },
+ "13689008": {
+  "was": "Er hat die Gerüchte weniger bestätigt noch dementiert.",
+  "retire": "contains a mistake (\"weniger\" instead of \"weder\")"
+ },
+ "11395422": {
+  "was": "Ihr sagen zu müssen, dass ich nichts von alledem für sie tun könne, war sehr hart.",
+  "also": [
+   "alldem"
+  ],
+  "en": "It was very hard to have to tell her that I couldn't do any of that for her."
+ },
+ "2532591": {
+  "was": "Oft waren meine Kameraden so versessen auf Geschichten, dass ich ihnen mitten in einer Geschichte einschlief, mitten im Satz, zwischen den Silben.",
+  "retire": "unnatural German"
+ },
+ "8897887": {
+  "was": "Thomas gab die Bücher zurück, die er in der Bibliothek ausgeborgt hatte.",
+  "also": [
+   "ausgeliehen",
+   "geliehen"
+  ]
+ },
+ "13535373": {
+  "was": "Die Bahre wurde in den Krankenwagen geschoben.",
+  "also": [
+   "Trage"
+  ],
+  "en": "The stretcher was pushed into the ambulance."
+ },
+ "8638930": {
+  "was": "Die Schneiderin näht ein Kleid aus rotem Stoff an ihrer Nähmaschine.",
+  "en": "The dressmaker is sewing a dress from red fabric on her sewing machine."
+ },
+ "12210322": {
+  "was": "Dieser Mensch ist geisteskrank; der ist nicht mit normalen Maßstäben zu messen.",
+  "en": "This person is mentally ill; you can't measure them by normal standards."
+ },
+ "7757564": {
+  "was": "Du hast an deinem Busen die Schlangen genährt, die dich jetzt beißen.",
+  "retire": "old poetic German"
+ },
+ "2575775": {
+  "was": "Kommt sie von der Agentur, die die letzte Aushilfe geschickt hat, die ich hatte?",
+  "en": "Does she come from the agency that sent the last temp I had?"
+ },
+ "5298593": {
+  "was": "Das Wetter ist in Florida im Allgemeinen gemäßigt.",
+  "also": [
+   "mild"
+  ],
+  "en": "The weather in Florida is generally mild."
+ },
+ "3401228": {
+  "was": "Befreie dich von Vorurteilen!",
+  "also": [
+   "Befrei"
+  ]
+ },
+ "9675636": {
+  "was": "Lass uns doch im nächsten Urlaub mal irgendwohin fahren, wohin es sonst fast niemanden verschlägt.",
+  "en": "On our next holiday, let's go somewhere that hardly anyone else ever goes."
+ },
+ "5122799": {
+  "was": "Ich bin ein Pechvogel: Hätte ich Kerzen zu verkaufen, würde die Sonne nicht untergehen.",
+  "en": "I'm an unlucky person: if I had candles to sell, the sun wouldn't set."
+ },
+ "5277898": {
+  "was": "Traue nie einem lahmen Hund oder den Tränen einer Frau.",
+  "retire": "not suitable for practice"
+ },
+ "10867028": {
+  "was": "Sie sind eine Armee von Gesindel.",
+  "retire": "unnatural German"
+ },
+ "10278497": {
+  "was": "Er hat die Gewohnheit, Probleme zu verschlimmern, statt sie zu lösen.",
+  "also": [
+   "verschlechtern"
+  ],
+  "en": "He has a habit of making problems worse instead of solving them."
+ },
+ "3896933": {
+  "was": "Das Theater ist die tätige Reflexion des Menschen über sich selbst.",
+  "retire": "unnatural German"
+ },
+ "8634297": {
+  "was": "Der Krankenwagen fährt mit Sirene und Blaulicht.",
+  "also": [
+   "Martinshorn"
+  ]
+ },
+ "6047341": {
+  "was": "Ich kann mich für Katzenvideos total begeistern.",
+  "en": "I'm completely crazy about cat videos."
+ },
+ "1235787": {
+  "was": "Man wird alles, was möglich ist, tun, um ähnliche Vorkommnisse in Zukunft zu vermeiden.",
+  "also": [
+   "Vorfälle"
+  ],
+  "en": "Everything possible will be done to avoid similar incidents in future."
+ },
+ "6199820": {
+  "was": "Maria ist ein Nordlicht. Sie kommt aus der Nähe von Kiel.",
+  "en": "Mary is a northerner. She comes from near Kiel."
+ },
+ "7469353": {
+  "was": "Maria sagte Tom, dass sie Elke nicht für attraktiv erachte.",
+  "retire": "wrong German (one says \"für attraktiv halte\")"
+ },
+ "5325876": {
+  "was": "Die meisten begegnen den Vektoren zum ersten Mal auf dem Gymnasium oder auf der Universität.",
+  "en": "Most people first come across vectors at secondary school or university."
+ },
+ "10553292": {
+  "was": "Manchmal kommt einem der Kauf eines billigeren Produkts auf lange Sicht teurer.",
+  "also": [
+   "Produktes"
+  ]
+ },
+ "5826503": {
+  "was": "Tom ist eine Führungskraft bei einem Versicherungsunternehmen.",
+  "en": "Tom is an executive at an insurance company."
+ },
+ "11563197": {
+  "was": "Dass man seinen Arbeitsplatz gestrichen hatte, war für Tom ein unerwarteter Schock.",
+  "en": "Losing his job was an unexpected shock for Tom."
+ },
+ "8759397": {
+  "was": "Die Coronaviruspandemie zwingt viele Büroangestellte, ihre Arbeit von zu Hause aus zu verrichten.",
+  "retire": "out of date"
+ },
+ "785884": {
+  "was": "Der Priester machte das Zeichen des Kreuzes, als der Sarg in die Erde versenkt wurde.",
+  "also": [
+   "hinabgelassen",
+   "gelassen"
+  ],
+  "en": "The priest made the sign of the cross as the coffin was lowered into the ground."
+ },
+ "3834310": {
+  "was": "Tom gab Mary eine Nachricht, die sie an John weitergeben sollte.",
+  "en": "Tom gave Mary a message that she was to pass on to John."
+ },
+ "11495372": {
+  "was": "Wenn bei jemandem Symptome auftreten, so gibt es bei demjenigen sichtbare Anzeichen, dass er krank ist.",
+  "retire": "unnatural German"
+ },
+ "11986728": {
+  "was": "Tom ist warmherzig und einfühlsam gewesen.",
+  "also": [
+   "herzlich"
+  ],
+  "en": "Tom was warm-hearted and sensitive."
+ },
+ "8408447": {
+  "was": "Die Medikamente können das Fortschreiten der Krankheit nur verlangsamen; aufhalten können sie es nicht.",
+  "also": [
+   "bremsen"
+  ]
+ },
+ "6554410": {
+  "was": "Döner kebap ist in Europa beliebt.",
+  "retire": "contains a mistake (\"Döner kebap\")"
+ },
+ "12007554": {
+  "was": "Mach dir ihre Schwäche zunutze!",
+  "also": [
+   "zu Nutze"
+  ]
+ },
+ "7956807": {
+  "was": "Es würde mich nicht verwundern, wenn Tom und Maria heirateten.",
+  "also": [
+   "wundern",
+   "überraschen"
+  ]
+ },
+ "13115086": {
+  "was": "Wenn du ein neues Produkt kreieren könntest, was würde es sein?",
+  "also": [
+   "erfinden",
+   "entwickeln"
+  ]
+ },
+ "5845959": {
+  "was": "Sie kann nicht mit Anspannung umgehen.",
+  "also": [
+   "Stress",
+   "Druck"
+  ],
+  "en": "She can't cope with tension."
+ },
+ "13565420": {
+  "was": "Ich dachte, Tom sei fertig, aber er verneinte dies.",
+  "en": "I thought Tom had finished, but he said no."
+ },
+ "12852508": {
+  "was": "Du musstest sie zum Dank beschenken.",
+  "retire": "unnatural German"
+ },
+ "11565756": {
+  "was": "Das passt nicht recht zu unseren Plänen einer nachhaltigen Entwicklung.",
+  "en": "That doesn't really fit in with our plans for sustainable development."
+ },
+ "11101048": {
+  "was": "Er ist ein aufgeblasener Gockel.",
+  "also": [
+   "eingebildeter"
+  ],
+  "en": "He's a conceited show-off."
+ },
+ "3368919": {
+  "was": "Ich habe nicht versucht, dich hereinzulegen.",
+  "also": [
+   "reinzulegen",
+   "auszutricksen"
+  ]
+ },
+ "12188192": {
+  "was": "Niemand erwartet von dir, immer nur glatte Einsen zu kriegen.",
+  "en": "No one expects you to get only top marks all the time."
+ },
+ "10155075": {
+  "was": "Tom schmeckten die Kekse, die Maria gebacken hatte, nicht.",
+  "en": "Tom didn't like the biscuits that Mary had baked."
+ },
+ "2137294": {
+  "was": "Es ist sehr unwahrscheinlich, dass Toms Kinder in irgendeiner Weise von ihm erblich belastet wurden.",
+  "en": "It is very unlikely that Tom's children inherited any problems from him."
+ },
+ "2674367": {
+  "was": "Zürich, die größte Stadt der Schweiz, ist ein schönes und bezauberndes Reiseziel.",
+  "en": "Zurich, the largest city in Switzerland, is a beautiful and enchanting destination."
+ },
+ "1822300": {
+  "was": "Die Höchstgeschwindigkeit, die das Fahrzeug erreichte, lag bei fünf Stundenkilometern.",
+  "en": "The top speed the vehicle reached was five kilometres per hour."
+ },
+ "7331904": {
+  "was": "Du hoffst, dass Tom das tut, nicht wahr?",
+  "en": "You hope that Tom will do it, don't you?"
+ },
+ "4493341": {
+  "was": "Tom ist mitten in der Nacht aufgestanden und hat eine ganze Tüte Chips verputzt.",
+  "also": [
+   "verdrückt",
+   "gegessen"
+  ],
+  "en": "Tom got up in the middle of the night and polished off a whole bag of crisps."
+ },
+ "11577540": {
+  "was": "Die britische Regierung hat am Montag Versammlungen von mehr als zwei Menschen verboten, sofern diese nicht demselben Haushalt angehören.",
+  "retire": "out of date"
+ },
+ "12120374": {
+  "was": "Warum brichst du hier alle möglichen Herzen?",
+  "en": "Why do you go around breaking everyone's heart?"
+ },
+ "10160349": {
+  "was": "Wenn ich diesen Kiesel säe, wird dann ein Berg wachsen?",
+  "also": [
+   "Kieselstein"
+  ]
+ },
+ "4377747": {
+  "was": "Wenn man Rauchern ihre Zigaretten nimmt, werden sie nervös und reizbar.",
+  "also": [
+   "gereizt"
+  ]
+ },
+ "3659948": {
+  "was": "Dieser Film war eine höchst ungenaue Darstellung bedeutsamer historischer Ereignisse.",
+  "also": [
+   "bedeutender",
+   "wichtiger"
+  ],
+  "en": "This film was an extremely inaccurate portrayal of important historical events."
+ },
+ "3832475": {
+  "was": "Sprachen unterscheiden sich darin, wie viel Ausdrücke sie für die Grundfarben haben.",
+  "en": "Languages differ in how many words they have for the basic colours."
+ },
+ "9018212": {
+  "was": "Bei tausend Reisen hast Du Glück, von einer kehrst Du nicht zurück.",
+  "de": "Bei tausend Reisen hast du Glück, von einer kehrst du nicht zurück.",
+  "also": [
+   "kommst"
+  ],
+  "en": "You are lucky on a thousand journeys, but from one you do not return."
+ },
+ "6618980": {
+  "was": "Tom schien rechthaberisch zu sein.",
+  "en": "Tom seemed to be a know-it-all."
+ },
+ "6591061": {
+  "was": "Ich habe die ganze Belegschaft gefeuert und stattdessen Tom angeheuert.",
+  "also": [
+   "eingestellt"
+  ],
+  "en": "I fired the whole staff and hired Tom instead."
+ },
+ "13761964": {
+  "was": "Ich bin die Monotonie des Alltags leid.",
+  "also": [
+   "Eintönigkeit"
+  ],
+  "en": "I'm tired of the monotony of everyday life."
+ },
+ "10015791": {
+  "was": "Die Germanen und Kelten hatten Hosen, die Römer hingegen nicht.",
+  "en": "The Germanic peoples and the Celts had trousers, but the Romans didn't."
+ },
+ "8433162": {
+  "was": "Tom wurde rausgeworfen, weil er seine Miete nicht bezahlt hat.",
+  "also": [
+   "rausgeschmissen",
+   "hinausgeworfen"
+  ],
+  "en": "Tom was thrown out because he hadn't paid his rent."
+ },
+ "3788363": {
+  "was": "Tom dachte, der Gebrauchtwagenhändler wollte ihn übers Ohr hauen.",
+  "en": "Tom thought that the used car dealer wanted to rip him off."
+ },
+ "6405187": {
+  "was": "Jene Pfeile kamen, nehme ich an, nicht aus deinem Köcher. Wer hat dich so klug antworten gelehrt?",
+  "retire": "old-fashioned German"
+ },
+ "2770958": {
+  "was": "Tom öffnete die Tür und horchte, ehe er sich entschloss, einzutreten.",
+  "also": [
+   "lauschte"
+  ],
+  "en": "Tom opened the door and listened before he decided to go in."
+ },
+ "5175250": {
+  "was": "Ausländische Anleger zogen ihr Geld aus den Vereinigten Staaten zurück.",
+  "also": [
+   "Investoren"
+  ]
+ },
+ "3352816": {
+  "was": "An einen Winterabend sorgt Kerzenlicht für eine gemütliche Stimmung.",
+  "de": "An einem Winterabend sorgt Kerzenlicht für eine gemütliche Stimmung.",
+  "also": [
+   "behagliche"
+  ]
+ },
+ "7480237": {
+  "was": "Tom und Maria sagten Johannes, sie glaubten nicht, es würde Elke widerstreben, das zu tun.",
+  "en": "Tom and Mary told John that they didn't think Elke would be reluctant to do that."
+ },
+ "12500324": {
+  "was": "Der Lachs wandert zum Laichen flussaufwärts.",
+  "also": [
+   "stromaufwärts"
+  ]
+ },
+ "1839306": {
+  "was": "Meine Weigerung Fleisch zu essen, bereitete Umstände und ich wurde für meine Eigenart oft ausgescholten.",
+  "retire": "old-fashioned German"
+ },
+ "8105517": {
+  "was": "Bei Tom zu Hause läuft die Stromversorgung über Solarzellen auf dem Dach.",
+  "en": "Tom's house gets its electricity from solar panels on the roof."
+ },
+ "5645344": {
+  "was": "Der Richter begann, das Urteil zu verlesen.",
+  "also": [
+   "vorzulesen"
+  ],
+  "en": "The judge began to read out the sentence."
+ },
+ "6760117": {
+  "was": "Mathematik und Physik lerne ich gern, Erdkunde und Biologie dagegen nicht besonders.",
+  "also": [
+   "Geografie",
+   "Geographie"
+  ],
+  "en": "I like learning maths and physics, but not geography and biology so much."
+ },
+ "9589384": {
+  "was": "Die Hoffnung ist im allgemeinen ein schlechter Führer, aber ein guter Gesellschafter.",
+  "retire": "old-fashioned German"
+ },
+ "2986742": {
+  "was": "Ich bin der, der Tom gezeigt hat, wie man Tomatensauce zubereitet.",
+  "also": [
+   "Tomatensoße"
+  ],
+  "en": "I'm the one who showed Tom how to make tomato sauce."
+ },
+ "3436208": {
+  "was": "Dies ist eine wertvolle Ergänzung unserer Sammlung.",
+  "also": [
+   "Erweiterung",
+   "Bereicherung"
+  ]
+ },
+ "3997033": {
+  "was": "Nicht jede polizeiliche Ermittlung führt automatisch zur Inhaftierung eines Verdächtigen.",
+  "also": [
+   "Untersuchung"
+  ],
+  "en": "Not every police investigation automatically leads to a suspect being imprisoned."
+ },
+ "6975946": {
+  "was": "Die Kinder spielten, zum Verdruss der Eltern, im Schlamm.",
+  "also": [
+   "Ärger"
+  ]
+ },
+ "9871977": {
+  "was": "Ihr Bruder neckte sie wegen ihres neuen Freundes.",
+  "also": [
+   "ärgerte"
+  ]
+ },
+ "10645340": {
+  "was": "Zieh sofort die Fußballschuhe aus! Du machst sonst mit den Stollen das Parkett kaputt.",
+  "en": "Take those football boots off right now! Otherwise you'll ruin the parquet with the studs."
+ },
+ "8901568": {
+  "was": "Montag ist der erste Werktag der Woche.",
+  "also": [
+   "Arbeitstag"
+  ]
+ },
+ "12461089": {
+  "was": "Ich habe das Kennwort für mein Benutzerkonto vergessen.",
+  "also": [
+   "Passwort"
+  ]
+ },
+ "11034587": {
+  "was": "\"Wer nicht fühlt, kann nicht wissen\", sagte der heilige Augustinus.",
+  "de": "„Wer nicht fühlt, kann nicht wissen“, sagte der heilige Augustinus."
+ },
+ "3584833": {
+  "was": "Diese Wohnung befindet sich auf zwei Etagen.",
+  "also": [
+   "Stockwerken"
+  ]
+ },
+ "1718918": {
+  "was": "Es war ein sehr warmer Tag, als die Prinzessin in den Wald ging und sich auf den Rand des Brunnens setzte.",
+  "en": "It was a very warm day when the princess went into the forest and sat down on the edge of the well."
+ },
+ "10372003": {
+  "was": "Den Medien geht es mehr um Profit als um das Gemeinwohl.",
+  "also": [
+   "Allgemeinwohl"
+  ]
+ },
+ "775506": {
+  "was": "Die Bürgerwehr wurde gegründet, um im Ernstfall die Bürger zu schützen.",
+  "also": [
+   "Notfall"
+  ],
+  "en": "The militia was founded to protect the citizens in an emergency."
+ },
+ "4384637": {
+  "was": "Tom läuft oft splitterfasernackt durchs Haus.",
+  "also": [
+   "splitternackt"
+  ],
+  "en": "Tom often walks around the house stark naked."
+ },
+ "5157724": {
+  "was": "Das Problem mit Zitaten im Internet besteht darin, dass man nie genau wissen kann, ob sie authentisch sind.",
+  "also": [
+   "echt"
+  ],
+  "en": "The problem with quotes on the internet is that you can never know for sure whether they are authentic."
+ },
+ "5805731": {
+  "was": "Eine Stunde Schlafs vor Mitternacht ist so viel wert wie zwei danach.",
+  "also": [
+   "Schlafes",
+   "Schlaf"
+  ]
+ },
+ "12744692": {
+  "was": "Könntest du heute im Wohnzimmer saugen?",
+  "also": [
+   "staubsaugen"
+  ]
+ },
+ "12363245": {
+  "was": "Es gibt keine natürliche Feindseligkeit zwischen weißen und schwarzen Kindern.",
+  "also": [
+   "Feindschaft"
+  ]
+ },
+ "12418137": {
+  "was": "Ich will heute abend vor dem Fernseher ausspannen. Ich habe keine Lust auszugehen.",
+  "de": "Ich will heute Abend vor dem Fernseher ausspannen. Ich habe keine Lust auszugehen.",
+  "also": [
+   "entspannen"
+  ]
+ },
+ "12994114": {
+  "was": "Der Schiffer wohnt in einem kleinen Dorf.",
+  "also": [
+   "Kapitän"
+  ],
+  "en": "The boatman lives in a small village."
+ },
+ "3367067": {
+  "was": "Normalerweise ist es bei mir nicht so unaufgeräumt.",
+  "also": [
+   "unordentlich",
+   "chaotisch"
+  ],
+  "en": "My place isn't usually this untidy."
+ },
+ "12923642": {
+  "was": "Wenn man bei ortsansässigen Geschäften und Unternehmen kauft, hilft das der Wirtschaft dort, wo man wohnt.",
+  "also": [
+   "örtlichen",
+   "lokalen"
+  ],
+  "en": "Buying from local shops and businesses helps the economy where you live."
+ },
+ "8077380": {
+  "was": "Hast du das Video gesehen, wo Präsident Obama mit bloßen Händen eine Fliege erschlägt?",
+  "retire": "out of date"
+ },
+ "6068140": {
+  "was": "„Schwörst du, dass du für immer und ewig meine Freundin sein wirst?“ fragte Anne mit großem Nachdruck.",
+  "de": "„Schwörst du, dass du für immer und ewig meine Freundin sein wirst?“, fragte Anne mit großem Nachdruck.",
+  "en": "\"Do you swear that you'll be my friend for ever and ever?\" asked Anne with great emphasis."
+ },
+ "979628": {
+  "was": "Er ist jemand, auf den die Bezeichnung Bücherwurm zutreffen würde.",
+  "en": "He is someone you could call a bookworm."
+ },
+ "3760459": {
+  "was": "Sie haben vor, in die Vereinigten Staaten auszuwandern.",
+  "also": [
+   "zu emigrieren"
+  ],
+  "en": "They are planning to emigrate to the United States."
+ },
+ "4032989": {
+  "was": "Spinnen sind eklige kleine Kreaturen.",
+  "also": [
+   "Geschöpfe",
+   "Wesen"
+  ]
+ },
+ "3638076": {
+  "was": "Dieser Mantel ist mit Pelz gesäumt.",
+  "also": [
+   "besetzt"
+  ],
+  "en": "This coat is trimmed with fur."
+ },
+ "5891918": {
+  "was": "Angeblich ist jede Sprache erlernbar.",
+  "also": [
+   "lernbar"
+  ],
+  "en": "Supposedly every language can be learned."
+ },
+ "10190011": {
+  "was": "Sie hat die dreckigen Teller ins Waschbecken getan.",
+  "also": [
+   "schmutzigen"
+  ],
+  "en": "She put the dirty plates in the sink."
+ },
+ "8696774": {
+  "was": "In diesem Kult trägt jeder orangefarbene Kleidung wie im Gefängnis.",
+  "also": [
+   "orange"
+  ]
+ },
+ "12710163": {
+  "was": "Es ist unhöflich, sich mit den Ellbogen durch die Menge zu drängeln.",
+  "also": [
+   "drängen"
+  ]
+ },
+ "7940863": {
+  "was": "Da sprach der Herr zu Kain: Wo ist dein Bruder Abel? Er sprach: Ich weiß nicht; soll ich meines Bruders Hüter sein?",
+  "retire": "very old German from the Bible"
+ },
+ "809245": {
+  "was": "Die weißen Flecke sind von den Landkarten verschwunden. Sie siedelten in die Geschichtsbücher über.",
+  "also": [
+   "Flecken"
+  ]
+ },
+ "6377102": {
+  "was": "Diese elektrische Toilette ist mit allen Schikanen ausgestattet.",
+  "en": "This electric toilet comes with all the bells and whistles."
+ },
+ "3462290": {
+  "was": "Ich geh mal eben zum Briefkasten einen Brief einwerfen. Okay? Bis gleich.",
+  "also": [
+   "einstecken"
+  ],
+  "en": "I'm just popping to the letter box to post a letter. OK? See you in a minute."
+ },
+ "11537839": {
+  "was": "Es obliegt uns, ihn zu unterstützen.",
+  "retire": "old-fashioned German"
+ },
+ "11402247": {
+  "was": "Sie ist nicht mehr die heitere Frau von einst.",
+  "also": [
+   "fröhliche"
+  ],
+  "en": "She is no longer the cheerful woman she once was."
+ },
+ "11877797": {
+  "was": "Um kaltes Wasser heiß zu machen, muss man es erhitzen.",
+  "also": [
+   "erwärmen"
+  ]
+ },
+ "523374": {
+  "was": "Als ich die Wäsche an einem heiteren Tag während der Regenzeit trocknete, fühlte es sich an, als sei es schon Sommer.",
+  "also": [
+   "sonnigen"
+  ]
+ },
+ "11241999": {
+  "was": "Es hatte den Anschein, dass er von Misserfolgen verfolgt wurde.",
+  "en": "It seemed as if he was haunted by failures."
+ },
+ "9135586": {
+  "was": "Wir sind ein Volk, das aus vielen Völkern hervorgegangen ist.",
+  "also": [
+   "entstanden"
+  ]
+ },
+ "7005960": {
+  "was": "Die Federn des Vogels waren allesamt aus reinem Gold.",
+  "also": [
+   "purem"
+  ],
+  "en": "The bird's feathers were all made of pure gold."
+ },
+ "4860297": {
+  "was": "Wenn du mein kleines Dorf auf der Weltkarte suchen würdest, würdest du es nicht finden.",
+  "en": "If you looked for my little village on the world map, you wouldn't find it."
+ },
+ "7272955": {
+  "was": "Mut heißt sich mit Todesangst dennoch in den Sattel schwingen.",
+  "de": "Mut heißt, sich mit Todesangst dennoch in den Sattel zu schwingen."
+ },
+ "13357292": {
+  "was": "Ich habe nachgefragt, ob ich das wirklich müsse.",
+  "also": [
+   "gefragt"
+  ]
+ },
+ "3349628": {
+  "was": "Tom half der alten Dame in den Bus mit ihrer Einkaufstasche.",
+  "de": "Tom half der alten Dame mit ihrer Einkaufstasche in den Bus."
+ },
+ "8128364": {
+  "was": "Tom spürte, wie sein Mobiltelefon in der Innentasche seiner Jacke vibrierte.",
+  "also": [
+   "brummte"
+  ]
+ },
+ "12334506": {
+  "was": "Im Englischen wird das Relativpronomen oft weggelassen. Im Lateinischen ist das nie der Fall.",
+  "also": [
+   "ausgelassen"
+  ]
+ },
+ "10454678": {
+  "was": "Vor einigen Jahren hatte Tom gravierende Geldsorgen.",
+  "also": [
+   "schwere",
+   "ernste"
+  ],
+  "en": "A few years ago, Tom had serious money worries."
+ },
+ "5323095": {
+  "was": "Die Venus ist ungewöhnlich, weil sie sich andersherum dreht als die Erde und die meisten anderen Planeten.",
+  "also": [
+   "andersrum"
+  ]
+ },
+ "7981463": {
+  "was": "Hätten Sie etwas Günstigeres?",
+  "also": [
+   "Billigeres"
+  ],
+  "en": "Would you have anything cheaper?"
+ },
+ "3682904": {
+  "was": "Das Universum ist weder feindlich noch freundlich. Es ist einfach gleichgültig.",
+  "en": "The universe is neither hostile nor friendly. It's simply indifferent."
+ },
+ "4908219": {
+  "was": "Ich habe es mir angewöhnt, spät ins Bett zu gehen, viel zu spät.",
+  "en": "I've got into the habit of going to bed late, much too late."
+ },
+ "3780868": {
+  "was": "Ich will nicht, dass jeder im Netz Zugriff auf meine Fotos hat.",
+  "en": "I don't want everyone on the internet to have access to my photos."
+ },
+ "4543594": {
+  "was": "Es war einmal ein Kaiser, der ein großer Eroberer war und über mehr Länder gebot als irgendein anderer auf der Welt.",
+  "retire": "old fairy-tale German"
+ },
+ "6835666": {
+  "was": "In Großstädten ist die Luft verdreckt.",
+  "also": [
+   "verschmutzt"
+  ],
+  "en": "In big cities, the air is filthy."
+ },
+ "4417918": {
+  "was": "Ein Löwe als Haustier wäre furchteinflößend.",
+  "also": [
+   "beängstigend",
+   "angsteinflößend"
+  ],
+  "en": "A lion as a pet would be frightening."
+ },
+ "8898173": {
+  "was": "Ich hämmerte auf die Türe, aber niemand kam.",
+  "also": [
+   "klopfte"
+  ]
+ },
+ "13954197": {
+  "was": "Katharina macht eine Lehre im Ausland als Köchin.",
+  "en": "Katharina is doing an apprenticeship as a cook abroad."
+ },
+ "3349588": {
+  "was": "Meine Wohnung ist vollgestopft mit Sachen, die ich nie benutze.",
+  "en": "My flat is crammed full of things that I never use."
+ },
+ "12414150": {
+  "was": "Tom versuchte, die Tür mit einem Dietrich zu öffnen.",
+  "en": "Tom tried to open the door with a picklock."
+ },
+ "13881409": {
+  "was": "Bitte nicht die Interpunktion vergessen!",
+  "also": [
+   "Zeichensetzung"
+  ]
+ },
+ "10034691": {
+  "was": "Tom ist ein Veteran, nicht wahr?",
+  "en": "Tom is a veteran, isn't he?"
+ },
+ "11973841": {
+  "was": "Er ist sehr freigiebig mit seinem Geld und kauft viele Geschenke.",
+  "also": [
+   "freigebig",
+   "großzügig"
+  ],
+  "en": "He is generous with his money and buys a lot of presents."
+ },
+ "8285593": {
+  "was": "Am Freitag wird der begehrte Friedensnobelpreis verliehen.",
+  "en": "On Friday the coveted Nobel Peace Prize will be awarded."
+ },
+ "4448478": {
+  "was": "Morgen hab ich frei und plane auszuschlafen.",
+  "en": "Tomorrow I have the day off and plan to have a good lie-in."
+ },
+ "6789275": {
+  "was": "Tom wurde mit Blaulicht zum Krankenhaus gefahren.",
+  "en": "Tom was rushed to hospital with blue lights flashing."
+ },
+ "14099141": {
+  "was": "Hast du die Durchsage gehört? Auf welchem Gleis kommt der Zug an?",
+  "also": [
+   "Ansage"
+  ],
+  "en": "Did you hear the announcement? Which platform is the train arriving at?"
+ },
+ "6308084": {
+  "was": "Er stieg auf sein Pferd und zog mit seinem treuen Jagdhund auf der Suche nach weiteren Abenteuern durch die Welt.",
+  "retire": "old fairy-tale German"
+ },
+ "1089404": {
+  "was": "Der Unterschied zwischen einem \"richtigen Wort\" und einem \"fast richtigen Wort\" ist wie der Unterschied zwischen einem Blitz und einem Leuchtkäfer.",
+  "retire": "word joke that only works in English"
+ },
+ "7852002": {
+  "was": "Die Weihnachtsferien waren allzu schnell vorbei.",
+  "en": "The Christmas holidays were over all too soon."
+ },
+ "12660433": {
+  "was": "Wenn ihr Farbe im Garten haben wollt, pflanzt Erika.",
+  "also": [
+   "Heidekraut"
+  ]
+ },
+ "7329505": {
+  "was": "Ich muss rausbekommen, wer das kaputtgemacht hat.",
+  "also": [
+   "herausbekommen",
+   "rausfinden",
+   "herausfinden"
+  ],
+  "en": "I have to find out who broke this."
+ },
+ "12210112": {
+  "was": "Das Erlernen neuer Aspekte eines Themas ist entscheidend.",
+  "en": "Learning new aspects of a subject is crucial."
+ },
+ "3498093": {
+  "was": "Hören Sie auf, um den heißen Brei herumzureden!",
+  "en": "Stop beating about the bush!"
+ },
+ "13848623": {
+  "was": "Was für ein ungewöhnlicher Titel!",
+  "also": [
+   "außergewöhnlicher"
+  ]
+ },
+ "10518748": {
+  "was": "Wenn man zwei ungerade Zahlen addiert, kommt immer eine gerade Zahl dabei heraus.",
+  "also": [
+   "zusammenzählt"
+  ]
+ },
+ "5861189": {
+  "was": "Der Krieg schwächt und macht ärmer, selbst wenn man gewinnt.",
+  "en": "War weakens you and makes you poorer, even if you win."
+ },
+ "7233553": {
+  "was": "Nicht nur Tauben, sondern auch Touristen sind jeden Tag in Scharen auf dem Markusplatz zugegen.",
+  "en": "Not only pigeons but also tourists are on St Mark's Square in droves every day."
+ },
+ "6185424": {
+  "was": "Sami überdachte seine Optionen.",
+  "en": "Sami thought over his options."
+ },
+ "11241747": {
+  "was": "Heute werden diese wichtigen Lebensräume durch eine Vielzahl menschlicher Tätigkeiten bedroht.",
+  "also": [
+   "Habitate"
+  ]
+ },
+ "13843702": {
+  "was": "Es ist schwierig, ein vor Tausenden von Jahren geschriebenes Buch richtig zu interpretieren.",
+  "also": [
+   "verfasstes"
+  ]
+ },
+ "12605689": {
+  "was": "Hast du dein Zeug wiedergekriegt?",
+  "also": [
+   "zurückbekommen",
+   "wiederbekommen",
+   "zurückgekriegt"
+  ]
+ },
+ "12602065": {
+  "was": "Es ist unmöglich vorherzusagen, was geschehen wird.",
+  "also": [
+   "vorauszusagen"
+  ],
+  "de": "Es ist unmöglich, vorherzusagen, was geschehen wird.",
+  "en": "It's impossible to predict what will happen."
+ },
+ "13618887": {
+  "was": "Auch Muttersprachler machen manchmal Fehler, aber typischerweise nicht die gleichen wie Nichtmuttersprachler.",
+  "also": [
+   "normalerweise",
+   "üblicherweise"
+  ],
+  "en": "Native speakers sometimes make mistakes too, but typically not the same ones as non-native speakers."
+ },
+ "12024571": {
+  "was": "Ich bin eine zuverlässige und verantwortungsbewusste Person auf der Arbeit.",
+  "also": [
+   "verlässliche"
+  ]
+ },
+ "4870291": {
+  "was": "Schließlich fiel er solcher Schwermut anheim, dass er glaubte, er müsse seinem Leben ein Ende setzen.",
+  "retire": "not suitable for practice"
+ },
+ "6060995": {
+  "was": "Warum brummen Hummeln?",
+  "also": [
+   "summen"
+  ]
+ },
+ "1936041": {
+  "was": "Nachdem er drei alkoholische Getränke zu sich genommen hatte, wurde der Mann bewusstlos.",
+  "en": "After he had had three alcoholic drinks, the man passed out."
+ },
+ "12422972": {
+  "was": "Tom wurde Gelegenheit gegeben, seine Aussage zurückzunehmen, aber er entschied sich dagegen.",
+  "also": [
+   "zu widerrufen"
+  ]
+ },
+ "4471606": {
+  "was": "Die Leute schütten einem Schankwirt oft ihr Herz aus.",
+  "en": "People often pour out their hearts to a barman."
+ },
+ "12875947": {
+  "was": "Ich habe so viele Hot dogs gegessen, wie ich konnte.",
+  "retire": "only half a word"
+ },
+ "11336990": {
+  "was": "Herr Wald kam an die Tür und sprach mit Tonis Mutter.",
+  "en": "Mr Wald came to the door and spoke to Toni's mother."
+ },
+ "914546": {
+  "was": "Das ist zwar nur ein kleines und lautes Appartement, aber ich wohne in ihm und nenne es mein Zuhause.",
+  "also": [
+   "Apartment"
+  ],
+  "en": "It may only be a small, noisy flat, but I live in it and call it my home."
+ },
+ "10790203": {
+  "was": "Tom hat eine Narbe an seinem Handgelenk, die von einem Selbstmordversuch stammt.",
+  "retire": "not suitable for practice"
+ },
+ "13848835": {
+  "was": "Sie hat sich eingeloggt, um etwas online zu kaufen.",
+  "also": [
+   "angemeldet"
+  ],
+  "en": "She logged in to buy something online."
+ },
+ "2911165": {
+  "was": "Er ist jünger als die meisten von uns, hat sich jedoch bereits als kompetenter Fachmann empfohlen.",
+  "also": [
+   "fähiger"
+  ],
+  "en": "He is younger than most of us, but he has already proved himself to be a competent specialist."
+ },
+ "3760285": {
+  "was": "Tom ist mit dreißig nach Australien eingewandert.",
+  "also": [
+   "ausgewandert"
+  ],
+  "en": "Tom immigrated to Australia at the age of thirty."
+ },
+ "8803689": {
+  "was": "Tom und Maria lösten ihre Verlobung auf.",
+  "en": "Tom and Mary broke off their engagement."
+ },
+ "4174988": {
+  "was": "Sie wurde in die Psychiatrie eingewiesen.",
+  "en": "She was admitted to a psychiatric hospital."
+ },
+ "12626615": {
+  "was": "Du hast meine allerhöchste Anerkennung.",
+  "also": [
+   "höchste"
+  ],
+  "en": "You have my highest respect."
+ },
+ "1929054": {
+  "was": "Es war unzweifelhaft, dass die Einwohner dieser Insel abscheuliche Verbrechen verübt hatten.",
+  "also": [
+   "schreckliche",
+   "grausame"
+  ],
+  "en": "There was no doubt that the inhabitants of this island had committed horrible crimes."
+ },
+ "9101621": {
+  "was": "Tom stellte die einstige Pracht des Gartens wieder her.",
+  "also": [
+   "frühere",
+   "ehemalige"
+  ]
+ },
+ "4472163": {
+  "was": "Ein Kühlschrank hemmt, dass Lebensmittel schlecht werden.",
+  "retire": "wrong German (it should be \"verhindert\")"
+ },
+ "10627069": {
+  "was": "Tom ist kein solcher Schürzenjäger mehr wie früher.",
+  "also": [
+   "Frauenheld",
+   "Weiberheld"
+  ]
+ },
+ "708230": {
+  "was": "Die alte Zigeunerin bewegte ihre Hand über der Kristallkugel, schaute hinein und erblickte meine Zukunft.",
+  "retire": "offensive, outdated"
+ },
+ "11557395": {
+  "was": "Plötzlich wirbelte ein Windstoß die Oberfläche des Teiches auf.",
+  "en": "Suddenly a gust of wind stirred up the surface of the pond."
+ },
+ "11839693": {
+  "was": "Diego hörte es im Busch wieder rascheln.",
+  "en": "Diego heard the bushes rustle again."
+ },
+ "8599307": {
+  "was": "Deine Füße sind angeschwollen, weil deine Schuhe zu klein sind.",
+  "also": [
+   "geschwollen"
+  ]
+ },
+ "10626654": {
+  "was": "Ich hasse Englisch und alles, was damit zusammenhängt.",
+  "en": "I hate English and everything to do with it."
+ },
+ "12960490": {
+  "was": "Mir schmerzt das Herz zu sehr als dass ich mich die Nacht hindurch ergötzen, zechen und feiern könnte.",
+  "retire": "old poetic German"
+ },
+ "10675916": {
+  "was": "Auf der Insel nistet eine kleine Population von Pinguinen.",
+  "also": [
+   "brütet"
+  ]
+ },
+ "8362199": {
+  "was": "Die Besucher sind gebeten, die Ausstellungsstücke nicht zu berühren.",
+  "also": [
+   "Exponate"
+  ]
+ },
+ "6819069": {
+  "was": "Der Kriminalpolizei zufolge hat Tom seine Freundin stranguliert.",
+  "retire": "not suitable for practice"
+ },
+ "13029422": {
+  "was": "Manche Analytiker betrachten Somalia als den gescheiterten Staat schlechthin.",
+  "en": "Some analysts regard Somalia as the ultimate failed state."
+ },
+ "8175302": {
+  "was": "Tom fing an, sich merkwürdig zu gebaren.",
+  "retire": "old-fashioned German"
+ },
+ "8819077": {
+  "was": "Alle Unsterblichen sind erwachsen: es sind keine Kinder unter ihnen.",
+  "de": "Alle Unsterblichen sind erwachsen: Es sind keine Kinder unter ihnen."
+ },
+ "8222395": {
+  "was": "Ich habe ihm versprochen, dass ich die ganze Benutzeroberfläche übersetzen würde.",
+  "en": "I promised him that I would translate the whole user interface."
+ },
+ "10060024": {
+  "was": "Tom überlegt, ob er in eine Holzhütte irgendwo im Nirgendwo ziehen soll.",
+  "also": [
+   "Blockhütte"
+  ],
+  "en": "Tom is wondering whether to move into a wooden hut somewhere in the middle of nowhere."
+ },
+ "13796023": {
+  "was": "Du bist der Einzige, den ich kenne, der nicht mit Tom klarkommt.",
+  "also": [
+   "zurechtkommt",
+   "auskommt"
+  ]
+ },
+ "8120674": {
+  "was": "Diese Apfelsorte schmeckt mir nicht.",
+  "en": "I don't like this variety of apple."
+ },
+ "7128525": {
+  "was": "Ich muss mich gut vorbereiten, um nicht unangenehm aufzufallen.",
+  "en": "I have to prepare myself well so as not to attract attention in a bad way."
+ },
+ "10542448": {
+  "was": "Die spanische Polizei sucht mit Hubschraubern nach Gruppen sich draußen treffender Leute.",
+  "retire": "out of date"
+ },
+ "11520359": {
+  "was": "Sie konnte sich den Reißverschluss des Kleides nicht zuziehen.",
+  "also": [
+   "zumachen",
+   "hochziehen"
+  ],
+  "en": "She couldn't do up the zip of her dress."
+ },
+ "3703282": {
+  "was": "Wer fragt, ist fünf Minuten lang ein Narr; wer nicht fragt, bleibt ein Narr jetzt und immerdar.",
+  "retire": "old-fashioned German"
+ },
+ "10369546": {
+  "was": "Weißt du, was dir fehlt? Durchhaltevermögen und innerer Antrieb.",
+  "also": [
+   "Ausdauer",
+   "Beharrlichkeit"
+  ],
+  "en": "Do you know what you lack? Perseverance and inner drive."
+ },
+ "5763572": {
+  "was": "Ich wollte das gestern mit euch besprechen; ihr schient da aber nicht aufnahmebereit zu sein.",
+  "en": "I wanted to discuss this with you yesterday, but you didn't seem receptive."
+ },
+ "4208392": {
+  "was": "Ein Feuerwerk erleuchtete den Nachthimmel.",
+  "also": [
+   "erhellte"
+  ],
+  "en": "Fireworks lit up the night sky."
+ },
+ "6218294": {
+  "was": "Mary fand Toms Pipi-Fetisch widerwärtig.",
+  "retire": "not suitable for practice"
+ },
+ "6950528": {
+  "was": "Man soll anderen nicht zumuten, was man selbst nicht in Kauf zu nehmen bereit.",
+  "retire": "contains a mistake (the word \"ist\" is missing)"
+ },
+ "11569478": {
+  "was": "Der Analyst erfasste die Daten und fertigte einen Bericht an.",
+  "also": [
+   "sammelte"
+  ],
+  "en": "The analyst recorded the data and wrote a report."
+ },
+ "10614528": {
+  "was": "Man könnte das als terroristische Tat auslegen.",
+  "also": [
+   "deuten",
+   "interpretieren"
+  ],
+  "en": "You could interpret that as an act of terrorism."
+ },
+ "7349564": {
+  "was": "Ich angle nicht mehr so gern wie früher.",
+  "also": [
+   "fische"
+  ]
+ },
+ "8297602": {
+  "was": "In Algerien wird das Internet nicht zensiert.",
+  "en": "The internet isn't censored in Algeria."
+ },
+ "12524179": {
+  "was": "Tom spaltet Feuerholz.",
+  "also": [
+   "hackt"
+  ]
+ },
+ "10162359": {
+  "was": "Mit Hilfe von Beispielsätzen kann man sich eine Sprache schneller aneignen.",
+  "en": "With the help of example sentences, you can pick up a language faster."
+ },
+ "3964352": {
+  "was": "Die Leute umringten den verletzten Mann, aber machten Platz für den Arzt, als der am Unfallort eintraf.",
+  "en": "People crowded round the injured man, but made room for the doctor when he arrived at the scene of the accident."
+ },
+ "6037915": {
+  "was": "Die Farbe Grün wird oft mit Geld assoziiert.",
+  "also": [
+   "verbunden"
+  ]
+ },
+ "8224414": {
+  "was": "In jener Nacht war es bitterkalt.",
+  "also": [
+   "eiskalt"
+  ],
+  "en": "It was bitterly cold that night."
+ },
+ "7805290": {
+  "was": "Neil Armstrong ist einer von nur zwölf Menschen, welche die Mondoberfläche betreten haben.",
+  "en": "Neil Armstrong is one of only twelve people who have set foot on the surface of the moon."
+ },
+ "8989295": {
+  "was": "Wir essen Burger zu Mittag.",
+  "also": [
+   "Hamburger"
+  ]
+ },
+ "11118369": {
+  "was": "Wer verdammt noch mal glaubst du eigentlich, dass DU bist, Freundchen?",
+  "retire": "vulgar"
+ },
+ "7269522": {
+  "was": "Eine Pension ist ein kleines Hotel, das in der Regel ein Familienbetrieb ist.",
+  "en": "A guest house is a small hotel that is usually a family business."
+ },
+ "5846479": {
+  "was": "Tom bückte sich, um die Schnürsenkel seines Schuhs zuzubinden.",
+  "also": [
+   "zu binden"
+  ],
+  "en": "Tom bent down to tie his shoelaces."
+ },
+ "7819868": {
+  "was": "Als Tom die Nachricht hörte, erbleichte er.",
+  "also": [
+   "erblasste"
+  ]
+ },
+ "4296270": {
+  "was": "Englischunterricht ist in den meisten Ländern obligatorisch.",
+  "also": [
+   "verpflichtend",
+   "Pflicht"
+  ],
+  "en": "English lessons are compulsory in most countries."
+ },
+ "729806": {
+  "was": "Mein Vater hat angedeutet, dass unsere Sommerreise schon arrangiert war.",
+  "also": [
+   "organisiert",
+   "geplant"
+  ]
+ },
+ "1985767": {
+  "was": "Man sagt, Freitag der Dreizehnte sei ein Unglückstag.",
+  "en": "They say that Friday the thirteenth is an unlucky day."
+ },
+ "10177277": {
+  "was": "Tom hofft, dass Maria nicht degradiert wird.",
+  "also": [
+   "zurückgestuft"
+  ]
+ },
+ "7634270": {
+  "was": "Ein Verkehrszeichen sollte schon von weitem zu sehen sein.",
+  "also": [
+   "Verkehrsschild"
+  ],
+  "en": "A road sign should be visible from far away."
+ },
+ "6215987": {
+  "was": "Die alte Frau wurde von ihrem Enkelsohn begleitet.",
+  "also": [
+   "Enkel"
+  ]
+ },
+ "11778720": {
+  "was": "Ich bin sehr kälteempfindlich. Könnte ich noch eine Decke bekommen?",
+  "en": "I'm very sensitive to cold. Could I have another blanket?"
+ },
+ "6618166": {
+  "was": "Der Arzt sagt, ich solle beim Essen maßhalten.",
+  "also": [
+   "Maß halten"
+  ]
+ },
+ "8636092": {
+  "was": "Das Klopapier ist nach wie vor vergriffen.",
+  "also": [
+   "ausverkauft"
+  ]
+ },
+ "5248526": {
+  "was": "Verhalte dich bitte ruhig, damit du das Kind nicht weckst!",
+  "en": "Please be quiet so that you don't wake the child!"
+ },
+ "11267347": {
+  "was": "Tom hat im Mai seinen Magister gemacht.",
+  "also": [
+   "Master"
+  ]
+ },
+ "3982718": {
+  "was": "Es ist unmöglich diesen Fernseher zu reparieren, weil er vor zehn Jahren hergestellt wurde und man keine Ersatzteile mehr kaufen kann.",
+  "de": "Es ist unmöglich, diesen Fernseher zu reparieren, weil er vor zehn Jahren hergestellt wurde und man keine Ersatzteile mehr kaufen kann.",
+  "en": "It is impossible to repair this television because it was made ten years ago and you can't buy spare parts any more."
+ },
+ "10289468": {
+  "was": "Hör auf, dir, ohne zu fragen, meine Sachen auszuleihen!",
+  "also": [
+   "auszuborgen"
+  ],
+  "en": "Stop borrowing my things without asking!"
+ },
+ "13725340": {
+  "was": "Wähnt ihr euch unschlagbar?",
+  "retire": "old-fashioned German"
+ },
+ "12287140": {
+  "was": "Nachdem er einen Passanten angebellt hatte, zog sich der Hund wieder in seine Hundehütte zurück.",
+  "en": "After barking at a passer-by, the dog went back into its kennel."
+ },
+ "4901176": {
+  "was": "Vorgesetzten gegenüber verhält sie sich unterwürfig.",
+  "en": "She behaves submissively towards her superiors."
+ },
+ "8172279": {
+  "was": "Tom wollte unbedingt dazugehören.",
+  "en": "Tom desperately wanted to belong."
+ },
+ "7823778": {
+  "was": "Ich habe große Lust, die Seidenstraße zu bereisen.",
+  "en": "I'd really love to travel along the Silk Road."
+ },
+ "6818601": {
+  "was": "Deine Hühnersuppe ist vorzüglich.",
+  "en": "Your chicken soup is excellent."
+ },
+ "1361383": {
+  "was": "Diese Baumstämme werden im Allgemeinen per Schiff transportiert, aber eine gewisse Menge wird auch mit dem Zug befördert.",
+  "en": "These tree trunks are generally transported by ship, but a certain amount is also carried by train."
+ },
+ "12779319": {
+  "was": "Laylas Haare reichten ihr bis zum Nabel.",
+  "also": [
+   "Bauchnabel"
+  ]
+ },
+ "12615182": {
+  "was": "Habt ihr eure Angelrute vergessen?",
+  "also": [
+   "Angel"
+  ]
+ },
+ "11801975": {
+  "was": "Er muss sich einer OP unterziehen.",
+  "also": [
+   "Operation"
+  ],
+  "en": "He has to have an operation."
+ },
+ "12420208": {
+  "was": "In England habe ich Einzelheiten zu meiner Reise oft im Reiseführer nachgeschlagen.",
+  "also": [
+   "nachgelesen"
+  ],
+  "en": "In England, I often looked up details of my journey in the guidebook."
+ },
+ "3151086": {
+  "was": "Dem Dieb gelang es, durch die Vordertür einzutreten, die unverschlossen gelassen worden war.",
+  "en": "The thief managed to get in through the front door, which had been left unlocked."
+ },
+ "12883794": {
+  "was": "Es ist schon lange her, seit ich mal radgefahren bin.",
+  "retire": "old spelling (today: Rad gefahren)"
+ },
+ "11763618": {
+  "was": "Ich habe keine Ahnung, was hier abgeht.",
+  "also": [
+   "läuft",
+   "passiert"
+  ]
+ },
+ "6540684": {
+  "was": "Meine Phantasie ist wohl ein bisschen eingerostet – es ist so lange her, dass ich sie mal gebrauchte.",
+  "en": "My imagination is probably a bit rusty; it's been so long since I last used it."
+ },
+ "8677946": {
+  "was": "Das ist mein schönstes Kleid.",
+  "en": "This is my most beautiful dress."
+ },
+ "8523449": {
+  "was": "Herr Johnson, der Präsident des Klubs, wird gleich erscheinen.",
+  "also": [
+   "Clubs"
+  ],
+  "en": "Mr Johnson, the president of the club, will be here in a moment."
+ },
+ "8867907": {
+  "was": "Ich zeigte Tom die Skizzen, die ich angefertigt hatte.",
+  "also": [
+   "Zeichnungen"
+  ]
+ },
+ "6865874": {
+  "was": "Klebeband funktioniert als provisorische Lösung, hält aber nicht lange.",
+  "also": [
+   "vorübergehende"
+  ]
+ },
+ "4002334": {
+  "was": "Tom hat immer seine Unschuld bekräftigt und behauptet bis heute, dass er verleumdet wurde.",
+  "en": "Tom has always insisted that he is innocent, and claims to this day that he was slandered."
+ },
+ "10009736": {
+  "was": "Der Arzt verabreicht eine Injektion.",
+  "also": [
+   "gibt"
+  ],
+  "en": "The doctor is giving an injection."
+ },
+ "8713583": {
+  "was": "Soziale Gepflogenheiten erfordern oft Generationen, um sich zu ändern.",
+  "also": [
+   "Gewohnheiten",
+   "Bräuche"
+  ],
+  "en": "Social customs often take generations to change."
+ },
+ "4796447": {
+  "was": "Sie ordnet ihr Bücherregal jeden Monat.",
+  "also": [
+   "sortiert"
+  ]
+ },
+ "4881965": {
+  "was": "Eines Tages wirst du die Ernte deiner eigenen Saat einfahren müssen.",
+  "also": [
+   "einbringen"
+  ]
+ },
+ "10452105": {
+  "was": "Ein Stein kann je nach Bedarf beider Spieler bis zum Ende des Spiels im Atari verbleiben.",
+  "retire": "unclear content"
+ },
+ "8638901": {
+  "was": "Ist dieser Pilz genießbar?",
+  "also": [
+   "essbar"
+  ]
+ },
+ "533795": {
+  "was": "Süß und ehrenvoll ist es, für das Vaterland zu sterben.",
+  "retire": "not suitable for practice"
+ },
+ "5889564": {
+  "was": "Meinst du, dich in der Wahl des Berufs geirrt zu haben?",
+  "also": [
+   "Berufes"
+  ],
+  "en": "Do you think you made the wrong choice of career?"
+ },
+ "6314181": {
+  "was": "Damals waren wir noch jung, voller Abenteuerlust und unser Tatendrang kannte keine Grenzen.",
+  "en": "Back then we were still young and full of adventure, and our energy knew no bounds."
+ },
+ "12441280": {
+  "was": "Mary hat in ihrem Kalender nachgeschaut.",
+  "also": [
+   "nachgesehen"
+  ],
+  "en": "Mary looked in her diary."
+ },
+ "10067979": {
+  "was": "Sie hilft ihrer Mutter jeden Morgen in der Küche bei der Zubereitung des Frühstücks.",
+  "also": [
+   "Frühstückes"
+  ]
+ },
+ "8560021": {
+  "was": "Wir haben uns getrennt. Genauer gesagt hat sie mich abserviert.",
+  "also": [
+   "abgeschossen"
+  ],
+  "en": "We split up. To be more precise, she dumped me."
+ },
+ "12614810": {
+  "was": "Zitronensäure hat bei mir früher immer Migräne ausgelöst.",
+  "en": "Citric acid always used to give me migraines."
+ },
+ "6441440": {
+  "was": "Du könntest als lebendes Standbild auf dem Marktplatz Geld für einen guten Zweck sammeln.",
+  "en": "You could collect money for a good cause by being a living statue in the market square."
+ },
+ "3929621": {
+  "was": "Heutzutage ist Seilspringen aus der Mode gekommen.",
+  "also": [
+   "Seilhüpfen"
+  ],
+  "en": "Nowadays, skipping has gone out of fashion."
+ },
+ "12642848": {
+  "was": "Ihr verhaltet euch so, als ob nichts geschehen wäre.",
+  "also": [
+   "benehmt"
+  ],
+  "en": "You are behaving as if nothing had happened."
+ },
+ "12337342": {
+  "was": "Ich verberge die Wahrheit nicht vor denen.",
+  "also": [
+   "verheimliche",
+   "verstecke"
+  ]
+ },
+ "10176529": {
+  "was": "Wenn Tom nicht zur Stelle gewesen wäre, lebtest du jetzt nicht mehr.",
+  "en": "If Tom hadn't been there, you wouldn't be alive now."
+ },
+ "11806595": {
+  "was": "Sie begab sich auf die Suche nach einem Arzt für ihr krankes Kind.",
+  "en": "She went looking for a doctor for her sick child."
+ },
+ "8871168": {
+  "was": "Ohne mit irgend jemandem zu sprechen, ging Tom nach dem Spiel zurück in den Umkleideraum.",
+  "en": "After the game, Tom went back to the changing room without speaking to anyone."
+ },
+ "11603186": {
+  "was": "Wann hast du das letztemal einen Ölwechsel machen lassen?",
+  "de": "Wann hast du das letzte Mal einen Ölwechsel machen lassen?"
+ },
+ "12190194": {
+  "was": "Nein, Oma, Michi war heute nicht da. Die Zeitung hat Tanja geholt.",
+  "en": "No, Grandma, Michi wasn't here today. It was Tanja who picked up the paper."
+ },
+ "12422789": {
+  "was": "Wenn man genau genug hinschaut, findet man, was man sucht.",
+  "also": [
+   "hinsieht"
+  ]
+ },
+ "4655943": {
+  "was": "Sie saß umringt von ihren Enkeln.",
+  "also": [
+   "Enkelkindern"
+  ]
+ },
+ "3372249": {
+  "was": "Maria ist an Toms Stimmungen gewöhnt.",
+  "also": [
+   "Launen"
+  ]
+ },
+ "5587988": {
+  "was": "Tom pumpte am Strand das Schlauchboot mit der Luftpumpe auf.",
+  "en": "On the beach, Tom inflated the rubber dinghy with the air pump."
+ },
+ "13505259": {
+  "was": "Früher habe ich viel Kaffe getrunken, jetzt trinke ich gar keinen mehr.",
+  "retire": "spelling mistake in the gap (it should be \"Kaffee\")"
+ },
+ "6552124": {
+  "was": "Der Halleysche Komet ist möglicherweise der berühmteste aller Zeiten.",
+  "en": "Halley's Comet is possibly the most famous comet of all time."
+ },
+ "12417714": {
+  "was": "Bis die Feuerwehr eintraf, war das ganze Haus schon niedergebrannt.",
+  "also": [
+   "abgebrannt"
+  ],
+  "en": "By the time the fire brigade arrived, the whole house had already burnt down."
+ },
+ "13255469": {
+  "was": "Es hat seinem Selbstwertgefühl einen schweren Schlag versetzt, bei der Prüfung durchzufallen.",
+  "en": "Failing the exam dealt a heavy blow to his self-esteem."
+ },
+ "1164": {
+  "was": "Fast die Hälfte der Männer in Großbritannien schenkt ihrer Partnerin regelmäßig Schokolade, besonders zu deren Geburtstag.",
+  "en": "Almost half the men in Great Britain regularly give their partner chocolate, especially for her birthday."
+ },
+ "11914673": {
+  "was": "Er kennt die Bezeichnungen der Autos.",
+  "also": [
+   "Namen"
+  ]
+ },
+ "7589213": {
+  "was": "Sei wachsam, wenn du eine belebte Straße überquerst!",
+  "also": [
+   "befahrene"
+  ]
+ },
+ "12945967": {
+  "was": "Der Typ wurde an einem Pfahl festgebunden.",
+  "also": [
+   "Pfosten"
+  ],
+  "en": "The guy was tied to a post."
+ },
+ "3985747": {
+  "was": "Wir leben nicht um eitler Unterhaltung willen.",
+  "retire": "old-fashioned German"
+ },
+ "12901460": {
+  "was": "Er bereut es nie, zuwenig gegessen zu haben.",
+  "retire": "old spelling (today: zu wenig)"
+ },
+ "6107623": {
+  "was": "Die Ägypter erbauten diesen Tempel zu Ehren von Pharao Ramses II.",
+  "also": [
+   "bauten",
+   "errichteten"
+  ]
+ },
+ "5821525": {
+  "was": "Maria hat dicke Dinger.",
+  "retire": "vulgar"
+ },
+ "12337429": {
+  "was": "Vergeltung ist unausweichlich.",
+  "also": [
+   "Rache"
+  ]
+ },
+ "8805375": {
+  "was": "Wirbelsäulengymnastik beugt Rückenschmerzen vor.",
+  "also": [
+   "Rückengymnastik"
+  ]
+ },
+ "10465259": {
+  "was": "Es dauerte lange, bis Tom endlich aus sich herauskam.",
+  "en": "It took a long time for Tom to finally come out of his shell."
+ },
+ "9525687": {
+  "was": "Die Aufständischen plünderten Läden und zündeten Mülltonnen an.",
+  "en": "The rebels looted shops and set rubbish bins on fire."
+ },
+ "12182549": {
+  "was": "Die drei landeten mit dem Fallschirm in der kasachischen Steppe auf der Erde.",
+  "en": "The three landed by parachute on the Kazakh steppe."
+ },
+ "12632501": {
+  "was": "Huhu! Ich wollte nur mal fragen, ob du heute abend Zeit hast.",
+  "en": "Yoo-hoo! I just wanted to ask whether you're free this evening.",
+  "de": "Huhu! Ich wollte nur mal fragen, ob du heute Abend Zeit hast."
+ },
+ "12735251": {
+  "was": "Was ist die Etymologie dieses Wortes?",
+  "also": [
+   "Herkunft"
+  ]
+ },
+ "12018234": {
+  "was": "Ich weiß, dass Tom ein Schwindler ist.",
+  "also": [
+   "Betrüger",
+   "Hochstapler"
+  ]
+ },
+ "12586013": {
+  "was": "Muslime und Juden feiern kein Weihnachten. Es ist ein christlicher Feiertag.",
+  "en": "Muslims and Jews don't celebrate Christmas. It's a Christian holiday."
+ },
+ "1060257": {
+  "was": "Wenn schließlich die sprachlichen Barrieren fallen, bleiben die wirtschaftlichen und politischen übrig. Das ist grausamer.",
+  "also": [
+   "Hürden"
+  ],
+  "en": "When the language barriers finally fall, the economic and political ones remain. That is crueller."
+ },
+ "6633893": {
+  "was": "Haben Sie in letzter Zeit an Körpergewicht verloren?",
+  "also": [
+   "Gewicht"
+  ]
+ },
+ "7883568": {
+  "was": "Stell keine Fragen! Die Verordnung kommt von ganz oben.",
+  "also": [
+   "Anordnung"
+  ],
+  "en": "Don't ask questions! The order comes from the very top."
+ },
+ "4729013": {
+  "was": "Entschuldige, dass ich dich belästige.",
+  "also": [
+   "störe"
+  ]
+ },
+ "795433": {
+  "was": "Die Passagiere schliefen in ihren Kabinen, als das Schiff mit einem riesigen Eisberg kollidierte.",
+  "also": [
+   "zusammenstieß"
+  ],
+  "en": "The passengers were asleep in their cabins when the ship collided with a huge iceberg."
+ },
+ "3567947": {
+  "was": "Glaubst du an die Reinkarnation?",
+  "also": [
+   "Wiedergeburt"
+  ]
+ },
+ "8357865": {
+  "was": "Die Heizkörper waren kaum warm; daher war es in der Wohnung kalt.",
+  "also": [
+   "Heizungen"
+  ]
+ },
+ "7016190": {
+  "was": "Ich fühle mich kraftlos.",
+  "also": [
+   "schwach"
+  ],
+  "en": "I feel weak."
+ },
+ "2083013": {
+  "was": "Er ist ein vielbeschäftigter Mann, so dass Sie ihn nur über Telefon kontaktieren können.",
+  "also": [
+   "viel beschäftigter"
+  ],
+  "en": "He's a very busy man, so you can only contact him by phone."
+ },
+ "1707115": {
+  "was": "Der Irrtum ist recht gut, solange wir jung sind; man muss ihn nur nicht mit ins Alter schleppen.",
+  "also": [
+   "nehmen"
+  ],
+  "en": "Errors are all very well as long as we are young; we just mustn't drag them with us into old age."
+ },
+ "11220575": {
+  "was": "Sie hat versucht, ihre Ängste zu beschwichtigen, aber sie hat sie nur noch verstärkt.",
+  "en": "She tried to calm her fears, but she only made them stronger.",
+  "also": [
+   "besänftigen"
+  ]
+ },
+ "12284669": {
+  "was": "Wenn du diesen Brief erhältst, habe ich das Land bereits verlassen.",
+  "also": [
+   "bekommst"
+  ]
+ },
+ "5746467": {
+  "was": "Ich weiß aus eigener Erfahrung, dass jedes Zusammentreffen mit ihm einen üblen Nachgeschmack hinterlässt.",
+  "also": [
+   "Beigeschmack"
+  ],
+  "en": "I know from my own experience that every encounter with him leaves a nasty aftertaste."
+ },
+ "7059516": {
+  "was": "Ich gebe dir meine roten Schuhe, wenn du ihn mir zurückgibst.",
+  "also": [
+   "wiedergibst"
+  ]
+ },
+ "9191697": {
+  "was": "Nähen ist mir die liebste Freizeitbeschäftigung. Es entspannt mich.",
+  "also": [
+   "Beschäftigung"
+  ],
+  "en": "Sewing is my favourite pastime. It relaxes me."
+ },
+ "13662403": {
+  "was": "Du bist todunglücklich, nicht wahr?",
+  "en": "You're terribly unhappy, aren't you?"
+ },
+ "8208552": {
+  "was": "Es ist mir egal, ob ich meine Kompetenzen überschreite. Ich will, dass was geschieht!",
+  "also": [
+   "Befugnisse"
+  ],
+  "en": "I don't care whether I'm overstepping my authority. I want something to happen!"
+ },
+ "2725121": {
+  "was": "Ihm blieben nur zwei Möglichkeiten, um sich etwas Essbares zu verschaffen: er musste entweder arbeiten oder betteln gehen.",
+  "de": "Ihm blieben nur zwei Möglichkeiten, um sich etwas Essbares zu verschaffen: Er musste entweder arbeiten oder betteln gehen.",
+  "en": "He had only two ways left to get something to eat: he had to either work or beg."
+ },
+ "12420343": {
+  "was": "Sport ist wirkungsvoll, um Freundschaft zu pflegen.",
+  "retire": "unnatural German"
+ },
+ "4772524": {
+  "was": "Sie empfingen die Eingeladenen.",
+  "also": [
+   "begrüßten"
+  ],
+  "en": "They received the invited guests."
+ },
+ "13957405": {
+  "was": "Die Stadtverwaltung organisiert im Laufe des Jahres mehrere kulturelle Veranstaltungen.",
+  "also": [
+   "Stadt"
+  ]
+ },
+ "5867526": {
+  "was": "Die Polizei versuchte, die Leute von der Unfallstelle fernzuhalten.",
+  "also": [
+   "Unglücksstelle"
+  ],
+  "en": "The police tried to keep people away from the scene of the accident."
+ },
+ "7458789": {
+  "was": "Von der Liebe berührt, wird jeder zum Poeten.",
+  "also": [
+   "Dichter"
+  ]
+ },
+ "12448497": {
+  "was": "Aus diesem Gefängnis entkommt nie jemand.",
+  "also": [
+   "entflieht"
+  ]
+ },
+ "11983259": {
+  "was": "Terroristen wollten das Gebäude in die Luft sprengen.",
+  "en": "Terrorists wanted to blow up the building."
+ },
+ "12584077": {
+  "was": "Heute morgen habe ich viel gehustet.",
+  "de": "Heute Morgen habe ich viel gehustet."
+ },
+ "7011396": {
+  "was": "Tom hatte mehr Geld, als er zum Leben brauchte; daher beschloss er, den Rest zu benützen, um als Wohltäter aufzutreten.",
+  "en": "Tom had more money than he needed to live on, so he decided to use the rest to act as a benefactor."
+ },
+ "11721118": {
+  "was": "Das Glück eines Mannes und einer Frau ist das Wunderbarste, was es auf der Welt gibt.",
+  "en": "The happiness of a man and a woman is the most wonderful thing in the world.",
+  "also": [
+   "Schönste"
+  ]
+ },
+ "12596517": {
+  "was": "Kinder werden böse, wenn es nicht gerecht zugeht.",
+  "en": "Children get angry when things aren't fair."
+ },
+ "5234096": {
+  "was": "Wenn nicht alle nach seiner Pfeife tanzen, so schmollt er.",
+  "en": "If not everyone dances to his tune, he sulks."
+ },
+ "7809469": {
+  "was": "Er neigt zu einer abstrakten Ausdrucksweise.",
+  "en": "He tends to express himself in an abstract way."
+ },
+ "12086540": {
+  "was": "Er war, gelinde gesagt, ziemlich leichtfertig.",
+  "en": "He was rather careless, to put it mildly."
+ },
+ "2802032": {
+  "was": "Die Zeitung begann Leser zu verlieren, als sie auf einen ihrer populärsten Autoren verzichtete.",
+  "en": "The newspaper began to lose readers when it did without one of its most popular authors."
+ },
+ "8224424": {
+  "was": "Die Ärzte glaubten, dass die frische Bergluft die beste Behandlung gegen Erkrankungen der Lunge böte.",
+  "also": [
+   "bieten würde"
+  ],
+  "en": "The doctors believed that the fresh mountain air was the best treatment for diseases of the lungs."
+ },
+ "6057918": {
+  "was": "Der Astrologie zufolge beeinflussen die Phasen des Mondes unser Leben.",
+  "en": "According to astrology, the phases of the moon influence our lives."
+ },
+ "12693915": {
+  "was": "Hat verfügt über keine solche Beobachtungsgabe wie ich.",
+  "retire": "contains a mistake (\"Hat\" instead of \"Tom\")"
+ },
+ "5080264": {
+  "was": "In Wirklichkeit wird alles nur mit Panzerband und Kabelbinden zusammengehalten.",
+  "en": "In reality, everything is only held together by duct tape and cable ties."
+ },
+ "13745455": {
+  "was": "Wir sind eine Nation von Dummköpfen.",
+  "also": [
+   "Idioten",
+   "Narren"
+  ]
+ },
+ "10011914": {
+  "was": "Man soll nichts des günstigen Preises wegen kaufen, was man gar nicht haben will.",
+  "en": "You shouldn't buy something you don't want at all just because of the low price."
+ },
+ "3412243": {
+  "was": "Wir unterbrechen das Programm für eine wichtige Durchsage.",
+  "also": [
+   "Mitteilung"
+  ],
+  "en": "We interrupt the programme for an important announcement."
+ },
+ "4079754": {
+  "was": "Tom und seine Kumpels sind durch die Kneipen gezogen und waren alle am Ende ziemlich betrunken.",
+  "also": [
+   "Kumpel"
+  ],
+  "en": "Tom and his mates went on a pub crawl, and in the end they were all pretty drunk."
+ },
+ "3702378": {
+  "was": "Du bist ersetzbar.",
+  "also": [
+   "austauschbar"
+  ]
+ },
+ "11863034": {
+  "was": "Kein neuer Schrecken kann fürchterlicher sein als die tägliche Tortur der Normalität.",
+  "also": [
+   "schrecklicher",
+   "furchtbarer"
+  ]
+ },
+ "12641899": {
+  "was": "Ich bin ein standhafter Unterstützer der sprachlichen Reinheit.",
+  "also": [
+   "Befürworter",
+   "Verfechter"
+  ]
+ },
+ "11828442": {
+  "was": "Wir wohnen bereits zu viert in der Mietwohnung.",
+  "en": "There are already four of us living in the rented flat."
+ },
+ "13560409": {
+  "was": "Es weht ein nördlicher Wind, der den Winter mitbringt.",
+  "en": "A north wind is blowing, bringing winter with it."
+ },
+ "3883045": {
+  "was": "Die Königin sah etwas Schwarzes auf dem Meere, das heranzukommen schien.",
+  "retire": "old fairy-tale German"
+ },
+ "5065836": {
+  "was": "Wer mit seinem Schnarchen andere Schläfer weckt, muss draußen schlafen.",
+  "en": "Anyone who wakes other sleepers with their snoring has to sleep outside."
+ },
+ "6126536": {
+  "was": "Toms Forderungen wurden immer unverschämter.",
+  "also": [
+   "dreister",
+   "frecher"
+  ]
+ },
+ "14059963": {
+  "was": "Leichtfertigkeit kennzeichnet nämlich die blühende Jugend, Klugheit das Alter.",
+  "retire": "old-fashioned German"
+ },
+ "727400": {
+  "was": "In meinem Bekanntenkreis gibt es zwei Personen, die Berufssänger sind.",
+  "also": [
+   "Freundeskreis"
+  ]
+ },
+ "6554473": {
+  "was": "Tom packt seine Geschenke immer so kunstvoll ein, dass man sie gar nicht öffnen möchte.",
+  "en": "Tom always wraps his presents so artistically that you don't want to open them at all."
+ },
+ "6581493": {
+  "was": "Lass uns irgendwo hingehen, wo es gemütlicher ist!",
+  "en": "Let's go somewhere cosier!"
+ },
+ "7536330": {
+  "was": "Tom und Maria wussten, dass ihnen die Entlassung bevorstand.",
+  "en": "Tom and Mary knew that they were about to be dismissed."
+ },
+ "14032051": {
+  "was": "Ich lausche den Klängen der Natur, fernab vom Straßenlärm.",
+  "also": [
+   "Geräuschen"
+  ],
+  "en": "I listen to the sounds of nature, far from the noise of the road."
+ },
+ "6974319": {
+  "was": "Dauerhafter Friede kann nicht zum Preis der Freiheit anderer Menschen erkauft werden.",
+  "also": [
+   "gekauft"
+  ]
+ },
+ "5797721": {
+  "was": "Das vier Jahre alte Wunderkind komponierte eine Sinfonie.",
+  "also": [
+   "schrieb"
+  ]
+ },
+ "12603649": {
+  "was": "Du bist wirklich einmalig.",
+  "also": [
+   "einzigartig"
+  ],
+  "en": "You really are unique."
+ },
+ "5890657": {
+  "was": "Tom schenkte seine sämtlichen Bücher der Stadtbibliothek.",
+  "also": [
+   "Stadtbücherei"
+  ]
+ },
+ "13115029": {
+  "was": "Keine Hektik! Wir haben massenhaft Zeit.",
+  "also": [
+   "genug",
+   "reichlich"
+  ]
+ },
+ "12399065": {
+  "was": "Er ist schon seit zehn Jahren Gefängniswärter.",
+  "also": [
+   "Gefängnisaufseher",
+   "Gefängniswächter"
+  ]
+ },
+ "6862073": {
+  "was": "Du kapierst nicht, was ich sage.",
+  "also": [
+   "verstehst",
+   "begreifst"
+  ]
+ },
+ "8684139": {
+  "was": "In solchen Augenblicken denke ich nicht an all das Elend, sondern an das Schöne, das noch übrigbleibt.",
+  "also": [
+   "übrig bleibt"
+  ]
+ },
+ "6967105": {
+  "was": "Tom ernährt sich von veganer Rohkost.",
+  "en": "Tom lives on raw vegan food."
+ },
+ "6639892": {
+  "was": "Ich habe einen Arzttermin für Montag um halb drei gemacht.",
+  "en": "I've made a doctor's appointment for half past two on Monday."
+ },
+ "8634084": {
+  "was": "Die Pyramiden von Gizeh in Ägypten gehören zu den ältesten Bauwerken der Welt.",
+  "en": "The pyramids of Giza in Egypt are among the oldest structures in the world."
+ },
+ "13757969": {
+  "was": "Hättet ihr etwas dagegen, wenn wir jetzt zu Mittag äßen?",
+  "also": [
+   "essen würden"
+  ]
+ },
+ "3994127": {
+  "was": "Ärzte haben in der Regel keine Ausbildung in Kindererziehung.",
+  "en": "Doctors usually have no training in bringing up children."
+ },
+ "4195365": {
+  "was": "Ich sehe meine Kurzsichtigkeit nicht als Handicap an.",
+  "also": [
+   "Behinderung"
+  ],
+  "en": "I don't see my short-sightedness as a handicap."
+ },
+ "10025235": {
+  "was": "Welches Tier wäre ein geeignetes Maskottchen für Tatoeba?",
+  "also": [
+   "passendes"
+  ],
+  "en": "Which animal would be a suitable mascot for Tatoeba?"
+ },
+ "8195826": {
+  "was": "Ich wüsste gerne, was seinen Gesinnungswandel herbeigeführt hat.",
+  "also": [
+   "bewirkt",
+   "verursacht"
+  ],
+  "en": "I'd like to know what brought about his change of heart."
+ },
+ "10914844": {
+  "was": "Sie markieren ihr Territorium mit Kot und Urin.",
+  "retire": "not suitable for practice"
+ },
+ "481968": {
+  "was": "Beachte, dass das Theorem nicht die Existenz eines solchen Objekts voraussetzt.",
+  "retire": "too specialised"
+ },
+ "10057658": {
+  "was": "In einer Schachpartie basieren viele taktische Bewegungen auf der Fähigkeit von Springer, zwei gegnerische Figuren gleichzeitig anzugreifen.",
+  "de": "In einer Schachpartie basieren viele taktische Züge auf der Fähigkeit des Springers, zwei gegnerische Figuren gleichzeitig anzugreifen.",
+  "en": "In a game of chess, many tactical moves are based on the knight's ability to attack two of the opponent's pieces at the same time."
+ },
+ "7798651": {
+  "was": "Unser Plan war ein ziemlicher Reinfall.",
+  "also": [
+   "Flop",
+   "Fehlschlag"
+  ],
+  "en": "Our plan was quite a flop."
+ },
+ "8346233": {
+  "was": "Hättest du etwas dagegen, wenn ich die restliche Milch tränke?",
+  "also": [
+   "trinken würde"
+  ]
+ }
+}

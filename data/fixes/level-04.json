@@ -1,0 +1,960 @@
+{
+ "140009": {
+  "was": "Schwarz steht dir gut.",
+  "en": "Black looks good on you."
+ },
+ "2530993": {
+  "was": "Darf ich das hier benutzen?",
+  "also": [
+   "verwenden",
+   "nutzen"
+  ]
+ },
+ "4941634": {
+  "was": "Schauen Sie genau zu.",
+  "also": [
+   "Sehen",
+   "Gucken"
+  ]
+ },
+ "5857093": {
+  "was": "Was hast du denn heute bloß?",
+  "also": [
+   "nur"
+  ]
+ },
+ "6644226": {
+  "was": "Ich lebe in Australien.",
+  "also": [
+   "wohne"
+  ]
+ },
+ "12526760": {
+  "was": "Sie sollten als letzter gehen.",
+  "de": "Sie sollten als Letzter gehen."
+ },
+ "1699143": {
+  "was": "Nimm bitte noch eins!",
+  "also": [
+   "eines"
+  ]
+ },
+ "353008": {
+  "was": "Heute ist schönes Wetter.",
+  "en": "The weather is nice today.",
+  "also": [
+   "gutes"
+  ]
+ },
+ "7337556": {
+  "was": "Ich bin ziemlich enttäuscht.",
+  "en": "I'm quite disappointed."
+ },
+ "7432496": {
+  "was": "Kannst du das für mich öffnen?",
+  "also": [
+   "aufmachen"
+  ]
+ },
+ "8169046": {
+  "was": "Das ist sehr nett von euch.",
+  "also": [
+   "freundlich",
+   "lieb"
+  ]
+ },
+ "2911547": {
+  "was": "Ich habe gerade erst angefangen.",
+  "also": [
+   "begonnen"
+  ]
+ },
+ "1400272": {
+  "was": "Lass die Fenster bitte offen.",
+  "also": [
+   "auf"
+  ]
+ },
+ "3082687": {
+  "was": "Was ist im Bus geschehen?",
+  "also": [
+   "passiert"
+  ]
+ },
+ "4942561": {
+  "was": "Ein jeder verändert sich.",
+  "also": [
+   "ändert"
+  ]
+ },
+ "8227571": {
+  "was": "Du musst dich entscheiden.",
+  "en": "You have to decide."
+ },
+ "8344984": {
+  "was": "Ich bin fast blind.",
+  "also": [
+   "beinahe",
+   "nahezu"
+  ]
+ },
+ "1372194": {
+  "was": "Ich wohne schon lange hier.",
+  "also": [
+   "lebe"
+  ]
+ },
+ "6626072": {
+  "was": "Geh nicht rein.",
+  "also": [
+   "hinein",
+   "herein"
+  ]
+ },
+ "6477076": {
+  "was": "Elke ist mir egal.",
+  "en": "I don't care about Elke."
+ },
+ "8237702": {
+  "was": "Du musst es nicht alleine machen.",
+  "also": [
+   "allein"
+  ]
+ },
+ "1789951": {
+  "was": "Kennen wir einander?",
+  "en": "Do we know each other?",
+  "also": [
+   "uns"
+  ]
+ },
+ "1705517": {
+  "was": "Ich habe seit gestern nichts zu tun.",
+  "en": "I've had nothing to do since yesterday."
+ },
+ "3233493": {
+  "was": "Hunde sind klug.",
+  "also": [
+   "schlau",
+   "intelligent"
+  ]
+ },
+ "10296385": {
+  "was": "Tom sprach auf Englisch weiter.",
+  "en": "Tom continued in English."
+ },
+ "441898": {
+  "was": "Dieser Raum ist ruhig.",
+  "also": [
+   "still"
+  ]
+ },
+ "6625857": {
+  "was": "Ich sage, tue es.",
+  "also": [
+   "mach",
+   "tu"
+  ]
+ },
+ "13233979": {
+  "was": "Was ist denn nun das Problem?",
+  "also": [
+   "jetzt",
+   "eigentlich"
+  ]
+ },
+ "6312327": {
+  "was": "Ich habe bereits einen Plan.",
+  "also": [
+   "schon"
+  ]
+ },
+ "8237747": {
+  "was": "Natürlich will jeder gewinnen.",
+  "also": [
+   "Selbstverständlich"
+  ]
+ },
+ "12645055": {
+  "was": "So lange werden Sie wahrscheinlich nicht leben.",
+  "also": [
+   "vermutlich",
+   "wohl"
+  ]
+ },
+ "1341232": {
+  "was": "Mein Vater ist zuhause.",
+  "en": "My father is at home.",
+  "also": [
+   "zu Hause",
+   "daheim"
+  ]
+ },
+ "6644322": {
+  "was": "Ich habe Tom dorthin gehen lassen.",
+  "en": "I let Tom go there.",
+  "also": [
+   "dahin"
+  ]
+ },
+ "1259691": {
+  "was": "Sie wohnt nicht mit ihm zusammen.",
+  "also": [
+   "lebt"
+  ]
+ },
+ "2687953": {
+  "was": "Ich werde eine Zeit lang nicht da sein.",
+  "en": "I won't be here for a while."
+ },
+ "6644743": {
+  "was": "Ich bin froh, wieder hier zu sein.",
+  "also": [
+   "glücklich"
+  ]
+ },
+ "3702286": {
+  "was": "Genau das tue ich.",
+  "also": [
+   "mache"
+  ]
+ },
+ "8328715": {
+  "was": "Komm schon raus da.",
+  "also": [
+   "heraus"
+  ]
+ },
+ "678123": {
+  "was": "Der Junge ist nett.",
+  "also": [
+   "freundlich",
+   "lieb"
+  ]
+ },
+ "931308": {
+  "was": "Ich wohne in der Stadt.",
+  "also": [
+   "lebe"
+  ]
+ },
+ "411159": {
+  "was": "Ich werde zuhause bleiben.",
+  "also": [
+   "zu Hause",
+   "daheim"
+  ]
+ },
+ "4430348": {
+  "was": "Ich kann Französisch nicht leiden.",
+  "also": [
+   "ausstehen"
+  ]
+ },
+ "6853397": {
+  "was": "Kannst du danach suchen?",
+  "en": "Can you look for it?"
+ },
+ "2717168": {
+  "was": "Vertrauen Sie niemandem!",
+  "also": [
+   "keinem",
+   "niemand"
+  ]
+ },
+ "12207807": {
+  "was": "Je später, desto besser.",
+  "also": [
+   "umso"
+  ]
+ },
+ "365016": {
+  "was": "Er war zwei Jahre lang in Japan.",
+  "en": "He was in Japan for two years."
+ },
+ "4942818": {
+  "was": "Nimm noch eins.",
+  "also": [
+   "eines"
+  ]
+ },
+ "411164": {
+  "was": "Ich habe über Musik gesprochen.",
+  "also": [
+   "geredet"
+  ]
+ },
+ "8836005": {
+  "was": "Tom ist ziemlich schnell, nicht wahr?",
+  "en": "Tom is pretty fast, isn't he?"
+ },
+ "8257975": {
+  "was": "Wir kennen einander.",
+  "also": [
+   "uns"
+  ]
+ },
+ "2633591": {
+  "was": "Ich hoffe, es funktioniert.",
+  "also": [
+   "klappt"
+  ]
+ },
+ "3019923": {
+  "was": "Sein Englisch ist besser als meines.",
+  "also": [
+   "meins"
+  ]
+ },
+ "1557530": {
+  "was": "Lassen Sie mich das erledigen.",
+  "also": [
+   "machen",
+   "regeln"
+  ]
+ },
+ "1372196": {
+  "was": "Ich lebe schon lange hier.",
+  "also": [
+   "wohne"
+  ]
+ },
+ "13505238": {
+  "was": "Wir haben lange über Australien gesprochen.",
+  "also": [
+   "geredet"
+  ]
+ },
+ "4941581": {
+  "was": "Tu mir den Gefallen.",
+  "en": "Do me the favor.",
+  "also": [
+   "Tue"
+  ]
+ },
+ "13357150": {
+  "was": "Es ist schon fast halb drei.",
+  "en": "It's almost half past two."
+ },
+ "942314": {
+  "was": "Ich wohne auf dem Land.",
+  "also": [
+   "lebe"
+  ]
+ },
+ "2453487": {
+  "was": "Mein Französisch ist nicht besonders gut.",
+  "also": [
+   "sehr"
+  ]
+ },
+ "4942732": {
+  "was": "Schauen Sie genau hin.",
+  "also": [
+   "Sehen",
+   "Gucken"
+  ]
+ },
+ "3500634": {
+  "was": "Ich bin nicht so klug wie du.",
+  "also": [
+   "schlau",
+   "intelligent"
+  ]
+ },
+ "7468652": {
+  "was": "Tom mag Maria mehr als Elke.",
+  "en": "Tom likes Mary more than Elke."
+ },
+ "2535121": {
+  "was": "Toms Französisch ist besser als meines.",
+  "also": [
+   "meins"
+  ]
+ },
+ "3522872": {
+  "was": "Ich finde Tom nett.",
+  "also": [
+   "freundlich"
+  ]
+ },
+ "2511717": {
+  "was": "Ich finde dich nett.",
+  "also": [
+   "sympathisch"
+  ]
+ },
+ "6643035": {
+  "was": "Sie möchten es vielleicht nicht wissen.",
+  "also": [
+   "wollen"
+  ]
+ },
+ "6626079": {
+  "was": "Geh da nicht raus.",
+  "also": [
+   "hinaus"
+  ]
+ },
+ "8218384": {
+  "was": "Versuch das niemals selbst.",
+  "also": [
+   "Versuche",
+   "Probier"
+  ]
+ },
+ "1851616": {
+  "was": "Dann versuchen Sie mal Ihr Glück!",
+  "en": "Try your luck, then!"
+ },
+ "4793192": {
+  "was": "Das kostet eine Menge.",
+  "en": "It costs a lot."
+ },
+ "3529878": {
+  "was": "Könnt ihr das öffnen?",
+  "also": [
+   "aufmachen"
+  ]
+ },
+ "579297": {
+  "was": "Komm bald hierher.",
+  "also": [
+   "her"
+  ]
+ },
+ "3327217": {
+  "was": "Ich konnte dich küssen.",
+  "en": "I was able to kiss you."
+ },
+ "3609877": {
+  "was": "Ich habe daran gearbeitet.",
+  "en": "I worked on it."
+ },
+ "8356403": {
+  "was": "Ich bin auf dem Weg dorthin.",
+  "also": [
+   "dahin"
+  ]
+ },
+ "2110755": {
+  "was": "Es funktioniert tatsächlich.",
+  "also": [
+   "wirklich"
+  ]
+ },
+ "2325499": {
+  "was": "Tom blieb ruhig.",
+  "also": [
+   "gelassen"
+  ]
+ },
+ "2630119": {
+  "was": "Ich fühle mich dumm.",
+  "also": [
+   "blöd",
+   "doof"
+  ]
+ },
+ "12594491": {
+  "was": "Was stehen Sie da herum?",
+  "also": [
+   "rum"
+  ]
+ },
+ "1142": {
+  "was": "Je eher, desto besser.",
+  "also": [
+   "umso"
+  ]
+ },
+ "7452592": {
+  "was": "Was steht Tom da herum?",
+  "also": [
+   "rum"
+  ]
+ },
+ "3935567": {
+  "was": "Tom weiß, dass Mary weiß.",
+  "de": "Tom weiß, dass Mary es weiß."
+ },
+ "7451678": {
+  "was": "Ihres ist schlechter.",
+  "also": [
+   "schlimmer"
+  ]
+ },
+ "473546": {
+  "was": "Ich weiß nicht, wie man dorthin kommt.",
+  "also": [
+   "dahin"
+  ]
+ },
+ "935644": {
+  "was": "Ich habe dort niemanden getroffen.",
+  "also": [
+   "niemand",
+   "keinen"
+  ]
+ },
+ "2764206": {
+  "was": "Mama, ich habe Hunger.",
+  "also": [
+   "Mutti",
+   "Mami"
+  ]
+ },
+ "438075": {
+  "was": "Dieses Buch ist leicht zu lesen.",
+  "also": [
+   "einfach"
+  ]
+ },
+ "7014563": {
+  "was": "Sag mir, wie ich dir helfen kann.",
+  "en": "Tell me how I can help you."
+ },
+ "3815822": {
+  "was": "Er hat es bald hinter sich.",
+  "en": "It will soon be over for him."
+ },
+ "1282420": {
+  "was": "Ich sah weder ihn, noch sie.",
+  "de": "Ich sah weder ihn noch sie."
+ },
+ "8305466": {
+  "was": "Tom hat sich eine Wohnung gekauft.",
+  "en": "Tom bought himself an apartment."
+ },
+ "2780953": {
+  "was": "Kommen Sie sofort hierher!",
+  "en": "Come here at once!",
+  "also": [
+   "her"
+  ]
+ },
+ "381124": {
+  "was": "Können Sie das Fenster öffnen?",
+  "also": [
+   "aufmachen"
+  ]
+ },
+ "3060988": {
+  "was": "Seid ihr euch dessen sicher?",
+  "also": [
+   "da"
+  ]
+ },
+ "3854302": {
+  "was": "Daran werde ich Freude haben.",
+  "also": [
+   "Spaß"
+  ]
+ },
+ "1521309": {
+  "was": "Sie hatten mehrere Kinder.",
+  "also": [
+   "einige"
+  ]
+ },
+ "8366562": {
+  "was": "Ich verstehe manche Leute nicht.",
+  "also": [
+   "einige"
+  ]
+ },
+ "6090876": {
+  "was": "Sogar Tom tut das nicht mehr.",
+  "also": [
+   "Selbst"
+  ]
+ },
+ "1815793": {
+  "was": "Es gibt keine andere Möglichkeit.",
+  "also": [
+   "Wahl"
+  ]
+ },
+ "9040055": {
+  "was": "Das Meer ist ruhig.",
+  "also": [
+   "still"
+  ]
+ },
+ "1313830": {
+  "was": "Nehmen Sie es gelassen.",
+  "en": "Take it easy.",
+  "also": [
+   "locker",
+   "leicht"
+  ]
+ },
+ "943242": {
+  "was": "Du kannst diesen Wagen benutzen.",
+  "also": [
+   "nehmen",
+   "nutzen"
+  ]
+ },
+ "2022231": {
+  "was": "Ihr könnt hier studieren.",
+  "also": [
+   "lernen"
+  ]
+ },
+ "4942951": {
+  "was": "Hör auf zu rufen.",
+  "also": [
+   "schreien"
+  ]
+ },
+ "1851529": {
+  "was": "Lass uns in Frieden!",
+  "also": [
+   "Ruhe"
+  ]
+ },
+ "6006548": {
+  "was": "Geht es dir auch ganz bestimmt gut?",
+  "also": [
+   "sicher",
+   "wirklich"
+  ]
+ },
+ "2405940": {
+  "was": "Ist das dein letztes Wort?",
+  "en": "Is that your final word?"
+ },
+ "13046152": {
+  "was": "Bald war alles wieder beim alten.",
+  "de": "Bald war alles wieder beim Alten."
+ },
+ "12648910": {
+  "was": "Wieviel hat Tom dir gegeben?",
+  "retire": "old spelling (today: wie viel)"
+ },
+ "1031203": {
+  "was": "Er scheint nett zu sein.",
+  "also": [
+   "freundlich"
+  ]
+ },
+ "9083031": {
+  "was": "Das hat noch niemand je versucht.",
+  "also": [
+   "probiert"
+  ]
+ },
+ "12365674": {
+  "was": "Ich bin stets bereit.",
+  "also": [
+   "immer"
+  ]
+ },
+ "4716065": {
+  "was": "Das reicht völlig.",
+  "en": "That's quite enough.",
+  "also": [
+   "genügt"
+  ]
+ },
+ "6643053": {
+  "was": "Sie kamen rein.",
+  "also": [
+   "herein",
+   "hinein"
+  ]
+ },
+ "7798773": {
+  "was": "Ich will heute eher los.",
+  "also": [
+   "früher"
+  ]
+ },
+ "3750851": {
+  "was": "Ich kam wegen Tom.",
+  "en": "I came because of Tom."
+ },
+ "2433806": {
+  "was": "Tom kam nicht besonders weit.",
+  "also": [
+   "sehr"
+  ]
+ },
+ "2201793": {
+  "was": "Sage niemandem etwas davon!",
+  "also": [
+   "keinem",
+   "niemand"
+  ]
+ },
+ "3383783": {
+  "was": "Ich dachte, Tom könne helfen.",
+  "also": [
+   "könnte"
+  ]
+ },
+ "8298468": {
+  "was": "So funktioniert das also?",
+  "also": [
+   "geht"
+  ]
+ },
+ "4943011": {
+  "was": "Bitte nimm dir eins.",
+  "also": [
+   "eines"
+  ]
+ },
+ "3018531": {
+  "was": "Könnt ihr das erledigen?",
+  "also": [
+   "machen",
+   "tun"
+  ]
+ },
+ "2142661": {
+  "was": "Das finde ich nicht lustig!",
+  "also": [
+   "witzig",
+   "komisch"
+  ]
+ },
+ "9353283": {
+  "was": "Der Schlüssel passt nicht.",
+  "en": "The key doesn't fit."
+ },
+ "8238562": {
+  "was": "Versuch jetzt zu schlafen!",
+  "also": [
+   "Versuche"
+  ]
+ },
+ "1313826": {
+  "was": "Nimm es gelassen.",
+  "en": "Take it easy.",
+  "also": [
+   "locker",
+   "leicht"
+  ]
+ },
+ "7451677": {
+  "was": "Deiner ist schlechter.",
+  "also": [
+   "schlimmer"
+  ]
+ },
+ "604735": {
+  "was": "Aller guten Dinge sind drei.",
+  "en": "All good things come in threes."
+ },
+ "3897809": {
+  "was": "Seid beide still!",
+  "also": [
+   "ruhig",
+   "leise"
+  ]
+ },
+ "3262949": {
+  "was": "Trotzdem will ich sie sehen.",
+  "also": [
+   "Dennoch"
+  ]
+ },
+ "1954140": {
+  "was": "Schau aus dem Fenster!",
+  "also": [
+   "Sieh",
+   "Guck"
+  ]
+ },
+ "5075207": {
+  "was": "Ich kann Kaffee nicht leiden.",
+  "also": [
+   "ausstehen"
+  ]
+ },
+ "7451419": {
+  "was": "Lasst Tom rein.",
+  "also": [
+   "herein",
+   "hinein"
+  ]
+ },
+ "6641887": {
+  "was": "Warum gehst du dorthin?",
+  "also": [
+   "dahin"
+  ]
+ },
+ "3704862": {
+  "was": "Ich habe sie nach Hause gebracht.",
+  "en": "I took her home."
+ },
+ "389070": {
+  "was": "Ich habe genauso viel Geld wie er.",
+  "also": [
+   "ebenso",
+   "so"
+  ]
+ },
+ "4943013": {
+  "was": "Bitte nehmen Sie sich eins.",
+  "also": [
+   "eines"
+  ]
+ },
+ "1945020": {
+  "was": "Jedoch gibt es ein Problem.",
+  "also": [
+   "Allerdings",
+   "Doch"
+  ]
+ },
+ "6875531": {
+  "was": "Seid ihr nicht zuhause?",
+  "en": "Aren't you at home?",
+  "also": [
+   "zu Hause",
+   "daheim"
+  ]
+ },
+ "3460105": {
+  "was": "Halte dich da raus!",
+  "also": [
+   "heraus"
+  ]
+ },
+ "6165382": {
+  "was": "Ohne dich ist es nicht das gleiche.",
+  "de": "Ohne dich ist es nicht das Gleiche."
+ },
+ "2008831": {
+  "was": "Mach dir darüber keine Gedanken!",
+  "also": [
+   "Sorgen"
+  ]
+ },
+ "7452652": {
+  "was": "Tom war jedoch noch nie dort.",
+  "also": [
+   "aber",
+   "allerdings"
+  ]
+ },
+ "13055291": {
+  "was": "Ihr Englisch war echt gut.",
+  "also": [
+   "wirklich"
+  ]
+ },
+ "360777": {
+  "was": "Ich will Zeit statt Geld.",
+  "also": [
+   "anstatt"
+  ]
+ },
+ "3169863": {
+  "was": "Gehst du deshalb weg?",
+  "also": [
+   "deswegen"
+  ]
+ },
+ "10018640": {
+  "was": "Das wird niemals passieren.",
+  "also": [
+   "geschehen"
+  ]
+ },
+ "1099056": {
+  "was": "Ich bin mir dessen nicht sicher.",
+  "also": [
+   "da"
+  ]
+ },
+ "6999123": {
+  "was": "Tom versuchte sich zu erinnern.",
+  "en": "Tom tried to remember."
+ },
+ "4418214": {
+  "was": "Sie konnte ihn nicht leiden.",
+  "also": [
+   "ausstehen"
+  ]
+ },
+ "3390780": {
+  "was": "Das hat noch keiner je getan.",
+  "also": [
+   "niemand"
+  ]
+ },
+ "5310397": {
+  "was": "Wer kann diese Arbeit erledigen?",
+  "also": [
+   "machen",
+   "tun"
+  ]
+ },
+ "8011471": {
+  "was": "Ihr braucht nichts zu zahlen.",
+  "also": [
+   "bezahlen"
+  ]
+ },
+ "2483380": {
+  "was": "Darf ich dich küssen?",
+  "en": "May I kiss you?"
+ },
+ "3121281": {
+  "was": "Das wäre schwierig.",
+  "also": [
+   "schwer"
+  ]
+ },
+ "603897": {
+  "was": "Das Schiff kann man noch sehen.",
+  "en": "The ship can still be seen."
+ },
+ "843679": {
+  "was": "Sie blieb still.",
+  "also": [
+   "ruhig"
+  ]
+ },
+ "2987469": {
+  "was": "Sie haben das selber oft gesagt.",
+  "also": [
+   "selbst"
+  ]
+ },
+ "2661152": {
+  "was": "Geh wieder rein!",
+  "also": [
+   "hinein"
+  ]
+ },
+ "394552": {
+  "was": "Dieser Mantel steht dir.",
+  "en": "This coat suits you."
+ },
+ "1401456": {
+  "was": "Ich kam rechtzeitig zur Schule.",
+  "also": [
+   "pünktlich"
+  ]
+ },
+ "5064319": {
+  "was": "So jemanden wie Tom mag ich nicht.",
+  "also": [
+   "jemand"
+  ]
+ },
+ "967156": {
+  "was": "Der Tee ist warm.",
+  "en": "The tea is warm."
+ },
+ "3109702": {
+  "was": "Ich sah Tom bevor er mich sah.",
+  "de": "Ich sah Tom, bevor er mich sah."
+ }
+}
