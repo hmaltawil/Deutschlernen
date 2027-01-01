@@ -6,3 +6,4 @@ public/tts
 *-debug.log
 data/audio
 tests/e2e/screenshots
+__pycache__/

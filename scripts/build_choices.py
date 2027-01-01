@@ -35,6 +35,14 @@ ZU_INF_RE = re.compile(r"^(?:ab|an|auf|aus|bei|da\w*|durch|ein|fertig|fest|fort|
 # never offered as a wrong option
 RUDE = {"titten", "scheiße", "scheiß", "arschloch", "arsch", "ficken", "fick", "fotze", "hure", "schlampe", "nutte", "kacke", "pisse", "wichser"}
 # small word classes: every word of the English sentence counts, also "to", "in", "the"
+# pairs that often fit the same gap although their Wiktionary meanings share no word
+SAME = [{"machen", "tun"}, {"jemand", "wer", "einer"}, {"leute", "mensch", "menschen"}, {"sprechen", "reden"}, {"schon", "bereits"},
+        {"gern", "gerne"}, {"gleich", "bald", "sofort"}, {"oft", "häufig"}, {"immer", "stets"}, {"nur", "bloß"}, {"gerade", "jetzt", "nun"},
+        {"vielleicht", "möglicherweise", "eventuell"}, {"einfach", "leicht"}, {"schwer", "schwierig"}, {"fast", "beinahe"},
+        {"leben", "wohnen"}, {"denken", "glauben", "meinen"}, {"bekommen", "kriegen", "erhalten"}, {"wirklich", "echt"}, {"passieren", "geschehen"}]
+YOU = {"du", "dich", "dir", "ihr", "euch", "sie", "ihnen", "dein", "deine", "deinen", "deinem", "deiner", "deines", "euer", "eure",
+       "euren", "eurem", "eurer", "eures", "ihre", "ihren", "ihrem", "ihrer", "ihres"}
+BASE_IN_E = {"müde", "leise", "böse", "weise", "träge", "feige", "lose", "blöde", "irre", "öde", "prüde", "solide", "rege", "trübe", "spröde", "nahe"}
 CLOSED = {"preposition", "pronoun", "determiner", "article", "conjunction", "contraction", "particle"}
 
 
@@ -53,7 +61,13 @@ def features(item: dict, info: dict | None) -> tuple[str, str, str]:
     pos, form = info["p"], info.get("f") or ""
     if pos == "noun" and not form and info.get("pl") == a:
         form = "plural"
+    if pos == "adjective" and not form and a.lower().endswith("e") and a.lower() not in BASE_IN_E:
+        form = "with the ending -e"  # letzte, erste, …
     return pos, form, info.get("g") or ""
+
+
+def same_meaning(a: str, b: str) -> bool:
+    return any(a in group and b in group for group in SAME)
 
 
 class Pool:
@@ -67,6 +81,12 @@ class Pool:
 
 def build(levels: dict[int, list[dict]], infos: dict[str, dict]):
     groups: dict[tuple, dict[str, dict]] = collections.defaultdict(dict)
+    # a word is only offered as the type it usually has (not "aus" as an adverb, "Hier" as a noun)
+    usual: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+    for items in levels.values():
+        for it in items:
+            if info := infos.get(str(it["id"])):
+                usual[it["a"].lower()][info["p"]] += 1
     for items in levels.values():
         for it in items:
             info = infos.get(str(it["id"]))
@@ -74,8 +94,10 @@ def build(levels: dict[int, list[dict]], infos: dict[str, dict]):
             if lw in RUDE or len(lw) < 2:
                 continue
             pos, form, gender = features(it, info)
-            if pos == "other":
+            if pos == "other" or (info and usual[lw][pos] * 2 <= usual[lw].total()):
                 continue
+            if pos == "noun" and it["c"][0] == 0:
+                continue  # "Hier ist …": the capital letter doesn't make it a noun
             w = {"lw": lw, "r": it["r"], "lemma": (info or {}).get("l", lw).lower(), "gloss": gloss_words(info) if info else set()}
             for key in ((pos, form, gender), (pos, form), (pos,)):
                 groups[key].setdefault(lw, w)
@@ -90,6 +112,7 @@ def build(levels: dict[int, list[dict]], infos: dict[str, dict]):
         in_sentence = {w.lower() for w in WORD_RE.findall(it["de"])}
         lemma = (info or {}).get("l", lw).lower()
         own = gloss_words(info) if info else set()
+        you = bool(re.search(r"\b(you|your|yours)\b", it["en"].lower())) and (info or {}).get("p") in CLOSED
         en = set(re.findall(r"[a-z]+", it["en"].lower())) | tokens(it["en"])
         rng = random.Random(SEED + it["id"])
         tol = max(3, len(lw) // 3)
@@ -104,7 +127,7 @@ def build(levels: dict[int, list[dict]], infos: dict[str, dict]):
                     w for w in pool.near(it["r"], width)
                     if w["lw"] != lw and w["lw"] not in in_sentence and w["lemma"] != lemma
                     and abs(len(w["lw"]) - len(lw)) <= t
-                    and w["lw"][:4] != lw[:4]
+                    and w["lw"][:4] != lw[:4] and not same_meaning(w["lemma"], lemma) and not (you and w["lw"] in YOU)
                     and not (w["gloss"] & en) and not (w["gloss"] & own)
                     and all(w["lw"] != c["lw"] and w["lemma"] != c["lemma"] for c in chosen)
                 ]
