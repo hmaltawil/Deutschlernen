@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { levelIndex, loadDeck, loadManifest, type Item, type Manifest } from './lib/deck';
-import { getKv, loadAll, migrateProgress, resetLevel as resetLevelDb, saveAnswer, saveFavorite, saveHidden, saveProgress, saveSettings, setKv } from './lib/db';
+import { getKv, loadAll, migrateProgress, resetLevel as resetLevelDb, saveAccepted, saveAnswer, saveFavorite, saveHidden, saveProgress, saveSettings, setKv } from './lib/db';
 import { defaultPinned, homeLevels as homeLevelsOf, levelStats as levelStatsOf, withPinned, type LevelStat } from './lib/levels';
 import { currentLevel as currentLevelOf } from './lib/session';
 import { dayKey, withGoalChange, type DayStat } from './lib/scoring';
@@ -11,6 +11,7 @@ import { allChunkIds, mergeFavorites, newer, progressChunk, sumDays, type Favori
 import { favoriteIds as favoriteIdsOf, isOftenMissed } from './lib/lists';
 import { onTabMessage } from './lib/tabs';
 import { donePerLevel as doneOf, hiddenIds as hiddenIdsOf, hideEntries, type Hidden } from './lib/hidden';
+import { acceptEntry, type Accepted } from './lib/accepted';
 import { initSync, markDirty, onSyncApplied } from './lib/sync/engine';
 import { afterFirstScreen, mark } from './lib/startup';
 
@@ -62,6 +63,15 @@ interface Store {
    * stored on the device (the card never waits for it).
    */
   recordAnswer(a: AnswerInput): { before: Progress | null; after: Progress | null; saved: Promise<void> };
+  /** Other answers you accepted ("My answer was right"); see lib/accepted.ts. */
+  accepted: Accepted;
+  /** Accept `word` in this sentence from now on, or stop accepting it. */
+  setAccepted(item: Item, word: string, on: boolean): void;
+  /**
+   * Count the answer just given as right after all, or as wrong again (undo). `before` is the record from
+   * before that answer, `points` what a right answer earns. Call it once the answer is saved.
+   */
+  correctAnswer(before: Progress | null, id: number, right: boolean, points: number): { after: Progress; saved: Promise<void> };
   /**
    * Mark a played sentence as known (never reviewed) or put it back into reviews.
    * `restore` brings back an earlier state (undo right after marking).
@@ -99,6 +109,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [hidden, setHiddenState] = useState<Hidden>({});
   const hiddenRef = useRef(hidden);
   hiddenRef.current = hidden;
+  const [accepted, setAcceptedState] = useState<Accepted>({});
+  const acceptedRef = useRef(accepted);
+  acceptedRef.current = accepted;
   const [now, setNow] = useState(() => Date.now());
   const progressRef = useRef(progress);
   progressRef.current = progress;
@@ -137,7 +150,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       // deck updated since last time: re-file progress under the new levels (one time)
       const seen = (await getKv<number>('deckVersion')) ?? 1;
       if (seen !== m.version) {
-        if (data.progress.length || Object.keys(data.favorites).length || Object.keys(data.hidden).length) {
+        if (data.progress.length || Object.keys(data.favorites).length || Object.keys(data.hidden).length || Object.keys(data.accepted).length) {
           await migrateProgress(await levelIndex(), await loadDeck());
           data = await loadAll();
           markDirty(allChunkIds(m.levels.map((l) => l.n), m.version));
@@ -153,6 +166,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setSettings(data.settings);
       setFavorites(data.favorites);
       setHiddenState(data.hidden);
+      setAcceptedState(data.accepted);
       setReady(true);
       // not needed for the first screen: check the voice once it is up
       afterFirstScreen(() => piper.check(data.settings.voice).then(() => mark('voice')));
@@ -202,6 +216,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           hiddenRef.current = h;
           setHiddenState(h);
         }
+        if (r.accepted) {
+          const a = mergeFavorites(acceptedRef.current, r.accepted);
+          acceptedRef.current = a;
+          setAcceptedState(a);
+        }
         if (r.settings) {
           const next = { ...DEFAULT_SETTINGS, ...r.settings.value, ...savingSettings.current.patch };
           settingsRef.current = next;
@@ -212,10 +231,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  /** the day's stored total, unless we already count more answers (one of ours still being saved) */
+  /**
+   * the day's stored total, unless we already count more answers (one of ours still being saved).
+   * The same number of answers can have other points: one was corrected.
+   */
   const adoptDay = useCallback((day: DayStat) => {
     const cur = daysRef.current.get(day.date);
-    if (cur && cur.correct + cur.wrong >= day.correct + day.wrong) return;
+    if (cur && cur.correct + cur.wrong > day.correct + day.wrong) return;
     const ds = new Map(daysRef.current).set(day.date, day);
     daysRef.current = ds;
     setOwnDays(ds);
@@ -243,6 +265,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           const h = mergeFavorites(hiddenRef.current, msg.hidden);
           hiddenRef.current = h;
           setHiddenState(h);
+        } else if (msg.type === 'accepted') {
+          const a = mergeFavorites(acceptedRef.current, msg.accepted);
+          acceptedRef.current = a;
+          setAcceptedState(a);
         } else {
           const f = mergeFavorites(favoritesRef.current, msg.favorites);
           favoritesRef.current = f;
@@ -292,6 +318,38 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     });
     return { before, after, saved };
   }, [track, adoptDay]);
+
+  const correctAnswer = useCallback((before: Progress | null, id: number, right: boolean, points: number) => {
+    const cur = progressRef.current.get(id)!;
+    // later than the record it replaces, or sync and other tabs would keep that one
+    const t = Math.max(Date.now(), cur.last + 1);
+    const after = review(before ?? newProgress(id, cur.lv, cur.first), right, t, settingsRef.current.intervals);
+    const sign = right ? 1 : -1;
+    const add: DayStat = { date: dayKey(cur.last), points: sign * points, correct: sign, wrong: -sign, learned: 0, reviewed: 0 };
+    const d0 = daysRef.current.get(add.date);
+    const p = new Map(progressRef.current).set(id, after);
+    progressRef.current = p;
+    setProgress(p);
+    if (d0) {
+      const ds = new Map(daysRef.current).set(add.date, sumDays([[d0, add]])[0]);
+      daysRef.current = ds;
+      setOwnDays(ds);
+    }
+    setNow(t);
+    const saved = track(saveAnswer(after, add)).then((total) => {
+      adoptDay(total);
+      markDirty([progressChunk(after.lv, deckVersionRef.current), 'days']);
+    });
+    return { after, saved };
+  }, [track, adoptDay]);
+
+  const setAccepted = useCallback((item: Item, word: string, on: boolean) => {
+    const entry = acceptEntry(item, word, on, Date.now());
+    const a = { ...acceptedRef.current, ...entry };
+    acceptedRef.current = a;
+    setAcceptedState(a);
+    track(saveAccepted(entry)).then(() => markDirty(['accepted']), () => {});
+  }, [track]);
 
   const setKnown = useCallback(async (id: number, known: boolean, restore?: Progress | null) => {
     const cur = progressRef.current.get(id);
@@ -350,7 +408,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setFavorites(f);
     track(saveFavorite(id, on, lv, t)).then(() => markDirty(['favs']), () => {});
   }, [track]);
-  const favoriteIds = useMemo(() => favoriteIdsOf(favorites), [favorites]);
+  const favoriteIds = useMemo(() => {
+    const ids = favoriteIdsOf(favorites);
+    for (const id of manifest?.retired ?? []) ids.delete(id);
+    return ids;
+  }, [favorites, manifest]);
 
   const setHidden = useCallback((items: Item[], on: boolean, word?: string) => {
     const entries = hideEntries(items, on, Date.now(), word);
@@ -366,20 +428,29 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return new Map(all.map((d) => [d.date, d]));
   }, [ownDays, otherDays]);
 
+  // sentences that were taken out of the deck keep their record, but the app doesn't count or play them
+  const shownProgress = useMemo(() => {
+    const retired = manifest?.retired?.filter((id) => progress.has(id)) ?? [];
+    if (!retired.length) return progress;
+    const p = new Map(progress);
+    for (const id of retired) p.delete(id);
+    return p;
+  }, [progress, manifest]);
+
   const derived = useMemo(() => {
     let dueCount = 0;
     let missedCount = 0;
     const playedPerLevel = new Map<number, number>();
     const masteredPerLevel = new Map<number, number>();
-    for (const p of progress.values()) {
+    for (const p of shownProgress.values()) {
       const shown = !hiddenIds.has(p.id);
       if (shown && isDue(p, now)) dueCount++;
       if (shown && isOftenMissed(p)) missedCount++;
       playedPerLevel.set(p.lv, (playedPerLevel.get(p.lv) ?? 0) + 1);
       if (isMastered(p)) masteredPerLevel.set(p.lv, (masteredPerLevel.get(p.lv) ?? 0) + 1);
     }
-    return { dueCount, missedCount, playedPerLevel, masteredPerLevel, donePerLevel: doneOf(playedPerLevel, hidden, progress), levelStats: levelStatsOf(progress.values(), now, hiddenIds) };
-  }, [progress, now, hidden, hiddenIds]);
+    return { dueCount, missedCount, playedPerLevel, masteredPerLevel, donePerLevel: doneOf(playedPerLevel, hidden, shownProgress), levelStats: levelStatsOf(shownProgress.values(), now, hiddenIds) };
+  }, [shownProgress, now, hidden, hiddenIds]);
 
   const levelCount = manifest?.levels.length ?? 0;
   const current = manifest ? currentLevelOf(derived.donePerLevel, manifest.levels, settings.currentLevel) : 1;
@@ -401,7 +472,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     ready,
     error,
     manifest,
-    progress,
+    progress: shownProgress,
     days,
     settings,
     now,
@@ -420,6 +491,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     hidden,
     hiddenIds,
     setHidden,
+    accepted,
+    setAccepted,
+    correctAnswer,
     reload,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

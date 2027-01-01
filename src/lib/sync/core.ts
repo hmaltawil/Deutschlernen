@@ -8,6 +8,7 @@
  *   settings  { updated, value, times: { setting: changed ms } }
  *   favs      favourite sentences: { id: [on 0/1, changed ms, level] }
  *   hidden    hidden sentences, same shape (plus "w:<word>" for hidden words)
+ *   accepted  other answers you accepted, same shape with "<id>:<word>" keys
  *
  * Merge rules
  *   progress  per sentence, the most recently answered record wins
@@ -15,7 +16,7 @@
  *   settings  per setting the latest change wins (device-only settings are never taken from another device)
  *   reset     "reset progress" stores resetAt; anything older is dropped everywhere
  *   level     "reset level" stores levelResets[chunk]; older answers in that level are dropped
- *   favs      per sentence the latest change (star / unstar) wins; hidden likewise
+ *   favs      per sentence the latest change (star / unstar) wins; hidden and accepted likewise
  */
 import type { DayStat } from '../scoring';
 import { DEFAULT_SETTINGS, deviceSettings, isDeviceKey, type Settings } from '../settings';
@@ -117,6 +118,8 @@ export interface LocalState {
   levelResets?: Record<string, number>;
   favorites?: Favorites;
   hidden?: Favorites;
+  /** other answers you accepted ("<id>:<word>") */
+  accepted?: Favorites;
   lastSeen: Record<string, number>;
   dirty: string[];
 }
@@ -133,6 +136,8 @@ export interface SyncResult {
   favorites: Favorites | null;
   /** hidden sentences after merging, if they changed */
   hidden: Favorites | null;
+  /** accepted answers after merging, if they changed */
+  accepted: Favorites | null;
   resetAt: number;
   /** every level reset known after this sync (progress chunk id → time) */
   levelResets: Record<string, number>;
@@ -258,7 +263,7 @@ export async function syncOnce(local: LocalState, tx: RemoteTx, now: number): Pr
   const metaMissesLevelResets = Object.entries(levelResets).some(([c, t]) => (remoteLR[c] ?? 0) !== t);
 
   const progressIds = local.levels.map((lv) => progressChunk(lv, local.deck));
-  const all = [...progressIds, 'days', 'settings', 'favs', 'hidden'];
+  const all = [...progressIds, 'days', 'settings', 'favs', 'hidden', 'accepted'];
   const dirty = new Set(local.dirty);
   const changedRemotely = (c: string) => (meta.versions[c] ?? 0) !== (local.lastSeen[c] ?? 0);
   const toRead = all.filter((c) => remoteReset || localReset || dirty.has(c) || changedRemotely(c) || levelResetDiffers(c));
@@ -275,6 +280,7 @@ export async function syncOnce(local: LocalState, tx: RemoteTx, now: number): Pr
     settings: null,
     favorites: null,
     hidden: null,
+    accepted: null,
     resetAt,
     levelResets,
     dropBefore: {},
@@ -342,8 +348,8 @@ export async function syncOnce(local: LocalState, tx: RemoteTx, now: number): Pr
     if (!theirs || m.fromLocal) writes.push(['settings', JSON.stringify({ updated: m.updated, value: m.value, times: m.times })]);
   }
 
-  // favourites and hidden sentences
-  for (const [id, key] of [['favs', 'favorites'], ['hidden', 'hidden']] as const) {
+  // favourites, hidden sentences, accepted answers
+  for (const [id, key] of [['favs', 'favorites'], ['hidden', 'hidden'], ['accepted', 'accepted']] as const) {
     if (!remote.has(id)) continue;
     const theirsChunk = remote.get(id) ?? null;
     const mine = local[key] ?? {};
@@ -368,7 +374,7 @@ export async function syncOnce(local: LocalState, tx: RemoteTx, now: number): Pr
   return result;
 }
 
-export const allChunkIds = (levels: number[], deck = 1) => [...levels.map((lv) => progressChunk(lv, deck)), 'days', 'settings', 'favs', 'hidden'];
+export const allChunkIds = (levels: number[], deck = 1) => [...levels.map((lv) => progressChunk(lv, deck)), 'days', 'settings', 'favs', 'hidden', 'accepted'];
 
 /** Apply a sync result to a local snapshot (pure; the app applies the same changes to IndexedDB). */
 export function applyResult(local: LocalState, r: SyncResult, synced: string[]): LocalState {
@@ -388,6 +394,7 @@ export function applyResult(local: LocalState, r: SyncResult, synced: string[]):
     settingsTimes: r.settings ? r.settings.times : local.settingsTimes,
     favorites: r.favorites ?? local.favorites,
     hidden: r.hidden ?? local.hidden,
+    accepted: r.accepted ?? local.accepted,
     resetAt: r.resetAt,
     levelResets: r.levelResets,
     lastSeen: r.lastSeen,

@@ -4,6 +4,7 @@ import type { Progress } from './srs';
 import { emptyDay, type DayStat } from './scoring';
 import { DEFAULT_SETTINGS, deviceSettings, isDeviceKey, type Settings } from './settings';
 import { migrateHidden, type Hidden } from './hidden';
+import { migrateAccepted, type Accepted } from './accepted';
 import type { Item } from './deck';
 import { mergeFavorites, mergeSettings, newer, progressChunk, sameProgress, settingsTimesOf, sumDays, type Favorites, type SettingsTimes, type SyncResult } from './sync/core';
 import { tellTabs } from './tabs';
@@ -32,6 +33,8 @@ export interface Backup {
   favorites?: Favorites;
   /** hidden sentences (added later too) */
   hidden?: Hidden;
+  /** other answers you accepted (added later too) */
+  accepted?: Accepted;
 }
 
 export interface LocalData {
@@ -47,6 +50,7 @@ export interface LocalData {
   levelResets: Record<string, number>;
   favorites: Favorites;
   hidden: Hidden;
+  accepted: Accepted;
 }
 
 let dbp: Promise<IDBPDatabase<LueckeDB>> | null = null;
@@ -129,7 +133,7 @@ export async function deviceId(): Promise<string> {
 
 export async function loadAll(): Promise<LocalData> {
   return withDb(async (d) => {
-    const [progress, days, settings, otherDays, settingsUpdated, settingsTimes, resetAt, levelResets, favorites, hidden] = await Promise.all([
+    const [progress, days, settings, otherDays, settingsUpdated, settingsTimes, resetAt, levelResets, favorites, hidden, accepted] = await Promise.all([
       d.getAll('progress'),
       d.getAll('days'),
       d.get('kv', 'settings') as Promise<Partial<Settings> | undefined>,
@@ -140,6 +144,7 @@ export async function loadAll(): Promise<LocalData> {
       d.get('kv', 'levelResets') as Promise<Record<string, number> | undefined>,
       d.get('kv', 'favorites') as Promise<Favorites | undefined>,
       d.get('kv', 'hidden') as Promise<Hidden | undefined>,
+      d.get('kv', 'accepted') as Promise<Accepted | undefined>,
     ]);
     return {
       progress,
@@ -152,6 +157,7 @@ export async function loadAll(): Promise<LocalData> {
       levelResets: levelResets ?? {},
       favorites: favorites ?? {},
       hidden: hidden ?? {},
+      accepted: accepted ?? {},
     };
   });
 }
@@ -212,6 +218,16 @@ export async function saveHidden(entries: Hidden): Promise<void> {
   tellTabs({ type: 'hidden', hidden: entries });
 }
 
+/** Accept another word for a sentence, or stop accepting it (entry from acceptEntry). */
+export async function saveAccepted(entry: Accepted): Promise<void> {
+  await withDb(async (d) => {
+    const tx = d.transaction('kv', 'readwrite');
+    await tx.store.put(mergeFavorites(((await tx.store.get('accepted')) ?? {}) as Accepted, entry), 'accepted');
+    await tx.done;
+  });
+  tellTabs({ type: 'accepted', accepted: entry });
+}
+
 export async function saveProgress(p: Progress): Promise<void> {
   await withDb((d) => d.put('progress', p));
   tellTabs({ type: 'progress', progress: p });
@@ -269,6 +285,7 @@ export async function applySync(r: SyncResult, deck?: number): Promise<Settings>
     if (r.favorites) await kv.put(mergeFavorites(((await kv.get('favorites')) ?? {}) as Favorites, r.favorites), 'favorites');
     let settings = { ...DEFAULT_SETTINGS, ...(((await kv.get('settings')) ?? {}) as Partial<Settings>) };
     if (r.hidden) await kv.put(mergeFavorites(((await kv.get('hidden')) ?? {}) as Hidden, r.hidden), 'hidden');
+    if (r.accepted) await kv.put(mergeFavorites(((await kv.get('accepted')) ?? {}) as Accepted, r.accepted), 'accepted');
     if (r.settings) {
       // merged again with the settings as they are now: they may have changed during the sync
       const updated = ((await kv.get('settingsUpdated')) as number | undefined) ?? 0;
@@ -280,15 +297,15 @@ export async function applySync(r: SyncResult, deck?: number): Promise<Settings>
       await kv.put(m.updated, 'settingsUpdated');
     }
     await tx.done;
-    return { settings, changed: !!(r.progressPut.length || r.progressDelete.length || r.ownDays || r.settings || r.favorites || r.hidden || !sameStats) };
+    return { settings, changed: !!(r.progressPut.length || r.progressDelete.length || r.ownDays || r.settings || r.favorites || r.hidden || r.accepted || !sameStats) };
   });
   if (changed) tellTabs({ type: 'reload' });
   return settings;
 }
 
 export async function exportBackup(): Promise<Backup> {
-  const { progress, days, otherDays, settings, favorites, hidden } = await loadAll();
-  return { app: 'luecke', version: 1, exported: new Date().toISOString(), progress, days, otherDays, settings, favorites, hidden };
+  const { progress, days, otherDays, settings, favorites, hidden, accepted } = await loadAll();
+  return { app: 'luecke', version: 1, exported: new Date().toISOString(), progress, days, otherDays, settings, favorites, hidden, accepted };
 }
 
 export function validateBackup(x: unknown): Backup {
@@ -354,6 +371,7 @@ export async function importBackup(raw: unknown, levelOf?: Map<number, number>, 
     kv.put(resetSinceBackup ? {} : (b.otherDays ?? {}), 'otherDays');
     if (b.favorites) kv.put(mergeFavorites(((await kv.get('favorites')) ?? {}) as Favorites, b.favorites), 'favorites');
     if (b.hidden) kv.put(mergeFavorites(((await kv.get('hidden')) ?? {}) as Hidden, b.hidden), 'hidden');
+    if (b.accepted) kv.put(mergeFavorites(((await kv.get('accepted')) ?? {}) as Accepted, b.accepted), 'accepted');
     await tx.done;
     return { restored, dropped };
   });
@@ -431,6 +449,8 @@ export async function migrateProgress(levelOf: Map<number, number>, deck: Item[]
     await tx.objectStore('kv').put(moved, 'favorites');
     const hidden = (await tx.objectStore('kv').get('hidden')) as Hidden | undefined;
     if (hidden) await tx.objectStore('kv').put(migrateHidden(hidden, deck), 'hidden');
+    const accepted = (await tx.objectStore('kv').get('accepted')) as Accepted | undefined;
+    if (accepted) await tx.objectStore('kv').put(migrateAccepted(accepted, levelOf), 'accepted');
     await tx.done;
     return changed;
   });

@@ -109,7 +109,8 @@ def build(levels: dict[int, list[dict]], infos: dict[str, dict]):
         lw = it["a"].lower()
         if pos == "other":
             return it["d"], 3
-        in_sentence = {w.lower() for w in WORD_RE.findall(it["de"])}
+        # (words that are just as right here can't be wrong options)
+        in_sentence = {w.lower() for w in WORD_RE.findall(it["de"]) + it.get("also", [])}
         lemma = (info or {}).get("l", lw).lower()
         own = gloss_words(info) if info else set()
         you = bool(re.search(r"\b(you|your|yours)\b", it["en"].lower())) and (info or {}).get("p") in CLOSED
@@ -144,7 +145,7 @@ def build(levels: dict[int, list[dict]], infos: dict[str, dict]):
                 break
         out = [w["lw"] for w in chosen]
         for old in it["d"]:  # tiny word classes: fill up with the earlier options
-            if len(out) < 3 and old.lower() not in out:
+            if len(out) < 3 and old.lower() not in out and old not in it.get("also", []):
                 out.append(old.lower())
                 worst = 3
         if it["a"][0].isupper():

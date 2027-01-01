@@ -30,6 +30,7 @@ npm run e2e                             # browser suites, see tests/e2e/README.m
 python3 scripts/build_deck.py --report  # rebuild the sentence deck (downloads Tatoeba to data/raw/)
 python3 scripts/fetch_audio.py          # download recordings to data/audio/ and rebuild the bundles
 python3 scripts/build_words.py --report # word info from Wiktionary → public/deck/words/ (downloads 1.1 GB to data/raw/)
+python3 scripts/apply_fixes.py            # reviewed corrections (data/fixes/) → deck; run before build_choices.py
 python3 scripts/build_choices.py --report # wrong options of the same word type (no downloads; run after build_words.py)
 ```
 
@@ -55,6 +56,7 @@ python3 scripts/build_choices.py --report # wrong options of the same word type 
 scripts/build_deck.py        deck builder (stdlib Python): Tatoeba → public/deck/{manifest,level-NN}.json
 scripts/fetch_audio.py       recordings → data/audio/*.mp3 (local) → public/audio/level-NN-<hash>.pack
 scripts/build_words.py       Wiktionary (kaikki.org extract) → public/deck/words/level-NN.json (word info)
+scripts/apply_fixes.py       reviewed corrections, accepted synonyms and retired sentences (data/fixes/level-NN.json)
 scripts/build_choices.py     wrong options (`d`) from the deck's own words, using the word info; rewrites only `d`
 scripts/copy-tts-assets.mjs  ONNX Runtime + Piper phonemizer WASM → public/tts/<TTS_VERSION>/
 scripts/tts-version.mjs      TTS_VERSION = ort<ver>-piper<ver> (also injected as __TTS_VERSION__)
@@ -67,6 +69,7 @@ src/lib/scoring.ts           points, day stats, streaks, goal history (goalOn)
 src/lib/levels.ts            per-level numbers for the Home level cards, which levels show on Home
 src/lib/lists.ts             Favourites and Often missed (wrong ≥ 2 and under 75%)
 src/lib/tabs.ts              keeps several open tabs in step (BroadcastChannel)
+src/lib/accepted.ts          other words that count as right when typing (deck's `also` + your own)
 src/lib/hidden.ts            hidden sentences and words (never played or reviewed)
 src/lib/search.ts            sentence search (pure: index + ranking)
 src/lib/words.ts             word info: loading per level, lines of the word box
@@ -103,11 +106,17 @@ Not in git (rebuildable): `data/raw/` (Tatoeba exports, Wiktionary extract), `da
 6. `build_choices.py` (after `build_words.py`) replaces them: same word type, form and noun gender as the
    answer, similar rank and length, and no meaning that is in the English translation or the answer's own
    meaning (it could be right too). Words without word info keep the first-pass options.
+7. `apply_fixes.py` (after `fetch_audio.py`, before `build_choices.py`) applies the reviewed corrections in
+   `data/fixes/`: better translations, punctuation, `also` (other words that are just as right in the gap) and
+   retired sentences. Never reword a sentence that has a recording (the script stops).
 
 Result: 32,672 sentences, 22,685 words, 6,148 with native audio (mostly in early levels — Tatoeba
 recordings are short everyday sentences; later levels mostly use the neural voice).
 
-Item format: `{id, de, c:[start,end], a, en, d:[3], r, au?:[audioId, speaker, "BY"|"BY-NC"], ap?:[offset,length]}`.
+Item format: `{id, de, c:[start,end], a, en, d:[3], r, au?:[audioId, speaker, "BY"|"BY-NC"], ap?:[offset,length], also?:[words]}`.
+
+**Retired sentences** leave their level file and are listed in the manifest (`retired`). Their progress records
+stay stored; the store leaves them out of `progress`, due counts and lists (`shownProgress`).
 
 **Changing level assignment:** bump `DECK_VERSION`. On first start after the update the app re-files
 every progress record under its new level (`migrateProgress`) and sync switches to new chunk ids
@@ -156,7 +165,7 @@ runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache S
   `#/sync?code=…`); the server only sees `SHA-256("luecke-sync-v1:" + code)` → `sync/<id>/chunks/<chunk>`.
   Rules allow read + create/update with size/shape checks; no listing across codes, no deletes.
 - Chunks: `meta` (versions, resetAt, levelResets), `v2p1…v2p30` (progress per level), `days` (per device),
-  `settings`, `favs` (favourites), `hidden` (hidden sentences).
+  `settings`, `favs` (favourites), `hidden` (hidden sentences), `accepted` (answers you accepted).
   One Firestore Lite transaction per sync; only changed chunks are read/written.
 - Merge (`src/lib/sync/core.ts`, pure + unit-tested): per sentence the latest answer wins; each device
   owns its own day stats (totals are sums); settings merge one by one, the latest change of each
@@ -205,6 +214,14 @@ runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache S
   or tap Stop (a generation counter stops stale loops).
 - **Dictate** mode (`dictation`, 12 pts): the whole sentence is hidden and played; you type all of it;
   `checkDictation` aligns words (LCS) and marks missed/extra ones; one word off by a letter = "close".
+
+## Other right answers when typing
+
+- `checkWords()` accepts the sentence's word, the deck's `also` words and the ones in kv `accepted` =
+  `{"<id>:<word>": [on, changed, level]}` (synced as chunk `accepted`, merged like favourites; in backups).
+- **"My answer was right"** (after a wrong typed answer, not in Dictate) calls `correctAnswer`: the review is worked
+  out again from the record *before* the answer, with a later `last` so it wins in sync, and the day gets the
+  difference (+1 right, −1 wrong, points). It also stores the word as accepted; "Undo" reverses both.
 
 ## Look and sounds
 

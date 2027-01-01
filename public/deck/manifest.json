@@ -2,15 +2,15 @@
  "version": 2,
  "language": "de",
  "hintLanguage": "en",
- "total": 32672,
- "audio": 6148,
+ "total": 32670,
+ "audio": 6147,
  "words": 22685,
  "levels": [
   {
    "n": 1,
    "file": "level-01.json",
-   "count": 1090,
-   "audio": 941,
+   "count": 1088,
+   "audio": 940,
    "minRank": 2,
    "maxRank": 466,
    "medianRank": 172,
@@ -401,5 +401,9 @@
   "sentences": "Sentences and translations from Tatoeba (https://tatoeba.org), CC BY 2.0 FR.",
   "audio": "Native-speaker recordings from Tatoeba contributors, CC BY 4.0 / CC BY-NC 4.0 as marked."
  },
- "audioBytes": 88529141
+ "audioBytes": 88529141,
+ "retired": [
+  690276,
+  6626344
+ ]
 }

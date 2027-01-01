@@ -13,6 +13,8 @@ export interface Item {
   a: string;
   /** English translation */
   en: string;
+  /** other words that are just as right in the gap (accepted when typing) */
+  also?: string[];
   /** three multiple-choice distractors */
   d: string[];
   /** frequency rank of the cloze word (1 = most common) */
@@ -51,6 +53,8 @@ export interface Manifest {
   /** total size of the stored recordings (set by scripts/fetch_audio.py) */
   audioBytes?: number;
   levels: LevelInfo[];
+  /** sentences taken out of the deck after they were published: their progress stays stored but counts nowhere */
+  retired?: number[];
   credits: { sentences: string; audio: string };
 }
 
