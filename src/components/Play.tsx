@@ -20,6 +20,8 @@ import { withoutHidden } from '../lib/hidden';
 import { otherWords } from '../lib/accepted';
 import { HideMenu } from './HideMenu';
 import { WordBox } from './WordBox';
+import { ExplainBox } from './ExplainBox';
+import { TapText, TapWord, WordPopover, type Tapped } from './WordTap';
 
 interface Outcome {
   points: number;
@@ -307,20 +309,37 @@ function Masked({ text }: { text: string }) {
   return <>{parts}</>;
 }
 
+const TAP_HINT = 'luecke-tap-hint';
+function tapHintSeen(): boolean {
+  try {
+    return localStorage.getItem(TAP_HINT) === '1';
+  } catch {
+    return true;
+  }
+}
+function markTapHintSeen() {
+  try {
+    localStorage.setItem(TAP_HINT, '1');
+  } catch {
+    /* private mode: the hint just stays */
+  }
+}
+
 /** The sentence after a dictation: words you got right as usual, missed ones in red. */
-function DictSentence({ text, words }: { text: string; words: DictWord[] }) {
+function DictSentence({ text, words, onTap }: { text: string; words: DictWord[]; onTap(word: string, start: number, el: HTMLElement): void }) {
   const parts: JSX.Element[] = [];
   let last = 0;
   let k = 0;
   for (const m of text.matchAll(DICT_WORD)) {
-    if (m.index! > last) parts.push(<span key={`s${last}`}>{text.slice(last, m.index)}</span>);
+    const at = m.index!;
+    if (at > last) parts.push(<span key={`s${last}`}>{text.slice(last, at)}</span>);
     parts.push(
-      <span key={m.index} className={words[k]?.ok ? 'dict-ok' : 'dict-bad'}>
+      <TapWord key={at} className={words[k]?.ok ? 'dict-ok' : 'dict-bad'} onTap={(el) => onTap(m[0], at, el)}>
         {m[0]}
-      </span>,
+      </TapWord>,
     );
     k++;
-    last = m.index! + m[0].length;
+    last = at + m[0].length;
   }
   if (last < text.length) parts.push(<span key={`s${last}`}>{text.slice(last)}</span>);
   return <>{parts}</>;
@@ -445,6 +464,30 @@ function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, ot
   // Choose/Type: hearing the sentence before answering gives the missing word away (setting)
   const canHear = answered || mode === 'listen' || dictation || settings.audioBeforeAnswer;
   const strict = settings.strictUmlauts;
+
+  // tap a word of the sentence (or, after answering, one of the choices) to see its meaning
+  const cardRef = useRef<HTMLFormElement>(null);
+  const [tapped, setTapped] = useState<Tapped | null>(null);
+  const [tapHint, setTapHint] = useState(() => !tapHintSeen());
+  const closeWord = useCallback(() => setTapped(null), []);
+  const show = (t: Tapped) => {
+    setTapped((cur) => (cur?.el === t.el ? null : t)); // the same word again closes it
+    if (tapHint) {
+      setTapHint(false);
+      markTapHintSeen();
+    }
+  };
+  const tapWord = (word: string, start: number, el: HTMLElement) =>
+    show({ word, el, ctx: { de: item.de, en: item.en, start, hidden: answered ? undefined : item.c[0] } });
+  // the missing word: the word info made for this very sentence, if there is one
+  const tapAnswer = (el: HTMLElement) =>
+    loadWords(item.lv)
+      .then((all) => all[String(item.id)], () => undefined)
+      .then((info) => {
+        if (info) show({ word: item.a, el, ctx: {}, info });
+        else tapWord(item.a, item.c[0], el);
+      });
+  useEffect(() => setTapped(null), [answered]);
 
   // "Loop audio": after the sentence ends, play it again after a pause until you go on or stop
   const loopGen = useRef(0);
@@ -600,7 +643,9 @@ function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, ot
   // (counting letters doesn't work: "m" is three times as wide as "l"). fitBox: as wide as the
   // missing word; otherwise the same size for every word. Either way it grows while you type.
   const gap = answered ? (
-    <span className={`filled ${verdict === 'correct' ? 'ok' : 'bad'}`}>{item.a}</span>
+    <TapWord className={`filled ${verdict === 'correct' ? 'ok' : 'bad'}`} onTap={(el) => tapAnswer(el)}>
+      {item.a}
+    </TapWord>
   ) : typing ? (
     <span className={`blank-wrap${settings.fitBox ? '' : ' same-size'}`}>
       <input
@@ -635,7 +680,7 @@ function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, ot
   );
 
   return (
-    <form className="card cloze-card" onSubmit={onSubmitForm} data-id={item.id}>
+    <form ref={cardRef} className="card cloze-card" onSubmit={onSubmitForm} data-id={item.id}>
       <div className="spread">
         <div className="row" style={{ gap: 6 }}>
           {card.retry ? (
@@ -690,20 +735,21 @@ function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, ot
       <div className="sentence" lang="de">
         {dictation ? (
           answered && dict ? (
-            <DictSentence text={item.de} words={dict.expected} />
+            <DictSentence text={item.de} words={dict.expected} onTap={tapWord} />
           ) : (
             <Masked text={item.de} />
           )
         ) : (
           <>
-            {revealed ? before : <Masked text={before} />}
+            {revealed ? <TapText text={before} offset={0} onTap={tapWord} /> : <Masked text={before} />}
             {gap}
-            {revealed ? after : <Masked text={after} />}
+            {revealed ? <TapText text={after} offset={item.c[1]} onTap={tapWord} /> : <Masked text={after} />}
           </>
         )}
       </div>
 
       {(settings.showHint || answered) && <div className="translation">{item.en}</div>}
+      {tapHint && revealed && <div className="tiny muted tap-hint">Tap any word to see its meaning.</div>}
 
       {(mode === 'listen' || dictation) && !answered && !hidden && (
         <div className="row" style={{ marginTop: 14 }}>
@@ -742,7 +788,7 @@ function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, ot
           {opts.map((o, i) => {
             const cls = !answered ? (hidden ? 'dim' : '') : o === item.a ? 'ok' : o === chosen ? 'bad' : 'dim';
             return (
-              <button key={o} type="button" className={`choice ${cls}`} disabled={answered || hidden} onClick={() => submit(o, true)} lang="de">
+              <button key={o} type="button" disabled={hidden && !answered} className={`choice ${cls}`} onClick={(e) => (answered ? show({ word: o, el: e.currentTarget, ctx: {} }) : submit(o, true))} title={answered ? 'Show the meaning' : undefined} lang="de">
                 <span className="kbd">{i + 1}</span>
                 <span className="choice-word">{o}</span>
               </button>
@@ -833,6 +879,7 @@ function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, ot
             </div>
           )}
           {settings.wordInfo && <WordBox item={item} />}
+          <ExplainBox item={item} />
           {typing && given && verdict !== 'correct' && (
             <div className="small">
               You wrote <span className="struck">{given}</span>
@@ -901,6 +948,8 @@ function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, ot
           </div>
         </div>
       )}
+
+      {tapped && <WordPopover tapped={tapped} card={cardRef} onClose={closeWord} />}
 
       {(answered || hidden) && (
         <div className="next-bar">

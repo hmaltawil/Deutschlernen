@@ -32,6 +32,8 @@ python3 scripts/fetch_audio.py          # download recordings to data/audio/ and
 python3 scripts/build_words.py --report # word info from Wiktionary → public/deck/words/ (downloads 1.1 GB to data/raw/)
 python3 scripts/apply_fixes.py            # reviewed corrections (data/fixes/) → deck; run before build_choices.py
 python3 scripts/build_choices.py --report # wrong options of the same word type (no downloads; run after build_words.py)
+# after apply_fixes/build_choices always run build_glossary.py (next line), and check explain/level-10.json
+python3 scripts/build_glossary.py --report # tap-a-word meanings → public/deck/glossary.json (no download; after build_words, build_deck or new choices)
 ```
 
 ## Deploying
@@ -58,6 +60,7 @@ scripts/fetch_audio.py       recordings → data/audio/*.mp3 (local) → public/
 scripts/build_words.py       Wiktionary (kaikki.org extract) → public/deck/words/level-NN.json (word info)
 scripts/apply_fixes.py       reviewed corrections, accepted synonyms and retired sentences (data/fixes/level-NN.json)
 scripts/build_choices.py     wrong options (`d`) from the deck's own words, using the word info; rewrites only `d`
+scripts/build_glossary.py    word files + scripts/glossary_extra.tsv → public/deck/glossary.json (meaning of any word)
 scripts/copy-tts-assets.mjs  ONNX Runtime + Piper phonemizer WASM → public/tts/<TTS_VERSION>/
 scripts/tts-version.mjs      TTS_VERSION = ort<ver>-piper<ver> (also injected as __TTS_VERSION__)
 public/deck/                 generated deck (committed)        public/audio/  generated bundles (committed)
@@ -73,6 +76,8 @@ src/lib/accepted.ts          other words that count as right when typing (deck's
 src/lib/hidden.ts            hidden sentences and words (never played or reviewed)
 src/lib/search.ts            sentence search (pure: index + ranking)
 src/lib/words.ts             word info: loading per level, lines of the word box
+src/lib/glossary.ts          tap a word: lookUp() (sentence starts, separable verbs, no giveaway of the gap)
+src/lib/explain.ts           explanations: EXPLAINED levels, loading, *German* / **ending** markup
 src/lib/answer.ts            typed-answer checking (case-insensitive, ae/oe/ue/ss unless strict), onTrack(), checkDictation()
 src/lib/audio/               index.ts (source chain, unlock), recordings.ts (bundles), piper.ts, webspeech.ts, sfx.ts (sound effects)
 src/workers/                 piper.worker.ts (neural voice), recordings.worker.ts (writes bundles to OPFS)
@@ -154,7 +159,7 @@ sentences with one recording; the per-recording endpoint is rate-limited (~1 req
 ## Offline
 
 `vite-plugin-pwa` (generateSW, `autoUpdate`, `clientsClaim` + `skipWaiting` so the very first visit is
-controlled). Precache = app shell + all deck JSON incl. word info (~10 MB, ~80 entries). Runtime cache `tts-runtime` for the voice
+controlled). Precache = app shell + all deck JSON incl. word info, glossary and explanations (~12 MB; files over 4 MB are left out, see `maximumFileSizeToCacheInBytes`). Runtime cache `tts-runtime` for the voice
 runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache Storage** (see pitfalls).
 
 ## Sync (optional, Firebase)
@@ -245,6 +250,22 @@ runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache S
   hidden-unplayed decides when a level is finished.
 - Before the answer, the card's menu must not name the missing word.
 
+## Tap a word, explanations
+
+- **Tap a word** (`WordTap.tsx`, `glossary.ts`): every word of the sentence opens a small box with its meaning; answer
+  choices can be tapped after answering (so they are *not* `disabled` then: tests wait for
+  `.choice:not(.ok, .bad, .dim)`). `glossary.json` = `{e: [word info], f: {form: [[entry, form description?]]}}`, 2.2 MB,
+  loaded on the first tap. Built from the word files, so no download; small words and gaps are in
+  `scripts/glossary_extra.tsv` (edit by hand). ~98.5% of the words in sentences have an entry. Before answering, a tapped
+  particle must not reveal the missing verb (`hidden` in `LookupContext`).
+- Words are `<span role="button">`, not `<button>`: buttons can't break across lines and long compounds must.
+- **Explanations** (`ExplainBox.tsx`, `explain.ts`): trial for Level 10 only (`EXPLAINED`). `public/deck/explain/level-NN.json`
+  = `{sentence id: {why, parts?, extra?}}`, loaded on the first tap of Explain (E key). Markup: `*German*`, `**key ending**`.
+  Written by Claude, and the box says so.
+- Rules for the texts: plain English; why this word and form fit; explain the German, not the loose translation;
+  `why` ≤ 45 words, `extra` ≤ 30, short for simple sentences; `parts` only when the word's make-up is clear and correct;
+  leave out what the word box already shows. If a sentence or its translation changes, check its explanation too.
+
 ## Home level cards
 
 - Home shows one card per level in `settings.pinnedLevels` (synced; unset = every level with progress
@@ -290,24 +311,7 @@ runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache S
 
 ## Ideas discussed, not built yet
 
-**Per-sentence explanations** (button after answering). Agreed format, stored per level
-(e.g. `public/deck/explain/level-NN.json`, loaded only when the button is first tapped, never at startup):
-
-```json
-{ "id": 9922313,
-  "word": { "form": "Meeresspiegels", "lemma": "Meeresspiegel", "pos": "noun", "article": "der",
-            "plural": "Meeresspiegel", "meaning": "sea level" },
-  "why": "*Anstieg des …* means \"rise of the …\", which German says with the genitive …",
-  "parts": "*Meer* (sea) + *Spiegel* (mirror, level)",
-  "extra": "*den Behörden* is dative plural: *etwas ist jemandem verboten* = …" }
-```
-
-Rules: plain English, grammar terms explained, explain the German (not the loose English translation),
-`why` ≤ 45 words, `extra` ≤ 30 words, ~90 words max, short for simple sentences, *italics* for German and
-**bold** for the key ending only, leave optional fields out when unsure. Size ≈ 20 MB raw / ~6 MB
-compressed for all sentences. Plan: pilot on level 1 (≈1,090 sentences) and compare two models before
-doing all levels. Generating everything in a Claude session ≈ 5M output tokens (≈ 10× all code written for
-this project); via the Batch API (list prices Oct 2026) roughly Haiku 5.5 ≈ $4–7, Sonnet 5.5 ≈ $75,
-Opus 5.5 ≈ $150. An API key would be stored by the owner in the cloud environment's settings
-(Network secrets) as `ANTHROPIC_API_KEY`, never pasted into chat. Dictionary facts (lemma, gender, POS)
-could come from Wiktionary data instead of the model.
+**Explanations for the other 29 levels.** Level 10 is the trial (see "Tap a word, explanations"); the owner decides
+after using it. Writing one level is ~55k output tokens, so all levels in a Claude session ≈ 1.6M; the Batch API
+is an alternative (an API key would be stored by the owner in the cloud environment's settings as
+`ANTHROPIC_API_KEY`, never pasted into chat).

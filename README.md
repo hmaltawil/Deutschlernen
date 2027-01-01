@@ -7,13 +7,15 @@ A cloze-sentence trainer for German. You learn words by filling the gap in real 
 - **31,842 sentences** in 30 levels covering ~21,900 words (down to frequency rank ~25,000). Levels get harder in two ways at once: rarer missing words, and longer sentences (up to 22 words) with more complex grammar (clauses, Konjunktiv, passive, …).
 - **Four ways to answer:** multiple choice (4 pts), typing (8 pts), listening (10 pts) or dictation — hear the sentence and write all of it (12 pts). A streak of correct answers adds up to +50%.
 - **Word info after each answer:** the missing word's base form, der/die/das and plural, verb forms, what form it is and its English meaning, from Wiktionary (can be turned off).
+- **Tap any word** in the sentence, or an answer choice after answering, to see its meaning. Works offline.
+- **Explain** button after answering: why this word and this form fit, in plain English (trial, Level 10 only; AI-written).
 - **Lists:** star sentences as favourites, and practise "Often missed" sentences (wrong at least twice, until 75%).
 - **Spaced repetition.** Each correct answer moves a sentence 25% → 50% → 75% → 100% and waits 1 / 7 / 30 / 120 days before the next review (you can change the intervals). A wrong answer resets it to 0% and asks it again at the end of the round.
 - **Natural audio, best source first:**
   1. **Native-speaker recordings** for ~6,100 sentences (mostly the early levels), stored with the app as one bundle per level (`public/audio/level-NN-<hash>.pack`), with tatoeba.org as a fallback.
   2. **Neural German voice** for everything else. Piper runs on your device and is downloaded once (~63 MB). After that it works offline.
   3. The browser's own voice, used only if the neural voice isn't available.
-- **Works offline.** A service worker saves the app and all sentences on the device (~7 MB). A level's recordings are saved on the device when you start playing it, or all at once from Settings → Offline (89 MB). Without internet, recordings of unsaved levels are read by the neural voice.
+- **Works offline.** A service worker saves the app and all sentences on the device (~12 MB). A level's recordings are saved on the device when you start playing it, or all at once from Settings → Offline (89 MB). Without internet, recordings of unsaved levels are read by the neural voice.
 - **Your levels on Home:** a card for each level you play, in level order, with today's new and reviewed sentences, progress, mastery and due reviews; Play or Review just that level; a menu to see its sentences, remove it from Home, or reset the level (its progress starts over on all synced devices; points and streaks stay).
 - **"I know this"** after an answer takes a too-easy sentence out of reviews ("Review again" on the level page brings it back where it was); Home follows the level you play.
 - **Game options** (Settings → While you answer): English translation, speaker button before answering (off: hearing the sentence gives the word away), colour hint while typing, ä ö ü ß buttons (off by default; per device), box that fits the word or is the same size for every word, strict ä/ö/ü/ß, and a second try for small typos.
@@ -77,6 +79,7 @@ npm run test:rules
 | `scripts/build_deck.py` | Deck builder: frequency ranking, cloze choice, distractors, levels |
 | `scripts/fetch_audio.py` | Downloads the deck's recordings from Tatoeba and packs them into per-level bundles |
 | `scripts/build_words.py` | Word info for every missing word from Wiktionary (kaikki.org extract) |
+| `scripts/build_glossary.py` | Meanings of all words in the deck (tap a word), made from the word info files |
 | `scripts/copy-tts-assets.mjs` | Copies the ONNX Runtime + Piper phonemizer WASM into `public/tts/` (runs automatically) |
 | `src/lib/srs.ts` | Spaced-repetition scheduling |
 | `src/lib/session.ts` | Builds rounds (due reviews first, then new sentences by level) |

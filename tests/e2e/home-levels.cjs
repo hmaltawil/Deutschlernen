@@ -22,6 +22,8 @@ const ok = (c, m) => (console.log(`${c ? 'PASS' : 'FAIL'}  ${m}`), c || failed++
     for (const l of m.levels.slice(0, 5)) out[l.n] = (await (await fetch('deck/' + l.file)).json()).map((it) => [it.id, it.a]);
     return out;
   });
+  const size = deck[1].length.toLocaleString('en');
+  const size3 = deck[3].length.toLocaleString('en');
   const answerOf = Object.fromEntries(Object.values(deck).flat());
   const levelOf = Object.fromEntries(Object.entries(deck).flatMap(([lv, items]) => items.map(([id]) => [id, Number(lv)])));
   const cards = () => page.$$eval('.level-card', (cs) => cs.map((c) => Number(c.dataset.level)));
@@ -67,7 +69,7 @@ const ok = (c, m) => (console.log(`${c ? 'PASS' : 'FAIL'}  ${m}`), c || failed++
   await home();
   ok(JSON.stringify(await cards()) === '[1,3]', `Level 3 joins Level 1, in level order (cards: ${await cards()})`);
   ok((await stat(3, 'new today')) === 5 && (await stat(3, 'due')) === 1, 'Level 3 card: 5 new today, 1 due');
-  ok((await playedText(3)).startsWith('5 / 1,090'), `Level 3 card: ${await playedText(3)}`);
+  ok((await playedText(3)).startsWith(`5 / ${size3}`), `Level 3 card: ${await playedText(3)}`);
   ok(((await page.textContent('[data-testid=current-level] h2')) || '').includes('Level 3'), 'Level 3 is marked as your level');
   await page.screenshot({ path: path.join(shots(), 'home-levels.png'), fullPage: true });
 
@@ -116,13 +118,13 @@ const ok = (c, m) => (console.log(`${c ? 'PASS' : 'FAIL'}  ${m}`), c || failed++
   await page.click('.level-card[data-level="3"] button[aria-label="Options for Level 3"]');
   await page.click('.menu button:has-text("Reset Level 3")');
   await page.waitForSelector('.level-card[data-level="3"] [role=status]');
-  ok((await playedText(3)).startsWith('0 / 1,090') && (await stat(3, 'due')) === 0, `Reset Level 3: ${await playedText(3)}`);
-  ok((await playedText(1)).startsWith('5 / 1,090'), `Level 1 is untouched: ${await playedText(1)}`);
+  ok((await playedText(3)).startsWith(`0 / ${size3}`) && (await stat(3, 'due')) === 0, `Reset Level 3: ${await playedText(3)}`);
+  ok((await playedText(1)).startsWith(`5 / ${size}`), `Level 1 is untouched: ${await playedText(1)}`);
   ok((await page.textContent('.hero strong')) === pointsBefore, `points stay (${pointsBefore})`);
   ok((await cards()).includes(3), 'the reset level stays on Home');
   await page.reload();
   await page.waitForSelector('[data-testid=your-levels]');
-  ok((await playedText(3)).startsWith('0 / 1,090'), 'the reset is saved (after a reload)');
+  ok((await playedText(3)).startsWith(`0 / ${size3}`), 'the reset is saved (after a reload)');
   await page.goto(U + '#/levels/3');
   await page.click('a:has-text("Play this level")');
   await page.waitForSelector('.cloze-card');
