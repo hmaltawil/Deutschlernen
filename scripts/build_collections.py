@@ -164,6 +164,14 @@ def by_level(items):
     return {str(k): v for k, v in sorted(out.items())}
 
 
+def retire(now: set[int], before: set[int]):
+    """Exercises that were published and are gone: their progress must not count as due (manifest `retired`)."""
+    mf = DECK / "manifest.json"
+    manifest = json.loads(mf.read_text("utf-8"))
+    manifest["retired"] = sorted((set(manifest.get("retired", [])) | before) - now)
+    mf.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), "utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--report", action="store_true", help="print sizes and random samples")
@@ -175,6 +183,8 @@ def main():
     gram = grammar(items, lx, level)
 
     OUT.mkdir(parents=True, exist_ok=True)
+    before = {r["id"] for old in OUT.glob("grammar-*.json") for r in json.loads(old.read_text("utf-8"))}
+    retire({r["id"] for *_, rows in gram.values() for r in rows}, before)
     for old in OUT.glob("*.json"):
         old.unlink()
     cefr = {c.lower(): [it for it in items if level[it["id"]] == i] for i, c in enumerate(CEFR)}

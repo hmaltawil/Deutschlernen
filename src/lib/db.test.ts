@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
-import { applySync, db, exportBackup, importBackup, isConnectionLost, loadAll, migrateProgress, resetLevel, resetProgress, saveAnswer, saveSettings, setKv, validateBackup } from './db';
+import { applySync, db, exportBackup, importBackup, isConnectionLost, loadAll, migrateProgress, resetLevel, resetProgress, saveAccepted, saveAnswer, saveSettings, setKv, validateBackup } from './db';
 import { newProgress, review } from './srs';
 import { allChunkIds, syncOnce, type Chunk, type LocalState } from './sync/core';
 import { emptyDay } from './scoring';
@@ -115,6 +115,20 @@ describe('db', () => {
     await saveAnswer(newProgress(2, 1, 1000), add);
     expect((await loadAll()).days).toEqual([{ ...emptyDay('2026-11-05'), points: 8, correct: 2 }]);
   });
+  it('corrects an answer: the day keeps one answer, now right', async () => {
+    await resetProgress();
+    const wrong = { ...newProgress(1, 1, 1000), wrong: 1, last: 1000 };
+    await saveAnswer(wrong, { ...emptyDay('2026-11-05'), wrong: 1, learned: 1 });
+    const day = await saveAnswer({ ...wrong, wrong: 0, correct: 1, stage: 1, last: 1001 }, { ...emptyDay('2026-11-05'), points: 8, correct: 1, wrong: -1 });
+    expect(day).toEqual({ ...emptyDay('2026-11-05'), points: 8, correct: 1, learned: 1 });
+  });
+  it('keeps accepted answers, also in backups and after a deck update', async () => {
+    await saveAccepted({ '7:tun': [1, 10, 1], '9:los': [1, 10, 1] });
+    await saveAccepted({ '9:los': [0, 20, 1] });
+    expect((await exportBackup()).accepted).toEqual({ '7:tun': [1, 10, 1], '9:los': [0, 20, 1] });
+    await migrateProgress(new Map([[7, 3]]));
+    expect((await loadAll()).accepted).toEqual({ '7:tun': [1, 10, 3] });
+  });
   it('points of an answer that could not be saved are added with the next one', async () => {
     await resetProgress();
     const add = { ...emptyDay('2026-11-05'), points: 4, correct: 1 };
@@ -133,7 +147,7 @@ describe('db', () => {
     expect(d.settingsTimes).toEqual({ '*': 100, dailyGoal: 200 });
     // a setting changed while a sync was running is kept
     await applySync({
-      progressPut: [], progressDelete: [], ownDays: null, otherDays: {}, favorites: null, hidden: null, resetAt: 0, levelResets: {}, dropBefore: {}, lastSeen: {}, wrote: [],
+      progressPut: [], progressDelete: [], ownDays: null, otherDays: {}, favorites: null, hidden: null, accepted: null, resetAt: 0, levelResets: {}, dropBefore: {}, lastSeen: {}, wrote: [],
       settings: { value: { ...DEFAULT_SETTINGS, dailyGoal: 50, mode: 'text' }, updated: 150, times: { '*': 0, dailyGoal: 120, mode: 150 } },
     });
     d = await loadAll();

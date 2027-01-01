@@ -1,0 +1,892 @@
+{
+ "2997285": {
+  "was": "Warum sollte man sich dafür entschuldigen müssen?",
+  "en": "Why should you have to apologize for that?"
+ },
+ "8269973": {
+  "was": "Irgendetwas scheint falsch zu sein.",
+  "also": [
+   "Etwas",
+   "Irgendwas"
+  ]
+ },
+ "9129406": {
+  "was": "Dein Verhalten stört mich.",
+  "en": "Your behavior bothers me."
+ },
+ "8886212": {
+  "was": "Ich finde das gar nicht seltsam.",
+  "also": [
+   "komisch",
+   "merkwürdig",
+   "eigenartig"
+  ]
+ },
+ "12220937": {
+  "was": "Die Mädchen haben angefangen zu lachen.",
+  "also": [
+   "begonnen"
+  ]
+ },
+ "691475": {
+  "was": "Zieh dir die Schuhe aus!",
+  "also": [
+   "Ziehe"
+  ]
+ },
+ "4570291": {
+  "was": "Sieh dir dieses Foto an.",
+  "also": [
+   "Schau"
+  ]
+ },
+ "12572304": {
+  "was": "Ich habe drei Jahre in Japan gelebt.",
+  "also": [
+   "gewohnt"
+  ]
+ },
+ "8804615": {
+  "was": "Je mehr Freunde du hast, desto besser.",
+  "also": [
+   "umso"
+  ]
+ },
+ "11093752": {
+  "was": "Glaubst du, Tom wird rechtzeitig fertig?",
+  "also": [
+   "pünktlich"
+  ]
+ },
+ "3407645": {
+  "was": "Hast du eine Antwort von Tom erhalten?",
+  "also": [
+   "bekommen"
+  ]
+ },
+ "403648": {
+  "was": "Lasst uns am Anfang beginnen.",
+  "also": [
+   "anfangen"
+  ]
+ },
+ "362235": {
+  "was": "Du solltest diese Gelegenheit nutzen.",
+  "also": [
+   "ergreifen"
+  ]
+ },
+ "802547": {
+  "was": "Gott ist der Anfang aller Dinge.",
+  "en": "God is the beginning of all things."
+ },
+ "3776697": {
+  "was": "Offensichtlich will Tom nicht mehr darüber sprechen.",
+  "also": [
+   "Offenbar"
+  ]
+ },
+ "368008": {
+  "was": "Sie ist etwa genauso groß wie du.",
+  "also": [
+   "ebenso"
+  ]
+ },
+ "7373860": {
+  "was": "Dieser Stift ist rot.",
+  "en": "This pen is red."
+ },
+ "4781448": {
+  "was": "Regnet es häufig in Salvador?",
+  "en": "Does it often rain in Salvador?",
+  "also": [
+   "oft"
+  ]
+ },
+ "396502": {
+  "was": "Heutzutage benutzen viele Menschen Computer.",
+  "also": [
+   "Heute"
+  ]
+ },
+ "9981287": {
+  "was": "Tom ist ziemlich erfolgreich, nicht wahr?",
+  "en": "Tom is pretty successful, isn't he?"
+ },
+ "13188847": {
+  "was": "Glaubst du, wir werden pünktlich sein?",
+  "also": [
+   "rechtzeitig"
+  ]
+ },
+ "7580675": {
+  "was": "Maria sagte, niemand sonst könne ihr helfen.",
+  "also": [
+   "könnte",
+   "kann"
+  ]
+ },
+ "2838130": {
+  "was": "Bleib da drinnen!",
+  "also": [
+   "drin"
+  ]
+ },
+ "14080350": {
+  "was": "Ich werde direkt zur Sache kommen.",
+  "also": [
+   "gleich",
+   "sofort"
+  ]
+ },
+ "6611411": {
+  "was": "Bisher gab es da keine Probleme.",
+  "also": [
+   "Bislang"
+  ]
+ },
+ "5071146": {
+  "was": "Das Leben ist für jeden Menschen hart.",
+  "also": [
+   "schwer"
+  ]
+ },
+ "7836470": {
+  "was": "Wir sind nur dreißig Minuten entfernt.",
+  "en": "We're only thirty minutes away."
+ },
+ "1907275": {
+  "was": "Du wärest fast gestorben.",
+  "also": [
+   "wärst"
+  ]
+ },
+ "8793096": {
+  "was": "So eine Chance gibt es nur einmal im Leben.",
+  "also": [
+   "Gelegenheit"
+  ]
+ },
+ "5629251": {
+  "was": "Nächsten Sonntag bin ich nicht zuhause.",
+  "also": [
+   "zu Hause",
+   "daheim"
+  ]
+ },
+ "4943052": {
+  "was": "Er fing an zu rennen.",
+  "also": [
+   "laufen"
+  ]
+ },
+ "7866458": {
+  "was": "Das ist mir nicht allzu wichtig.",
+  "also": [
+   "sehr",
+   "so",
+   "besonders"
+  ]
+ },
+ "899741": {
+  "was": "Kannst du das Problem selber lösen?",
+  "also": [
+   "selbst",
+   "allein"
+  ]
+ },
+ "1245770": {
+  "was": "Ich werde dir helfen falls möglich.",
+  "de": "Ich werde dir helfen, falls möglich.",
+  "also": [
+   "wenn"
+  ]
+ },
+ "3487468": {
+  "was": "Tom sagt, er wolle das Land verlassen.",
+  "also": [
+   "will"
+  ]
+ },
+ "11540218": {
+  "was": "Tom wartet nur auf seine Chance.",
+  "en": "Tom is just waiting for his chance."
+ },
+ "6323330": {
+  "was": "Ich habe einen Berg Hausaufgaben.",
+  "also": [
+   "Haufen"
+  ]
+ },
+ "1499774": {
+  "was": "Wir haben den Unfall tatsächlich gesehen.",
+  "also": [
+   "wirklich"
+  ]
+ },
+ "6640958": {
+  "was": "Wofür verwenden Sie das?",
+  "also": [
+   "benutzen",
+   "nutzen",
+   "brauchen"
+  ]
+ },
+ "1256898": {
+  "was": "Was ist bloß in sie gefahren?",
+  "also": [
+   "nur"
+  ]
+ },
+ "3352858": {
+  "was": "Entschuldigen Sie mich für einen Augenblick.",
+  "also": [
+   "Moment"
+  ]
+ },
+ "7774917": {
+  "was": "Ich habe möglicherweise den Schlüssel vergessen.",
+  "also": [
+   "vielleicht",
+   "eventuell"
+  ]
+ },
+ "341242": {
+  "was": "Ich werde das niemals jemandem erzählen.",
+  "also": [
+   "jemand"
+  ]
+ },
+ "2665608": {
+  "was": "Verliebt zu sein, ist toll.",
+  "de": "Verliebt zu sein ist toll.",
+  "also": [
+   "super",
+   "großartig",
+   "schön"
+  ]
+ },
+ "4799161": {
+  "was": "Es geschah vor mehr als einem Jahr.",
+  "also": [
+   "passierte"
+  ]
+ },
+ "741401": {
+  "was": "Lasse die Fenster nicht offen.",
+  "also": [
+   "Lass"
+  ]
+ },
+ "13234680": {
+  "was": "Wann waren Sie das letztemal in Boston?",
+  "retire": "old spelling (today: das letzte Mal)"
+ },
+ "8282252": {
+  "was": "Tom musste sich einen Wagen leihen.",
+  "en": "Tom had to borrow a car.",
+  "also": [
+   "ausleihen",
+   "borgen"
+  ]
+ },
+ "13859734": {
+  "was": "Mindestens gehen wir ins Kino.",
+  "retire": "poor German (it should be \"Zumindest\")"
+ },
+ "400265": {
+  "was": "Es war schrecklich kalt gestern.",
+  "also": [
+   "furchtbar"
+  ]
+ },
+ "12669148": {
+  "was": "Was du sagst, stimmt vollkommen.",
+  "also": [
+   "völlig",
+   "absolut",
+   "total"
+  ]
+ },
+ "1198436": {
+  "was": "Um wie viel Uhr macht das Geschäft auf?",
+  "en": "What time does the store open?"
+ },
+ "2867586": {
+  "was": "Er starb vor einigen Jahren.",
+  "en": "He died several years ago."
+ },
+ "12738604": {
+  "was": "Er hat dennoch recht gehabt.",
+  "also": [
+   "trotzdem"
+  ]
+ },
+ "8886933": {
+  "was": "Warum schauen Sie auf die Sonne?",
+  "also": [
+   "sehen",
+   "gucken",
+   "blicken"
+  ]
+ },
+ "4903037": {
+  "was": "Du hast dich kein bisschen verändert.",
+  "also": [
+   "geändert"
+  ]
+ },
+ "7430887": {
+  "was": "Tom fuhr schließlich nach Boston zurück.",
+  "also": [
+   "letztendlich"
+  ]
+ },
+ "13748916": {
+  "was": "Sie sollten doch niemandem etwas davon sagen!",
+  "also": [
+   "keinem",
+   "niemand"
+  ]
+ },
+ "2451020": {
+  "was": "Es ist eben ein wenig weiter.",
+  "also": [
+   "nur"
+  ]
+ },
+ "13320477": {
+  "was": "Tom mag Tee, Mary jedoch nicht.",
+  "also": [
+   "aber"
+  ]
+ },
+ "1372886": {
+  "was": "Ich ruf dich später noch mal an.",
+  "also": [
+   "rufe"
+  ]
+ },
+ "11098855": {
+  "was": "Wieviel Wasser hast du heute getrunken?",
+  "de": "Wie viel Wasser hast du heute getrunken?"
+ },
+ "352804": {
+  "was": "Sie ist ungefähr in meinem Alter.",
+  "also": [
+   "etwa",
+   "circa"
+  ]
+ },
+ "398634": {
+  "was": "Herr Suzuki ist ein guter Wissenschaftler.",
+  "en": "Mr. Suzuki is a good scientist."
+ },
+ "431959": {
+  "was": "Was für eine Art Spiel ist das?",
+  "en": "What kind of game is that?"
+ },
+ "11905064": {
+  "was": "Solche Dinge passieren normalerweise nicht.",
+  "also": [
+   "gewöhnlich",
+   "üblicherweise"
+  ]
+ },
+ "3975855": {
+  "was": "Erzähl mir von deinem Plan.",
+  "also": [
+   "Erzähle"
+  ]
+ },
+ "1735335": {
+  "was": "Warum kommst du nicht herein?",
+  "also": [
+   "rein"
+  ]
+ },
+ "7535571": {
+  "was": "Tom traf hier als letzter ein.",
+  "de": "Tom traf hier als Letzter ein.",
+  "also": [
+   "kam"
+  ]
+ },
+ "6971780": {
+  "was": "Ich hoffe es lohnt sich.",
+  "de": "Ich hoffe, es lohnt sich."
+ },
+ "12659451": {
+  "was": "Lassen Sie uns doch doch ohne Tom anfangen!",
+  "de": "Lassen Sie uns doch ohne Tom anfangen!",
+  "also": [
+   "beginnen"
+  ]
+ },
+ "2127301": {
+  "was": "Mit welchem Zug fährst du?",
+  "en": "Which train are you going to take?"
+ },
+ "6643701": {
+  "was": "Ich weiß, wie ich dahin komme.",
+  "also": [
+   "dorthin"
+  ]
+ },
+ "2323850": {
+  "was": "Versuch doch mal zu lächeln.",
+  "also": [
+   "Versuche"
+  ]
+ },
+ "2239175": {
+  "was": "Tom versuchte es erneut.",
+  "also": [
+   "wieder",
+   "nochmals",
+   "noch einmal"
+  ]
+ },
+ "1245771": {
+  "was": "Ich werde Ihnen helfen falls möglich.",
+  "de": "Ich werde Ihnen helfen, falls möglich.",
+  "also": [
+   "wenn"
+  ]
+ },
+ "10623194": {
+  "was": "Ich heisse Lucy.",
+  "de": "Ich heiße Lucy."
+ },
+ "7364559": {
+  "was": "Sie werden einander vergessen.",
+  "also": [
+   "sich"
+  ]
+ },
+ "2112115": {
+  "was": "Erzähl es keinem!",
+  "also": [
+   "Erzähle",
+   "Sag"
+  ]
+ },
+ "3750855": {
+  "was": "Ich bin statt Tom gekommen.",
+  "en": "I came instead of Tom.",
+  "also": [
+   "anstatt"
+  ]
+ },
+ "438402": {
+  "was": "Er wird bestimmt bestraft.",
+  "en": "He will surely be punished."
+ },
+ "7554653": {
+  "was": "Dazu werdet ihr keine Gelegenheit bekommen.",
+  "also": [
+   "Chance"
+  ]
+ },
+ "8396448": {
+  "was": "Hast du vor, dorthin zu gehen?",
+  "also": [
+   "dahin"
+  ]
+ },
+ "13544819": {
+  "was": "Sie hat grad Urlaub, oder?",
+  "also": [
+   "gerade"
+  ]
+ },
+ "4701110": {
+  "was": "Tom ist statt Mary gegangen.",
+  "also": [
+   "anstatt"
+  ]
+ },
+ "8356395": {
+  "was": "Ich würde dasselbe sagen.",
+  "also": [
+   "das Gleiche"
+  ]
+ },
+ "1515107": {
+  "was": "Wie sagt man „Apfel“ in deiner Sprache?",
+  "en": "How do you say \"apple\" in your language?"
+ },
+ "10166410": {
+  "was": "Warum tue ich das trotzdem?",
+  "also": [
+   "dennoch"
+  ]
+ },
+ "2162856": {
+  "was": "Komm und hilf mir!",
+  "en": "Come and help me!"
+ },
+ "3275333": {
+  "was": "Ich will heute mit keinem reden.",
+  "also": [
+   "niemandem",
+   "niemand"
+  ]
+ },
+ "3109134": {
+  "was": "Was hast du mit meinem Rechner gemacht?",
+  "also": [
+   "Computer"
+  ]
+ },
+ "2322598": {
+  "was": "Das wird vielleicht gar nicht nötig sein.",
+  "also": [
+   "notwendig",
+   "erforderlich"
+  ]
+ },
+ "12539166": {
+  "was": "Für wieviel willst du das verkaufen?",
+  "de": "Für wie viel willst du das verkaufen?"
+ },
+ "11491831": {
+  "was": "Wir nutzen ständig das Internet.",
+  "also": [
+   "benutzen",
+   "verwenden"
+  ]
+ },
+ "8821040": {
+  "was": "Tom ist jetzt ungefähr dreißig.",
+  "also": [
+   "etwa",
+   "circa",
+   "rund"
+  ]
+ },
+ "1923377": {
+  "was": "Sind Sie anderer Ansicht?",
+  "also": [
+   "Meinung"
+  ]
+ },
+ "2876648": {
+  "was": "Wer hat diesen Kuchen gebacken?",
+  "also": [
+   "gemacht"
+  ]
+ },
+ "582193": {
+  "was": "Ich habe mit dieser Angelegenheit nichts zu tun.",
+  "en": "I have nothing to do with this matter.",
+  "also": [
+   "Sache"
+  ]
+ },
+ "2888574": {
+  "was": "Erzähl uns einen Witz!",
+  "also": [
+   "Erzähle"
+  ]
+ },
+ "3263685": {
+  "was": "Die können doch nicht so blöd sein!",
+  "also": [
+   "dumm",
+   "doof",
+   "dämlich"
+  ]
+ },
+ "11761961": {
+  "was": "Guter Rat ist Gold wert.",
+  "en": "Good advice is worth its weight in gold."
+ },
+ "8269977": {
+  "was": "Irgendwas scheint falsch zu sein.",
+  "also": [
+   "Irgendetwas",
+   "Etwas"
+  ]
+ },
+ "11618913": {
+  "was": "Alles geschieht aus einem guten Grund.",
+  "also": [
+   "passiert"
+  ]
+ },
+ "2608196": {
+  "was": "Teilen wir das Geld unter uns auf!",
+  "en": "Let's split the money between us."
+ },
+ "2937846": {
+  "was": "Die Lage ist äußerst ernst.",
+  "also": [
+   "überaus",
+   "extrem"
+  ]
+ },
+ "3879318": {
+  "was": "Wer behauptet, Tom wusste Bescheid?",
+  "also": [
+   "sagt"
+  ]
+ },
+ "1510381": {
+  "was": "Ich rede ständig mit mir selbst.",
+  "also": [
+   "dauernd",
+   "immer"
+  ]
+ },
+ "4691774": {
+  "was": "Allein ein Wunder kann uns noch helfen.",
+  "en": "Only a miracle can help us now."
+ },
+ "8299495": {
+  "was": "Dies hier ist genauso gut wie das da.",
+  "also": [
+   "ebenso"
+  ]
+ },
+ "4199713": {
+  "was": "Hast du schon Toms neue Freundin kennengelernt?",
+  "also": [
+   "getroffen"
+  ]
+ },
+ "1665169": {
+  "was": "Erzähl mir einen Witz!",
+  "also": [
+   "Erzähle"
+  ]
+ },
+ "4703237": {
+  "was": "Wollen wir gemeinsam zum Bahnhof gehen?",
+  "also": [
+   "zusammen"
+  ]
+ },
+ "1401437": {
+  "was": "Wie lange wollt ihr es behalten?",
+  "en": "How long do you want to keep it?"
+ },
+ "711962": {
+  "was": "Sie schaute ihn traurig an.",
+  "also": [
+   "sah",
+   "blickte"
+  ]
+ },
+ "1907109": {
+  "was": "Das wäre toll.",
+  "also": [
+   "super",
+   "großartig",
+   "schön"
+  ]
+ },
+ "12626902": {
+  "was": "Diese Pizza schmeckt echt gut.",
+  "also": [
+   "wirklich"
+  ]
+ },
+ "9743061": {
+  "was": "Bist du schon jemals verliebt gewesen?",
+  "also": [
+   "je"
+  ]
+ },
+ "12272489": {
+  "was": "Tom mag es mit Katzen zu spielen.",
+  "de": "Tom mag es, mit Katzen zu spielen."
+ },
+ "1428488": {
+  "was": "Ach, mach dir darum keine Sorgen!",
+  "also": [
+   "Oh"
+  ]
+ },
+ "1766606": {
+  "was": "Sie ist ebenso schön wie ihre Mutter.",
+  "also": [
+   "genauso"
+  ]
+ },
+ "8438633": {
+  "was": "Dieser Text ist voller Fehler.",
+  "en": "This text is full of mistakes."
+ },
+ "2977492": {
+  "was": "Gibt es eine Pflicht glücklich zu sein?",
+  "de": "Gibt es eine Pflicht, glücklich zu sein?"
+ },
+ "6645412": {
+  "was": "Deshalb habe ich es nicht genommen.",
+  "en": "That's why I didn't take it.",
+  "also": [
+   "Deswegen",
+   "Darum"
+  ]
+ },
+ "1510382": {
+  "was": "Ich spreche ständig mit mir selbst.",
+  "also": [
+   "dauernd",
+   "immer"
+  ]
+ },
+ "7431580": {
+  "was": "Dieses Zimmer kann heute nicht verwendet werden.",
+  "also": [
+   "benutzt",
+   "genutzt"
+  ]
+ },
+ "782566": {
+  "was": "Sei nett zu ihr.",
+  "also": [
+   "freundlich",
+   "lieb"
+  ]
+ },
+ "4901657": {
+  "was": "Ich habe ihn das zuvor schon tun sehen.",
+  "also": [
+   "vorher"
+  ]
+ },
+ "6643315": {
+  "was": "Komm und sieh dir das an.",
+  "also": [
+   "schau"
+  ]
+ },
+ "4941753": {
+  "was": "Beginnen Sie zu rennen.",
+  "also": [
+   "laufen"
+  ]
+ },
+ "13381265": {
+  "was": "Wir wissen gar nicht soviel über sie.",
+  "retire": "old spelling (today: so viel)"
+ },
+ "3203056": {
+  "was": "Jemand wie Tom kann vermutlich schwimmen.",
+  "also": [
+   "wahrscheinlich",
+   "wohl"
+  ]
+ },
+ "3345625": {
+  "was": "Tom trägt stets einen Hut.",
+  "also": [
+   "immer"
+  ]
+ },
+ "353268": {
+  "was": "Hast du dazu irgendetwas zu sagen?",
+  "also": [
+   "irgendwas",
+   "etwas"
+  ]
+ },
+ "6645652": {
+  "was": "Darf ich das nochmal sehen?",
+  "also": [
+   "nochmals",
+   "noch einmal"
+  ]
+ },
+ "6641616": {
+  "was": "Was machst du hier drin?",
+  "also": [
+   "drinnen"
+  ]
+ },
+ "1980759": {
+  "was": "Gib mir wenigstens eine Chance!",
+  "also": [
+   "zumindest"
+  ]
+ },
+ "1284395": {
+  "was": "Er begann zu rennen.",
+  "also": [
+   "laufen"
+  ]
+ },
+ "8296060": {
+  "was": "Anscheinend ist keiner zu Hause.",
+  "also": [
+   "Offenbar",
+   "Scheinbar"
+  ]
+ },
+ "1972179": {
+  "was": "Sei leise, bitte.",
+  "also": [
+   "still",
+   "ruhig"
+  ]
+ },
+ "790176": {
+  "was": "Ich gehe nach dem Abendessen raus.",
+  "also": [
+   "hinaus"
+  ]
+ },
+ "451173": {
+  "was": "Ich bin anderer Ansicht.",
+  "also": [
+   "Meinung"
+  ]
+ },
+ "360738": {
+  "was": "Dieses Buch gibt es nur in einem Laden.",
+  "also": [
+   "Geschäft"
+  ]
+ },
+ "2030645": {
+  "was": "Sei bitte still!",
+  "also": [
+   "ruhig",
+   "leise"
+  ]
+ },
+ "12519147": {
+  "was": "Möchtet ihr ein bisschen Musik hören?",
+  "also": [
+   "Wollt"
+  ]
+ },
+ "12163226": {
+  "was": "Tom sieht total geschafft aus.",
+  "also": [
+   "völlig",
+   "ganz"
+  ]
+ },
+ "6641615": {
+  "was": "Was machst du hier drinnen?",
+  "also": [
+   "drin"
+  ]
+ },
+ "4134747": {
+  "was": "Tom sagte, ich solle es nicht so machen.",
+  "also": [
+   "soll",
+   "sollte"
+  ]
+ },
+ "2736817": {
+  "was": "Du solltest eine Chance darin sehen.",
+  "also": [
+   "Gelegenheit"
+  ]
+ }
+}

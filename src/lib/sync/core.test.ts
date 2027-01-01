@@ -72,7 +72,7 @@ describe('deck versions', () => {
     const { progressChunk } = await import('./core');
     expect(progressChunk(5)).toBe('p5');
     expect(progressChunk(5, 2)).toBe('v2p5');
-    expect(allChunkIds([1, 2], 2)).toEqual(['v2p1', 'v2p2', 'days', 'settings', 'favs', 'hidden']);
+    expect(allChunkIds([1, 2], 2)).toEqual(['v2p1', 'v2p2', 'days', 'settings', 'favs', 'hidden', 'accepted']);
   });
   it('a v2 device ignores v1 progress chunks', async () => {
     const remote = new FakeRemote();
@@ -313,7 +313,7 @@ describe('two devices', () => {
     const before = device('A', { progress: [p(1, 1, 1000, 1)] });
     const result = {
       progressPut: [p(1, 1, 900, 3)], progressDelete: [], ownDays: null, otherDays: {}, settings: null,
-      resetAt: 0, levelResets: {}, dropBefore: {}, lastSeen: {}, wrote: [], favorites: null, hidden: null,
+      resetAt: 0, levelResets: {}, dropBefore: {}, lastSeen: {}, wrote: [], favorites: null, hidden: null, accepted: null,
     };
     const after = applyResult({ ...before, progress: [p(1, 1, 2000, 2)] }, result, []);
     expect(after.progress[0].stage).toBe(2);

@@ -55,6 +55,17 @@ export function checkAnswer(input: string, answer: string, { strict = false }: C
   return 'wrong';
 }
 
+/** Check against the sentence's word and the other words that count as right there. `match`: the word it was (almost). */
+export function checkWords(input: string, answer: string, others: readonly string[], opts?: CheckOptions): { verdict: Verdict; match: string } {
+  let close = '';
+  for (const word of [answer, ...others]) {
+    const v = checkAnswer(input, word, opts);
+    if (v === 'correct') return { verdict: v, match: word };
+    if (v === 'close') close ||= word;
+  }
+  return close ? { verdict: 'close', match: close } : { verdict: 'wrong', match: answer };
+}
+
 /**
  * While typing: does what's typed so far match the beginning of the answer?
  * (Same rules as checkAnswer: any case, ae/oe/ue/ss unless strict.)

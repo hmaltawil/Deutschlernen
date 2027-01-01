@@ -1,0 +1,740 @@
+{
+ "3868183": {
+  "was": "Verzeihung, was kosten die?",
+  "also": [
+   "Entschuldigung"
+  ]
+ },
+ "2238062": {
+  "was": "Ich glaube nicht, dass er aufrichtig ist.",
+  "also": [
+   "ehrlich"
+  ]
+ },
+ "12882260": {
+  "was": "Tom hat mir eine tolle Krawatte gefunden.",
+  "also": [
+   "schöne"
+  ]
+ },
+ "545869": {
+  "was": "Guck, da ist eine Katze in der Küche.",
+  "also": [
+   "Schau",
+   "Sieh"
+  ]
+ },
+ "8809444": {
+  "was": "Tom konnte seine Wut nicht mehr kontrollieren.",
+  "also": [
+   "beherrschen",
+   "zügeln"
+  ]
+ },
+ "1115813": {
+  "was": "Für Ausländer ist es nicht einfach japanisch zu lernen.",
+  "de": "Für Ausländer ist es nicht einfach, Japanisch zu lernen."
+ },
+ "10033338": {
+  "was": "Die Lehrerin forderte Maria auf, ruhig zu sein.",
+  "en": "The teacher told Mary to be quiet."
+ },
+ "1291726": {
+  "was": "Er hat gemerkt, dass ich da bin.",
+  "also": [
+   "bemerkt"
+  ]
+ },
+ "2116037": {
+  "was": "Ich habe das Abendbrot zubereitet.",
+  "also": [
+   "Abendessen"
+  ]
+ },
+ "10177241": {
+  "was": "Tom fliegt mehrmals im Monat nach Boston.",
+  "also": [
+   "mehrfach"
+  ]
+ },
+ "12086526": {
+  "was": "Einen Moment standen sie schweigend da.",
+  "also": [
+   "stumm",
+   "still"
+  ]
+ },
+ "1391416": {
+  "was": "Ich habe meinen Reisepass irgendwo liegen lassen.",
+  "also": [
+   "Pass"
+  ]
+ },
+ "1447551": {
+  "was": "Meine Meinung unterscheidet sich gänzlich von deiner.",
+  "also": [
+   "völlig",
+   "ganz",
+   "vollkommen"
+  ]
+ },
+ "8084746": {
+  "was": "Ist das Festival kostenlos?",
+  "also": [
+   "gratis",
+   "umsonst"
+  ]
+ },
+ "3033612": {
+  "was": "Tom bat Maria, Johann sorgfältig zuzuhören.",
+  "en": "Tom asked Mary to listen carefully to Johann."
+ },
+ "1752795": {
+  "was": "Ich denke, ich werde mir in die Hosen machen.",
+  "en": "I think I'm going to mess my pants."
+ },
+ "416334": {
+  "was": "Er löste das Rätsel ohne Probleme.",
+  "en": "He solved the puzzle without any problems."
+ },
+ "8323033": {
+  "was": "Wir wissen, dass Tom uns belogen hat.",
+  "also": [
+   "angelogen"
+  ]
+ },
+ "7481697": {
+  "was": "Beeil dich! Ich kann nicht länger warten.",
+  "also": [
+   "Beeile"
+  ]
+ },
+ "6960526": {
+  "was": "Die Hauptperson ist eine junge Person.",
+  "en": "The main character is a young person."
+ },
+ "1210444": {
+  "was": "Der Zug ist soeben abgefahren.",
+  "also": [
+   "gerade",
+   "eben"
+  ]
+ },
+ "13272569": {
+  "was": "Das ist ebenfalls irrelevant.",
+  "also": [
+   "auch"
+  ]
+ },
+ "1842070": {
+  "was": "Ich benötige kein Geld, sondern deinen Rat.",
+  "also": [
+   "brauche"
+  ]
+ },
+ "3116213": {
+  "was": "Herr und Frau Schmidt leben jetzt getrennt.",
+  "en": "Mr. and Mrs. Schmidt live apart now."
+ },
+ "1518755": {
+  "was": "Er tat die Arbeit wider Willen.",
+  "also": [
+   "gegen"
+  ]
+ },
+ "1691003": {
+  "was": "Ich habe großartige Neuigkeiten für dich!",
+  "also": [
+   "tolle",
+   "wunderbare"
+  ]
+ },
+ "1937424": {
+  "was": "Das ist ungewöhnlich kurzer Satz.",
+  "de": "Das ist ein ungewöhnlich kurzer Satz."
+ },
+ "2848742": {
+  "was": "Markku wurde als guter Redner bezeichnet.",
+  "en": "Markku was described as a good speaker."
+ },
+ "8108078": {
+  "was": "Maria ist schon da, aber Wilhelm ist noch nicht gekommen.",
+  "en": "Mary's already there, but Wilhelm hasn't arrived yet."
+ },
+ "9458199": {
+  "was": "Und der Preis geht an: Tom Schmidt!",
+  "en": "And the award goes to: Tom Schmidt!"
+ },
+ "755381": {
+  "was": "Sie verliert dauernd ihr Taschentuch.",
+  "also": [
+   "ständig",
+   "immer"
+  ]
+ },
+ "13084926": {
+  "was": "Sie täten an meiner Stelle das gleiche.",
+  "de": "Sie täten an meiner Stelle das Gleiche."
+ },
+ "13711076": {
+  "was": "Beeil dich! Tom sagt, es ist dringend.",
+  "also": [
+   "Beeile"
+  ]
+ },
+ "909939": {
+  "was": "Sie stand so dicht bei ihm, wie es ging.",
+  "also": [
+   "nah",
+   "nahe"
+  ]
+ },
+ "13359661": {
+  "was": "Nenne mir einen Grund, warum ich dir glauben sollte!",
+  "also": [
+   "Nenn"
+  ]
+ },
+ "1811915": {
+  "was": "Kurz gesagt: ich wurde gefeuert.",
+  "also": [
+   "entlassen"
+  ]
+ },
+ "1561383": {
+  "was": "Was für eine wunderbare Erfindung!",
+  "also": [
+   "tolle",
+   "großartige"
+  ]
+ },
+ "8320778": {
+  "was": "Ich esse ein Brötchen.",
+  "en": "I'm eating a bread roll."
+ },
+ "8815585": {
+  "was": "Mein richtiger Name ist Thomas Hansen.",
+  "en": "My real name is Thomas Hansen.",
+  "also": [
+   "wirklicher",
+   "echter"
+  ]
+ },
+ "8244903": {
+  "was": "Nimm deine Augenbinde runter.",
+  "also": [
+   "ab"
+  ]
+ },
+ "571591": {
+  "was": "Ich vermute, dass Sie Recht haben.",
+  "also": [
+   "glaube",
+   "denke",
+   "schätze"
+  ]
+ },
+ "10034020": {
+  "was": "Seitdem ward Tom nicht mehr gesehen.",
+  "retire": "outdated form (today: wurde)"
+ },
+ "1270951": {
+  "was": "Ich glaube nicht, dass er Rechtsanwalt ist.",
+  "also": [
+   "Anwalt"
+  ]
+ },
+ "1850694": {
+  "was": "Schau mal! Sie sieht cool aus.",
+  "en": "Look! She looks cool."
+ },
+ "6611918": {
+  "was": "Tom bat Mary mit ihm auszugehen.",
+  "de": "Tom bat Mary, mit ihm auszugehen."
+ },
+ "8117484": {
+  "was": "Hast du das ganze Chaos hier verursacht?",
+  "also": [
+   "Durcheinander"
+  ]
+ },
+ "6799453": {
+  "was": "Er ist überaus beliebt, ich hingegen nicht.",
+  "also": [
+   "äußerst",
+   "sehr"
+  ]
+ },
+ "840054": {
+  "was": "Das ist voll cool.",
+  "en": "That's really cool."
+ },
+ "2769152": {
+  "was": "Ich werde wahnsinnig! Ich vermisse sie so!",
+  "also": [
+   "verrückt"
+  ]
+ },
+ "12517616": {
+  "was": "Es ist ein Chaos hier drin.",
+  "also": [
+   "Durcheinander"
+  ]
+ },
+ "736518": {
+  "was": "Es ist gefährlich in diesem Fluss zu baden.",
+  "de": "Es ist gefährlich, in diesem Fluss zu baden.",
+  "also": [
+   "schwimmen"
+  ]
+ },
+ "435881": {
+  "was": "Manchmal verwechselt sie Fantasie und Realität.",
+  "en": "She sometimes mixes up fantasy and reality."
+ },
+ "2754359": {
+  "was": "Bist du heute Nachmittag eh nicht beschäftigt?",
+  "en": "You're not busy this afternoon anyway, are you?",
+  "also": [
+   "sowieso",
+   "ohnehin"
+  ]
+ },
+ "12685366": {
+  "was": "Fanden Sie das nicht merkwürdig?",
+  "also": [
+   "seltsam",
+   "komisch",
+   "eigenartig"
+  ]
+ },
+ "11930524": {
+  "was": "Ich hätte für sie dasein müssen.",
+  "retire": "old spelling (today: da sein)"
+ },
+ "4925000": {
+  "was": "Die Antwort ist nein, nein und nochmals nein!",
+  "also": [
+   "nochmal"
+  ]
+ },
+ "726096": {
+  "was": "Kein Weg ermöglicht zu wissen, wohin er ging.",
+  "retire": "poor German"
+ },
+ "6462774": {
+  "was": "Ich kann dir meine Pläne nicht mitteilen.",
+  "also": [
+   "verraten",
+   "sagen"
+  ]
+ },
+ "12569535": {
+  "was": "Du weißt offenbar nicht viel über dieses Thema.",
+  "also": [
+   "offensichtlich",
+   "anscheinend"
+  ]
+ },
+ "424740": {
+  "was": "Du willst einen französischen Film anschauen, oder?",
+  "also": [
+   "ansehen"
+  ]
+ },
+ "1339433": {
+  "was": "Tom und sein Onkel gingen schweigend zusammen spazieren.",
+  "also": [
+   "stumm",
+   "still"
+  ]
+ },
+ "340876": {
+  "was": "Sie hasst grünen Pfeffer.",
+  "en": "She hates green pepper."
+ },
+ "11067915": {
+  "was": "Ich heule jedesmal.",
+  "retire": "old spelling (today: jedes Mal)"
+ },
+ "589842": {
+  "was": "Das Auto ist eine wunderbare Erfindung.",
+  "also": [
+   "großartige",
+   "tolle"
+  ]
+ },
+ "834156": {
+  "was": "Die Gefahr ist vorüber und Gott ist vergessen.",
+  "also": [
+   "vorbei"
+  ]
+ },
+ "13726673": {
+  "was": "Ich weine nicht mehr soviel wie früher.",
+  "de": "Ich weine nicht mehr so viel wie früher."
+ },
+ "594557": {
+  "was": "Es gibt mehr Wasser, als benötigt wird.",
+  "also": [
+   "gebraucht"
+  ]
+ },
+ "14059169": {
+  "was": "Können Sie in einem internationalen Team arbeiten?",
+  "en": "Can you work in an international team?"
+ },
+ "2077776": {
+  "was": "Ich kümmere mich morgen drum.",
+  "also": [
+   "darum"
+  ]
+ },
+ "2719859": {
+  "was": "Was hast du letzten Abend im Fernsehen angeschaut?",
+  "also": [
+   "angesehen",
+   "geguckt"
+  ]
+ },
+ "3367025": {
+  "was": "Dein Aufsatz ist nicht gänzlich schlecht.",
+  "also": [
+   "völlig",
+   "ganz",
+   "total"
+  ]
+ },
+ "12564258": {
+  "was": "Jemand hat mir etwas aus der Tasche geklaut.",
+  "also": [
+   "gestohlen"
+  ]
+ },
+ "2257773": {
+  "was": "Das ist höchst unwahrscheinlich.",
+  "also": [
+   "sehr",
+   "äußerst"
+  ]
+ },
+ "1737305": {
+  "was": "Er schien überaus nervös zu sein.",
+  "also": [
+   "äußerst",
+   "sehr"
+  ]
+ },
+ "1929358": {
+  "was": "Die Neuigkeit machte sie sehr besorgt.",
+  "also": [
+   "Nachricht"
+  ]
+ },
+ "6170216": {
+  "was": "„Hast du einen Fotoapparat dabei?“ fragte mich Tom.",
+  "de": "„Hast du einen Fotoapparat dabei?“, fragte mich Tom."
+ },
+ "13744837": {
+  "was": "Tom sagte, Mary sei zu fett.",
+  "also": [
+   "dick"
+  ]
+ },
+ "915894": {
+  "was": "Mein Vater hat kürzlich das Rauchen aufgegeben.",
+  "also": [
+   "neulich"
+  ]
+ },
+ "1204046": {
+  "was": "Glücklicherweise wurden keine Passagiere verletzt.",
+  "also": [
+   "Zum Glück"
+  ]
+ },
+ "12175007": {
+  "was": "Tom hat gesagt, er wisse wie ich mich fühle.",
+  "de": "Tom hat gesagt, er wisse, wie ich mich fühle.",
+  "also": [
+   "wüsste"
+  ]
+ },
+ "10956198": {
+  "was": "Eichhörnchen jagen oft anderen Eichhörnchen hinterher.",
+  "also": [
+   "nach"
+  ]
+ },
+ "1041533": {
+  "was": "Das Geschäft war relativ leer.",
+  "also": [
+   "ziemlich",
+   "verhältnismäßig"
+  ]
+ },
+ "7024217": {
+  "was": "Tom liest ein Buch in der Bücherei.",
+  "also": [
+   "Bibliothek"
+  ]
+ },
+ "3613034": {
+  "was": "Es hätte irgendjemand gewesen sein können.",
+  "also": [
+   "irgendwer"
+  ]
+ },
+ "5453128": {
+  "was": "Wenn du was brauchst, schrei.",
+  "also": [
+   "schreie"
+  ]
+ },
+ "1290409": {
+  "was": "Letztendlich habe ich diese Prüfung bestanden.",
+  "also": [
+   "Schließlich",
+   "Am Ende"
+  ]
+ },
+ "13730270": {
+  "was": "Diese Aussage ist ebenfalls falsch.",
+  "also": [
+   "auch"
+  ]
+ },
+ "1041532": {
+  "was": "Der Laden war relativ leer.",
+  "also": [
+   "ziemlich",
+   "verhältnismäßig"
+  ]
+ },
+ "2613313": {
+  "was": "Wie kannst du diese Hitze aushalten?",
+  "also": [
+   "ertragen"
+  ]
+ },
+ "5436975": {
+  "was": "Warten Sie hier, bis wir wiederkommen.",
+  "also": [
+   "zurückkommen"
+  ]
+ },
+ "8839483": {
+  "was": "Senden Sie mir bitte Ihr Foto!",
+  "also": [
+   "Schicken"
+  ]
+ },
+ "2191980": {
+  "was": "Er ist mit Sicherheit ein kluger Junge.",
+  "also": [
+   "schlauer",
+   "intelligenter"
+  ]
+ },
+ "14071613": {
+  "was": "Die Polizisten untersuchen zurzeit die Wohnung.",
+  "also": [
+   "derzeit",
+   "momentan",
+   "gerade"
+  ]
+ },
+ "4536271": {
+  "was": "Ich bin überaus faul.",
+  "also": [
+   "sehr",
+   "äußerst"
+  ]
+ },
+ "7007596": {
+  "was": "Ich habe dir das vor Wochen mitgeteilt.",
+  "en": "I told you that weeks ago.",
+  "also": [
+   "gesagt"
+  ]
+ },
+ "6672199": {
+  "was": "Nicht jedermann fährt jeden Tag hundert Kilometer.",
+  "also": [
+   "jeder"
+  ]
+ },
+ "7448260": {
+  "was": "Warum wurden Sie gefeuert?",
+  "also": [
+   "entlassen"
+  ]
+ },
+ "10007394": {
+  "was": "Ich bin Diejenige, die das machen muss.",
+  "de": "Ich bin diejenige, die das machen muss."
+ },
+ "571590": {
+  "was": "Ich vermute, dass ihr Recht habt.",
+  "also": [
+   "glaube",
+   "denke",
+   "schätze"
+  ]
+ },
+ "12407988": {
+  "was": "Bei ihrer Hochzeit waren wir alle anwesend.",
+  "also": [
+   "da",
+   "dabei"
+  ]
+ },
+ "5331407": {
+  "was": "Ich hoffe, das ist ausreichend.",
+  "en": "I hope that's enough.",
+  "also": [
+   "genug"
+  ]
+ },
+ "12654019": {
+  "was": "Die kriegt man sonst nirgends.",
+  "also": [
+   "bekommt"
+  ]
+ },
+ "2739445": {
+  "was": "Tom wird nicht rechtzeitig zur Sitzung dasein.",
+  "retire": "old spelling (today: da sein)"
+ },
+ "11701255": {
+  "was": "Fast sämtliche Preise gehen durch die Decke.",
+  "also": [
+   "alle"
+  ]
+ },
+ "331764": {
+  "was": "Erkläre mir bitte den Weg zur Post.",
+  "also": [
+   "Erklär"
+  ]
+ },
+ "753402": {
+  "was": "Lass uns warten bis es aufhört zu regnen.",
+  "de": "Lass uns warten, bis es aufhört zu regnen."
+ },
+ "11093769": {
+  "was": "Welches Fach unterrichtet Fräulein Hansen?",
+  "en": "What subject does Miss Hansen teach?"
+ },
+ "2599805": {
+  "was": "Dieses Buch ist für junge Leser verständlich.",
+  "en": "This book is easy for young readers to understand."
+ },
+ "1544325": {
+  "was": "Fahr diesem Wagen hinterher.",
+  "also": [
+   "Fahre"
+  ]
+ },
+ "1794481": {
+  "was": "Es ist zweifellos das Bessere von beiden.",
+  "also": [
+   "ohne Zweifel"
+  ]
+ },
+ "3844617": {
+  "was": "Du kannst mit einem Boot dorthin gelangen.",
+  "also": [
+   "kommen"
+  ]
+ },
+ "6134958": {
+  "was": "Das muss ich mir gründlich überlegen.",
+  "also": [
+   "genau",
+   "sorgfältig"
+  ]
+ },
+ "6675085": {
+  "was": "Ich werde mir das näher anschauen.",
+  "also": [
+   "ansehen"
+  ]
+ },
+ "11254297": {
+  "was": "Ich koche, aber ich bin wirklich schlecht darin.",
+  "en": "I cook, but I'm really bad at it."
+ },
+ "1022923": {
+  "was": "Einzig deine Liebe kann sie jetzt noch retten.",
+  "also": [
+   "Nur"
+  ]
+ },
+ "7014693": {
+  "was": "Sie ist mit ihren Freunden weggegangen.",
+  "also": [
+   "gegangen"
+  ]
+ },
+ "13326643": {
+  "was": "Ich kann ca. drei Wochen in Australien bleiben.",
+  "retire": "abbreviation, not a good missing word"
+ },
+ "6815800": {
+  "was": "Die Regierung erkannte ihm sämtliche Rechte ab.",
+  "also": [
+   "alle"
+  ]
+ },
+ "556315": {
+  "was": "Der Schuss löste sich versehentlich.",
+  "also": [
+   "aus Versehen"
+  ]
+ },
+ "1467190": {
+  "was": "Seine Bemühungen waren alle vergeblich.",
+  "also": [
+   "umsonst"
+  ]
+ },
+ "13303503": {
+  "was": "Niemand wird gern belogen.",
+  "also": [
+   "angelogen"
+  ]
+ },
+ "6864529": {
+  "was": "Lass uns da sitzen anstatt hier.",
+  "also": [
+   "statt"
+  ]
+ },
+ "1685209": {
+  "was": "Ernsthaft? Ich habe nichts gemerkt.",
+  "also": [
+   "bemerkt"
+  ]
+ },
+ "7469916": {
+  "was": "Tom und Maria haben Johannes gesagt, sie täten das gern.",
+  "en": "Tom and Mary told Johannes that they enjoyed doing that."
+ },
+ "2010827": {
+  "was": "Du bist ein Narr, so etwas zu sagen.",
+  "also": [
+   "Dummkopf"
+  ]
+ },
+ "2144804": {
+  "was": "Sei nicht ungerecht!",
+  "en": "Don't be unfair!"
+ },
+ "8098752": {
+  "was": "Ich weiß, wozu Tom imstande ist.",
+  "also": [
+   "fähig"
+  ]
+ }
+}

@@ -2,6 +2,7 @@
  * Keeps several open tabs/windows of the app in step: each tab holds its own copy of the progress,
  * so a change saved in one is announced to the others. (Nothing leaves the browser.)
  */
+import type { Accepted } from './accepted';
 import type { Hidden } from './hidden';
 import type { DayStat } from './scoring';
 import type { Settings } from './settings';
@@ -14,6 +15,7 @@ export type TabMessage =
   | { type: 'settings'; patch: Partial<Settings> }
   | { type: 'favorites'; favorites: Favorites }
   | { type: 'hidden'; hidden: Hidden }
+  | { type: 'accepted'; accepted: Accepted }
   /** something bigger changed (reset, import, sync): read everything again */
   | { type: 'reload' };
 

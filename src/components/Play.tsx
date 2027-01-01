@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { checkAnswer, checkDictation, DICT_WORD, onTrack, type DictationResult, type DictWord, type Verdict } from '../lib/answer';
+import { checkDictation, checkWords, DICT_WORD, onTrack, type DictationResult, type DictWord, type Verdict } from '../lib/answer';
 import { nextInSet, setProgress, setRefs } from '../lib/collections';
 import { getItems, loadLevel, sentenceId, tatoebaUrl, type Item } from '../lib/deck';
 import { pointsFor } from '../lib/scoring';
@@ -18,6 +18,7 @@ import { loadWords, type WordInfo } from '../lib/words';
 import { count } from '../lib/text';
 import { favoriteRefs, oftenMissed } from '../lib/lists';
 import { withoutHidden } from '../lib/hidden';
+import { otherWords } from '../lib/accepted';
 import { HideMenu } from './HideMenu';
 import { WordBox } from './WordBox';
 import { ExplainBox } from './ExplainBox';
@@ -145,7 +146,9 @@ export function Play({ kind, level, set }: { kind: RoundKind; level?: number; se
   const onAnswer = useCallback(
     (correct: boolean, given: string, hint: boolean, usedMode: Mode): Outcome => {
       const card = cards[idx];
-      const points = correct && !card.retry ? pointsFor(usedMode, combo, hint) : 0;
+      const earns = card.retry ? 0 : pointsFor(usedMode, combo, hint);
+      const points = correct ? earns : 0;
+      answerRef.current = { combo, points: earns };
       const { before, after, saved } = store.recordAnswer({ item: card.item, correct, points, isNew: card.isNew, retry: card.retry });
       if (!card.retry) setCombo((c) => (correct ? c + 1 : 0));
       setCards((cs) => requeue(cs, idx, correct));
@@ -153,6 +156,24 @@ export function Play({ kind, level, set }: { kind: RoundKind; level?: number; se
       return { points, before, after, saved };
     },
     [cards, idx, combo, store],
+  );
+
+  // "My answer was right": count the answer just given as right (or undo that)
+  const answerRef = useRef({ combo: 0, points: 0 });
+  const onOverrule = useCallback(
+    (right: boolean, given: string): Outcome => {
+      const card = cards[idx];
+      const r = results[results.length - 1]; // (this card's answer)
+      const points = right && !card.retry ? answerRef.current.points : 0;
+      store.setAccepted(card.item, given, right);
+      const done = card.retry ? { after: null, saved: Promise.resolve() } : store.correctAnswer(r.before, card.item.id, right, answerRef.current.points);
+      const outcome: Outcome = { points, before: r.before, ...done };
+      if (!card.retry) setCombo(right ? answerRef.current.combo + 1 : 0);
+      setCards((cs) => (right ? cs.filter((c, i) => i <= idx || !c.retry || c.item.id !== card.item.id) : requeue(cs, idx, false)));
+      setResults((rs) => [...rs.slice(0, -1), { ...r, ...outcome, correct: right }]);
+      return outcome;
+    },
+    [cards, idx, results, store],
   );
 
   const [knownIds, setKnownIds] = useState<Set<number>>(new Set());
@@ -279,6 +300,8 @@ export function Play({ kind, level, set }: { kind: RoundKind; level?: number; se
         mode={mode}
         settings={settings}
         onAnswer={onAnswer}
+        others={otherWords(card.item, store.accepted)}
+        onOverrule={onOverrule}
         onKnown={onKnown}
         onNext={onNext}
         isLast={nextIdx < 0}
@@ -373,6 +396,10 @@ interface CardProps {
   /** marked "known" on an earlier day (it can still come up in Favourites) */
   wasKnown: boolean;
   onAnswer(correct: boolean, given: string, hint: boolean, usedMode: Mode): Outcome;
+  /** other words that count as right here when typing */
+  others: string[];
+  /** count the wrong answer just given as right, and accept it from now on (or undo) */
+  onOverrule(right: boolean, given: string): Outcome;
   /** mark as known (or undo); resolves with the record from before the change */
   onKnown(known: boolean, restore: Progress | null): Promise<Progress | null>;
   onNext(): void;
@@ -384,7 +411,7 @@ interface CardProps {
   onHide(items: Item[], on: boolean, word?: string): void;
 }
 
-function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, onKnown, onNext, fav, onFav, hidden, onHide }: CardProps) {
+function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, others, onOverrule, onKnown, onNext, fav, onFav, hidden, onHide }: CardProps) {
   const { item } = card;
   const [startStage] = useState(stage);
   const [given, setGiven] = useState('');
@@ -430,6 +457,29 @@ function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, on
       knownBusy.current = false;
     }
   }, [known, beforeKnown, onKnown]);
+  /** the other word (not the sentence's own) the typed answer was, or nearly was */
+  const [matched, setMatched] = useState('');
+  /** you said your answer was right */
+  const [overruled, setOverruled] = useState(false);
+  const overruleBusy = useRef(false);
+  /** the verdict before that, for Undo */
+  const judged = useRef<{ verdict: Verdict; matched: string }>({ verdict: 'wrong', matched: '' });
+  const overrule = async () => {
+    if (overruleBusy.current) return;
+    overruleBusy.current = true;
+    nextRef.current?.focus({ preventScroll: true }); // Enter goes on, it doesn't undo this
+    await answerSaved.current; // keep the order: the answer is stored before its correction
+    if (alive.current) {
+      const res = onOverrule(!overruled, given);
+      setOutcome(res);
+      if (!overruled) judged.current = { verdict: verdict!, matched };
+      setVerdict(overruled ? judged.current.verdict : 'correct');
+      setMatched(overruled ? judged.current.matched : given.trim());
+      setOverruled(!overruled);
+      answerSaved.current = res.saved.catch(() => setSaveError(true));
+    }
+    overruleBusy.current = false;
+  };
   const opts = useMemo(() => choices(item), [item]);
   const before = item.de.slice(0, item.c[0]);
   const after = item.de.slice(item.c[1]);
@@ -518,13 +568,15 @@ function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, on
     async (value: string, fromChoice: boolean, giveUp = false) => {
       if (verdict || hidden) return;
       const d = dictation ? checkDictation(value, item.de, { strict }) : null;
-      const v: Verdict = d ? d.verdict : fromChoice ? (value === item.a ? 'correct' : 'wrong') : checkAnswer(value, item.a, { strict });
+      const w = d || fromChoice ? null : checkWords(value, item.a, others, { strict });
+      const v: Verdict = d ? d.verdict : w ? w.verdict : value === item.a ? 'correct' : 'wrong';
       if (v === 'close' && !giveUp && settings.secondTry && !secondChance) {
         setSecondChance(true); // one letter off: let them fix it (counts as right for half points)
         (dictation ? areaRef.current : inputRef.current)?.focus();
         return;
       }
       setDict(d);
+      if (w && w.match !== item.a) setMatched(w.match);
       answeredAt.current = performance.now();
       setVerdict(v);
       setRevealed(true);
@@ -544,7 +596,7 @@ function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, on
       answerSaved.current = res.saved.catch(() => {});
       res.saved.catch(() => setSaveError(true));
     },
-    [verdict, hidden, item.a, item.de, mode, dictation, revealedEarly, hint, onAnswer, settings.autoplay, settings.sounds, settings.secondTry, speak, strict, secondChance],
+    [verdict, hidden, item.a, item.de, others, mode, dictation, revealedEarly, hint, onAnswer, settings.autoplay, settings.sounds, settings.secondTry, speak, strict, secondChance],
   );
 
   useEffect(() => {
@@ -609,7 +661,7 @@ function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, on
     inputRef.current?.focus();
   };
 
-  const track = settings.typingColor && given.trim() ? (onTrack(given, item.a, { strict }) ? ' on-track' : ' off-track') : '';
+  const track = settings.typingColor && given.trim() ? ([item.a, ...others].some((w) => onTrack(given, w, { strict })) ? ' on-track' : ' off-track') : '';
   // The box takes the real width of the text, measured by invisible copies in the same spot
   // (counting letters doesn't work: "m" is three times as wide as "l"). fitBox: as wide as the
   // missing word; otherwise the same size for every word. Either way it grows while you type.
@@ -847,11 +899,17 @@ function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, on
             ) : (
               <span className="verdict bad">
                 <IconX /> {verdict === 'close' ? 'Almost — check the spelling:' : given || chosen ? 'Not quite — it’s' : 'The answer is'}{' '}
-                <span lang="de">“{item.a}”</span>
+                <span lang="de">“{(verdict === 'close' && matched) || item.a}”</span>
               </span>
             )}
             {outcome && outcome.points > 0 && <span className="pts-pop">+{outcome.points}</span>}
           </div>
+          {typing && verdict === 'correct' && matched && (
+            <div className="small" data-testid="also-right">
+              {overruled ? 'Accepted from now on: ' : 'Also right here: '}
+              <strong lang="de">{matched}</strong>. This sentence has <strong lang="de">{item.a}</strong>.
+            </div>
+          )}
           {item.n ? (
             <div className="word-box" data-testid="grammar-note">
               {item.n}
@@ -863,6 +921,13 @@ function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, on
           {typing && given && verdict !== 'correct' && (
             <div className="small">
               You wrote <span className="struck">{given}</span>
+            </div>
+          )}
+          {typing && given.trim() && outcome && known === startKnown && !hidden && (verdict !== 'correct' || overruled) && (
+            <div>
+              <button type="button" className="btn" onClick={overrule} data-testid="overrule">
+                {overruled ? 'Undo: count it as wrong' : 'My answer was right'}
+              </button>
             </div>
           )}
           {dictation && dict && given && verdict !== 'correct' && (

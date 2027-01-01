@@ -1,0 +1,914 @@
+{
+ "2590325": {
+  "was": "Die Idee gefällt mir.",
+  "en": "I like the idea."
+ },
+ "7500213": {
+  "was": "Kann ich später bezahlen?",
+  "also": [
+   "zahlen"
+  ]
+ },
+ "2233784": {
+  "was": "Das hier ist noch nicht vorbei.",
+  "also": [
+   "vorüber"
+  ]
+ },
+ "4750030": {
+  "was": "Lass ihn alleine.",
+  "also": [
+   "allein"
+  ]
+ },
+ "3252758": {
+  "was": "Wir können nicht dorthin zurück.",
+  "also": [
+   "dahin"
+  ]
+ },
+ "2994853": {
+  "was": "Tom ist schon etwas älter.",
+  "en": "Tom is a bit older now."
+ },
+ "830855": {
+  "was": "Wie lange wohnt ihr schon hier?",
+  "also": [
+   "lebt"
+  ]
+ },
+ "6642833": {
+  "was": "Tom glaubt, er weiß, warum.",
+  "also": [
+   "denkt"
+  ]
+ },
+ "4941633": {
+  "was": "Schau genau zu.",
+  "also": [
+   "Sieh",
+   "Guck"
+  ]
+ },
+ "1314860": {
+  "was": "Ich bin genauso alt.",
+  "also": [
+   "ebenso"
+  ]
+ },
+ "2447256": {
+  "was": "Ich werde später bezahlen.",
+  "also": [
+   "zahlen"
+  ]
+ },
+ "1401459": {
+  "was": "Ich kann Ihnen nicht alles erzählen.",
+  "also": [
+   "sagen"
+  ]
+ },
+ "8227502": {
+  "was": "Ich habe nichts bezahlt.",
+  "also": [
+   "gezahlt"
+  ]
+ },
+ "4337368": {
+  "was": "Ich mag ganz gern Esperanto sprechen.",
+  "en": "I quite like speaking Esperanto.",
+  "also": [
+   "gerne"
+  ]
+ },
+ "1342069": {
+  "was": "Sie wohnt mit ihm zusammen.",
+  "also": [
+   "lebt"
+  ]
+ },
+ "2227024": {
+  "was": "Ich kann niemandem glauben.",
+  "en": "I can't believe anybody.",
+  "also": [
+   "niemand"
+  ]
+ },
+ "1953646": {
+  "was": "Ich kann das einfach nicht vergessen.",
+  "en": "I just can't forget that."
+ },
+ "12928779": {
+  "was": "Warum machte er das ohne mich?",
+  "also": [
+   "tat"
+  ]
+ },
+ "922012": {
+  "was": "Ich möchte Französisch studieren.",
+  "also": [
+   "lernen"
+  ]
+ },
+ "8223899": {
+  "was": "Du wirst ihn niemals finden.",
+  "also": [
+   "nie"
+  ]
+ },
+ "340942": {
+  "was": "Der Sommer ist vorbei.",
+  "also": [
+   "vorüber"
+  ]
+ },
+ "2235161": {
+  "was": "Er kam etwa um zwei.",
+  "also": [
+   "ungefähr",
+   "circa"
+  ]
+ },
+ "1550367": {
+  "was": "Das steht nicht in meiner Macht.",
+  "also": [
+   "liegt"
+  ]
+ },
+ "384198": {
+  "was": "Ich liebe die Natur.",
+  "en": "I love nature."
+ },
+ "796097": {
+  "was": "Darf ich mich setzen?",
+  "also": [
+   "hinsetzen"
+  ]
+ },
+ "341435": {
+  "was": "Dieses Mal werde ich es versuchen.",
+  "also": [
+   "probieren"
+  ]
+ },
+ "3587326": {
+  "was": "Ich versuche es noch mal.",
+  "also": [
+   "probiere"
+  ]
+ },
+ "2660025": {
+  "was": "Lass uns heraus!",
+  "also": [
+   "raus"
+  ]
+ },
+ "466502": {
+  "was": "Er ist wütend auf dich.",
+  "also": [
+   "sauer",
+   "böse",
+   "zornig"
+  ]
+ },
+ "6644881": {
+  "was": "Glaubst du, ich bin glücklich?",
+  "also": [
+   "Denkst"
+  ]
+ },
+ "2146726": {
+  "was": "Dann los — rede!",
+  "also": [
+   "sprich"
+  ]
+ },
+ "6312321": {
+  "was": "Habt ihr mich bereits vergessen?",
+  "also": [
+   "schon"
+  ]
+ },
+ "3155357": {
+  "was": "Hast du etwas zu essen bekommen?",
+  "also": [
+   "gekriegt"
+  ]
+ },
+ "12555825": {
+  "was": "Ich bin sicher nicht der einzige.",
+  "de": "Ich bin sicher nicht der Einzige."
+ },
+ "7523352": {
+  "was": "Ich bin immer noch wütend.",
+  "also": [
+   "sauer",
+   "böse",
+   "zornig"
+  ]
+ },
+ "4942646": {
+  "was": "Erzählen Sie es allen.",
+  "also": [
+   "Sagen"
+  ]
+ },
+ "4517234": {
+  "was": "Möchtest du etwas trinken?",
+  "also": [
+   "Willst"
+  ]
+ },
+ "8467228": {
+  "was": "Französisch zu lernen ist nicht schwer.",
+  "also": [
+   "schwierig"
+  ]
+ },
+ "352792": {
+  "was": "Ich bin ein bisschen müde.",
+  "also": [
+   "wenig"
+  ]
+ },
+ "8953761": {
+  "was": "Kann ich Ihnen zur Hand gehen?",
+  "en": "Can I give you a hand?"
+ },
+ "8332669": {
+  "was": "Niemand ist so dumm.",
+  "also": [
+   "blöd",
+   "doof",
+   "dämlich"
+  ]
+ },
+ "6644681": {
+  "was": "Ich bin nicht zufrieden damit.",
+  "also": [
+   "glücklich"
+  ]
+ },
+ "13663394": {
+  "was": "Tom spricht viel, aber sagt nichts.",
+  "also": [
+   "redet"
+  ]
+ },
+ "903552": {
+  "was": "Möchtest du was trinken?",
+  "also": [
+   "Willst"
+  ]
+ },
+ "7709060": {
+  "was": "Mit dir stimmt doch was nicht.",
+  "en": "There's something wrong with you."
+ },
+ "3283096": {
+  "was": "Möchtest du es noch mal machen?",
+  "also": [
+   "Willst"
+  ]
+ },
+ "2322658": {
+  "was": "Wir verstehen einander.",
+  "also": [
+   "uns"
+  ]
+ },
+ "3849121": {
+  "was": "Das Leben macht mir Freude.",
+  "also": [
+   "Spaß"
+  ]
+ },
+ "6626076": {
+  "was": "Geh nicht dorthin.",
+  "also": [
+   "dahin",
+   "hin"
+  ]
+ },
+ "794131": {
+  "was": "Ich bin mir da ziemlich sicher.",
+  "also": [
+   "ganz",
+   "recht"
+  ]
+ },
+ "2232979": {
+  "was": "Ich kann gar kein Französisch sprechen.",
+  "also": [
+   "überhaupt"
+  ]
+ },
+ "2195683": {
+  "was": "Bist du damit zufrieden?",
+  "also": [
+   "glücklich"
+  ]
+ },
+ "3854224": {
+  "was": "Hast du Freude daran?",
+  "also": [
+   "Spaß"
+  ]
+ },
+ "1401457": {
+  "was": "Ich kann dir nicht alles erzählen.",
+  "also": [
+   "sagen"
+  ]
+ },
+ "5615978": {
+  "was": "Manche Leute lernen es nie.",
+  "also": [
+   "Einige"
+  ]
+ },
+ "2164491": {
+  "was": "Möchten Sie etwas anderes?",
+  "also": [
+   "Wollen"
+  ]
+ },
+ "6644175": {
+  "was": "Ich mache es nicht noch einmal.",
+  "also": [
+   "tue"
+  ]
+ },
+ "8320711": {
+  "was": "Sie gehen ins Krankenhaus.",
+  "en": "They're going to the hospital."
+ },
+ "920824": {
+  "was": "Das gefällt mir überhaupt nicht.",
+  "also": [
+   "gar"
+  ]
+ },
+ "1724083": {
+  "was": "Ich tue das hier für dich.",
+  "also": [
+   "mache"
+  ]
+ },
+ "4471244": {
+  "was": "Tom hat eine neue Stelle.",
+  "en": "Tom has a new job.",
+  "also": [
+   "Arbeit"
+  ]
+ },
+ "3706196": {
+  "was": "Toms Esperanto ist schon recht gut.",
+  "also": [
+   "ziemlich"
+  ]
+ },
+ "2299967": {
+  "was": "Mache dir keine Sorgen!",
+  "also": [
+   "Gedanken"
+  ]
+ },
+ "4450096": {
+  "was": "Was möchtest du mich fragen?",
+  "also": [
+   "willst"
+  ]
+ },
+ "3884374": {
+  "was": "Ich habe jemanden gefunden.",
+  "also": [
+   "jemand"
+  ]
+ },
+ "3854338": {
+  "was": "Hatte Tom Freude daran?",
+  "also": [
+   "Spaß"
+  ]
+ },
+ "2323938": {
+  "was": "Ich mache es jetzt gleich.",
+  "also": [
+   "tue"
+  ]
+ },
+ "8220839": {
+  "was": "Hast du nichts anderes zu tun?",
+  "en": "Don't you have anything else to do?"
+ },
+ "3208315": {
+  "was": "Macht dir so was wirklich Spaß?",
+  "also": [
+   "Freude"
+  ]
+ },
+ "365036": {
+  "was": "Ich möchte heute niemanden sehen.",
+  "also": [
+   "niemand"
+  ]
+ },
+ "6090867": {
+  "was": "Tom tut das nicht sehr oft.",
+  "also": [
+   "macht"
+  ]
+ },
+ "2195791": {
+  "was": "Das ist wirklich verrückt.",
+  "en": "That's really crazy."
+ },
+ "1314632": {
+  "was": "Er läuft langsam.",
+  "also": [
+   "geht"
+  ]
+ },
+ "1690778": {
+  "was": "Versuche das nicht zu Hause!",
+  "also": [
+   "Probiere"
+  ]
+ },
+ "8068622": {
+  "was": "Ich bin ganz zufrieden.",
+  "also": [
+   "glücklich"
+  ]
+ },
+ "2030592": {
+  "was": "Das passiert ständig.",
+  "also": [
+   "dauernd",
+   "andauernd"
+  ]
+ },
+ "3011331": {
+  "was": "Schwimmen macht mir Spaß.",
+  "also": [
+   "Freude"
+  ]
+ },
+ "6625699": {
+  "was": "Tust du das gerne?",
+  "also": [
+   "Machst"
+  ]
+ },
+ "1737377": {
+  "was": "Mir geht es genauso.",
+  "also": [
+   "ebenso"
+  ]
+ },
+ "1021948": {
+  "was": "Wollen Sie sich nicht setzen?",
+  "also": [
+   "hinsetzen"
+  ]
+ },
+ "1078212": {
+  "was": "Wer soll das bezahlen?",
+  "also": [
+   "zahlen"
+  ]
+ },
+ "3651065": {
+  "was": "Warum ist Liebe so schwierig?",
+  "also": [
+   "schwer"
+  ]
+ },
+ "1568257": {
+  "was": "Ich brauche niemanden.",
+  "also": [
+   "niemand"
+  ]
+ },
+ "11653107": {
+  "was": "Wieviel Uhr ist es jetzt?",
+  "retire": "old spelling (today: wie viel)"
+ },
+ "8132303": {
+  "was": "Könnt ihr es versuchen?",
+  "also": [
+   "probieren"
+  ]
+ },
+ "1540521": {
+  "was": "Du kannst mein Auto benutzen.",
+  "also": [
+   "nehmen",
+   "nutzen"
+  ]
+ },
+ "341375": {
+  "was": "Das ist alles andere als leicht.",
+  "also": [
+   "einfach"
+  ]
+ },
+ "2344965": {
+  "was": "Warum bist du so still?",
+  "also": [
+   "ruhig",
+   "leise"
+  ]
+ },
+ "3767317": {
+  "was": "Dies ist mein Plan.",
+  "also": [
+   "Das"
+  ]
+ },
+ "3770635": {
+  "was": "Ich mag seine Art nicht.",
+  "en": "I don't like his manner."
+ },
+ "8218374": {
+  "was": "Ist das immer noch mein Raum?",
+  "also": [
+   "Zimmer"
+  ]
+ },
+ "8326437": {
+  "was": "Toms Frau ist gestorben.",
+  "also": [
+   "verstorben"
+  ]
+ },
+ "6644759": {
+  "was": "Ich bin damit zufrieden.",
+  "also": [
+   "glücklich"
+  ]
+ },
+ "6641743": {
+  "was": "Warum tust du es nicht?",
+  "also": [
+   "machst"
+  ]
+ },
+ "1494611": {
+  "was": "Schau hinter dich.",
+  "also": [
+   "Sieh",
+   "Guck"
+  ]
+ },
+ "2679028": {
+  "was": "Kannst du bitte ruhig sein?",
+  "also": [
+   "still",
+   "leise"
+  ]
+ },
+ "8294282": {
+  "was": "Ihr beide kommt mit mir mit.",
+  "also": [
+   "beiden"
+  ]
+ },
+ "6611246": {
+  "was": "Was Tom gesagt hat, ist richtig.",
+  "also": [
+   "korrekt"
+  ]
+ },
+ "8861471": {
+  "was": "Stehen sie still!",
+  "de": "Stehen Sie still!"
+ },
+ "7456823": {
+  "was": "Tom will immer eher weg.",
+  "en": "Tom always wants to leave earlier.",
+  "also": [
+   "früher"
+  ]
+ },
+ "6641965": {
+  "was": "Wann komme ich dort hin?",
+  "de": "Wann komme ich dorthin?"
+ },
+ "3385964": {
+  "was": "Keine Frau hat das je getan.",
+  "also": [
+   "jemals"
+  ]
+ },
+ "477419": {
+  "was": "Sie werden sehr froh sein.",
+  "also": [
+   "glücklich"
+  ]
+ },
+ "1935152": {
+  "was": "Heraus aus meinem Bett!",
+  "also": [
+   "Raus"
+  ]
+ },
+ "747729": {
+  "was": "Du wirst es schaffen.",
+  "en": "You'll make it."
+ },
+ "3849105": {
+  "was": "Lesen macht mir Freude.",
+  "also": [
+   "Spaß"
+  ]
+ },
+ "3849094": {
+  "was": "Musik macht mir Freude.",
+  "also": [
+   "Spaß"
+  ]
+ },
+ "2875444": {
+  "was": "Du bist so dumm.",
+  "en": "You're so stupid.",
+  "also": [
+   "blöd",
+   "doof"
+  ]
+ },
+ "3578162": {
+  "was": "Haben Sie es je versucht?",
+  "also": [
+   "probiert"
+  ]
+ },
+ "2232984": {
+  "was": "Ich kann überhaupt kein Französisch sprechen.",
+  "also": [
+   "gar"
+  ]
+ },
+ "1358873": {
+  "was": "Wer wohnt in diesem Haus?",
+  "also": [
+   "lebt"
+  ]
+ },
+ "13405144": {
+  "was": "Tom ist wahrscheinlich bald zurück.",
+  "also": [
+   "vermutlich",
+   "wohl"
+  ]
+ },
+ "1313733": {
+  "was": "Nimm einen Bus.",
+  "en": "Take a bus."
+ },
+ "6738664": {
+  "was": "Mach dir keine Gedanken.",
+  "also": [
+   "Sorgen"
+  ]
+ },
+ "3207550": {
+  "was": "Darf ich es mal versuchen?",
+  "also": [
+   "probieren"
+  ]
+ },
+ "3609709": {
+  "was": "Hier, lass mich mal versuchen.",
+  "also": [
+   "probieren"
+  ]
+ },
+ "1050987": {
+  "was": "Ich lebe gern hier.",
+  "also": [
+   "wohne"
+  ]
+ },
+ "4941746": {
+  "was": "Sie kamen vorbei.",
+  "en": "They came by."
+ },
+ "1021946": {
+  "was": "Willst du dich nicht setzen?",
+  "also": [
+   "hinsetzen"
+  ]
+ },
+ "356569": {
+  "was": "Ich habe es immer wieder versucht.",
+  "also": [
+   "probiert"
+  ]
+ },
+ "7552552": {
+  "was": "Ich werde dafür bezahlt.",
+  "en": "I get paid for it."
+ },
+ "6625933": {
+  "was": "Ich mag solche Dinge.",
+  "en": "I like things like that."
+ },
+ "1344047": {
+  "was": "Du musst sofort los.",
+  "also": [
+   "gehen"
+  ]
+ },
+ "6915831": {
+  "was": "Welche gefällt dir am meisten?",
+  "also": [
+   "besten"
+  ]
+ },
+ "786535": {
+  "was": "Ich würde gerne gehen.",
+  "also": [
+   "gern"
+  ]
+ },
+ "4418219": {
+  "was": "Sie kann ihn nicht leiden.",
+  "en": "She can't stand him.",
+  "also": [
+   "ausstehen"
+  ]
+ },
+ "3434535": {
+  "was": "Deine Mama ist da.",
+  "also": [
+   "Mutti",
+   "Mutter"
+  ]
+ },
+ "645108": {
+  "was": "Lass mich bezahlen.",
+  "en": "Let me pay.",
+  "also": [
+   "zahlen"
+  ]
+ },
+ "455132": {
+  "was": "Woher weißt du das?",
+  "en": "How do you know that?"
+ },
+ "799987": {
+  "was": "Wann werde ich dieses zurück bekommen?",
+  "retire": "spelling mistake (zurückbekommen is one word)"
+ },
+ "6643112": {
+  "was": "Schau nicht hin.",
+  "en": "Don't look.",
+  "also": [
+   "Sieh",
+   "Guck"
+  ]
+ },
+ "831291": {
+  "was": "Wie soll man es erklären?",
+  "en": "How is one supposed to explain it?"
+ },
+ "352780": {
+  "was": "Er kann nicht mehr laufen.",
+  "also": [
+   "gehen"
+  ]
+ },
+ "2909506": {
+  "was": "Tom musste laufen.",
+  "also": [
+   "rennen"
+  ]
+ },
+ "783574": {
+  "was": "Warum bist du wütend?",
+  "also": [
+   "sauer",
+   "böse",
+   "zornig"
+  ]
+ },
+ "4942730": {
+  "was": "Schau genau hin.",
+  "also": [
+   "Sieh",
+   "Guck"
+  ]
+ },
+ "7669657": {
+  "was": "Tom ist bestimmt bald da.",
+  "also": [
+   "sicher",
+   "sicherlich"
+  ]
+ },
+ "1401458": {
+  "was": "Ich kann euch nicht alles erzählen.",
+  "also": [
+   "sagen"
+  ]
+ },
+ "8234155": {
+  "was": "Warum setzen wir uns nicht?",
+  "also": [
+   "hinsetzen"
+  ]
+ },
+ "696581": {
+  "was": "Man konnte seine Fragen nicht verstehen.",
+  "en": "His questions could not be understood."
+ },
+ "2988651": {
+  "was": "Ich habe niemandem etwas gesagt.",
+  "also": [
+   "niemand"
+  ]
+ },
+ "784941": {
+  "was": "Er liest ständig.",
+  "also": [
+   "dauernd",
+   "immer"
+  ]
+ },
+ "8307318": {
+  "was": "Können wir hier nicht davon reden?",
+  "also": [
+   "sprechen"
+  ]
+ },
+ "2698868": {
+  "was": "Keiner kann mich verstehen.",
+  "also": [
+   "Niemand"
+  ]
+ },
+ "732374": {
+  "was": "Mach es selber.",
+  "also": [
+   "selbst"
+  ]
+ },
+ "784451": {
+  "was": "Keiner kennt die Wahrheit.",
+  "also": [
+   "Niemand"
+  ]
+ },
+ "8328726": {
+  "was": "Du kannst nicht laufen.",
+  "also": [
+   "gehen"
+  ]
+ },
+ "1844081": {
+  "was": "Sie sind wütend auf dich.",
+  "also": [
+   "sauer",
+   "böse"
+  ]
+ },
+ "1656196": {
+  "was": "Ich reise alleine.",
+  "also": [
+   "allein"
+  ]
+ },
+ "6644490": {
+  "was": "Ich fahre los.",
+  "en": "I'm setting off."
+ },
+ "1821244": {
+  "was": "Anne hat ein wenig Geld bei sich.",
+  "also": [
+   "bisschen"
+  ]
+ },
+ "1218765": {
+  "was": "Besser wenig als gar nichts.",
+  "en": "Better a little than nothing at all."
+ },
+ "8243140": {
+  "was": "Tom sah böse aus.",
+  "also": [
+   "wütend",
+   "sauer"
+  ]
+ },
+ "12058204": {
+  "was": "Ich will das mit Tom zusammen machen.",
+  "en": "I want to do that together with Tom."
+ },
+ "5320724": {
+  "was": "Ich habe alles ganz allein gemacht.",
+  "also": [
+   "alleine"
+  ]
+ }
+}
