@@ -1329,6 +1329,9 @@ table.data td:first-child {
   font-size: 0.95rem;
   cursor: pointer;
 }
+.menu svg {
+  flex: none;
+}
 .menu > a:hover,
 .menu > button:hover:not(:disabled) {
   background: var(--surface-2);
@@ -1455,4 +1458,56 @@ table.data td:first-child {
   .seg.mode-seg {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* ---------- search and hidden sentences ---------- */
+.search-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.05rem; /* 16px or more: iPhone zooms in on smaller fields */
+}
+.search-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+  text-decoration: none;
+}
+.row-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+.row-actions .star-toggle {
+  margin: 0;
+}
+.row-actions .icon-btn {
+  width: 32px;
+  height: 32px;
+  min-height: 0;
+  margin: -2px -8px 0 0;
+}
+.sent-row.is-hidden .de,
+.sent-row.is-hidden .de + .small {
+  opacity: 0.55;
+}
+.hidden-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
 }

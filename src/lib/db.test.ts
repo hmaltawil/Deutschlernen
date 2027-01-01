@@ -133,7 +133,7 @@ describe('db', () => {
     expect(d.settingsTimes).toEqual({ '*': 100, dailyGoal: 200 });
     // a setting changed while a sync was running is kept
     await applySync({
-      progressPut: [], progressDelete: [], ownDays: null, otherDays: {}, favorites: null, resetAt: 0, levelResets: {}, dropBefore: {}, lastSeen: {}, wrote: [],
+      progressPut: [], progressDelete: [], ownDays: null, otherDays: {}, favorites: null, hidden: null, resetAt: 0, levelResets: {}, dropBefore: {}, lastSeen: {}, wrote: [],
       settings: { value: { ...DEFAULT_SETTINGS, dailyGoal: 50, mode: 'text' }, updated: 150, times: { '*': 0, dailyGoal: 120, mode: 150 } },
     });
     d = await loadAll();

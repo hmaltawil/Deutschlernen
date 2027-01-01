@@ -195,6 +195,7 @@ export function syncNow(): Promise<void> {
       resetAt: data.resetAt,
       levelResets: data.levelResets,
       favorites: data.favorites,
+      hidden: data.hidden,
       lastSeen: cfg.lastSeen,
       dirty: [...new Set([...Object.keys(dirtyMap), ...memSnapshot.keys()])],
     };

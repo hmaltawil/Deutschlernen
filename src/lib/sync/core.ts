@@ -7,6 +7,7 @@
  *   days      daily stats per device: { deviceId: [[date, points, correct, wrong, learned, reviewed], …] }
  *   settings  { updated, value, times: { setting: changed ms } }
  *   favs      favourite sentences: { id: [on 0/1, changed ms, level] }
+ *   hidden    hidden sentences, same shape (plus "w:<word>" for hidden words)
  *
  * Merge rules
  *   progress  per sentence, the most recently answered record wins
@@ -14,7 +15,7 @@
  *   settings  per setting the latest change wins (device-only settings are never taken from another device)
  *   reset     "reset progress" stores resetAt; anything older is dropped everywhere
  *   level     "reset level" stores levelResets[chunk]; older answers in that level are dropped
- *   favs      per sentence the latest change (star / unstar) wins
+ *   favs      per sentence the latest change (star / unstar) wins; hidden likewise
  */
 import type { DayStat } from '../scoring';
 import { DEFAULT_SETTINGS, deviceSettings, isDeviceKey, type Settings } from '../settings';
@@ -51,7 +52,8 @@ export function mergeFavorites(a: Favorites, b: Favorites): Favorites {
 }
 
 export function encodeFavorites(f: Favorites): string {
-  return JSON.stringify(Object.fromEntries(Object.keys(f).sort((x, y) => Number(x) - Number(y)).map((k) => [k, f[k]])));
+  // ids come first in numeric order by themselves (object key order); sort the rest ("w:<word>")
+  return JSON.stringify(Object.fromEntries(Object.keys(f).sort().map((k) => [k, f[k]])));
 }
 
 /** When each shared setting last changed (ms); '*' stands for every setting without its own entry. */
@@ -114,6 +116,7 @@ export interface LocalState {
   /** level resets this device knows about (progress chunk id → time) */
   levelResets?: Record<string, number>;
   favorites?: Favorites;
+  hidden?: Favorites;
   lastSeen: Record<string, number>;
   dirty: string[];
 }
@@ -128,6 +131,8 @@ export interface SyncResult {
   settings: { value: Settings; updated: number; times: SettingsTimes } | null;
   /** favourites after merging, if they changed */
   favorites: Favorites | null;
+  /** hidden sentences after merging, if they changed */
+  hidden: Favorites | null;
   resetAt: number;
   /** every level reset known after this sync (progress chunk id → time) */
   levelResets: Record<string, number>;
@@ -253,7 +258,7 @@ export async function syncOnce(local: LocalState, tx: RemoteTx, now: number): Pr
   const metaMissesLevelResets = Object.entries(levelResets).some(([c, t]) => (remoteLR[c] ?? 0) !== t);
 
   const progressIds = local.levels.map((lv) => progressChunk(lv, local.deck));
-  const all = [...progressIds, 'days', 'settings', 'favs'];
+  const all = [...progressIds, 'days', 'settings', 'favs', 'hidden'];
   const dirty = new Set(local.dirty);
   const changedRemotely = (c: string) => (meta.versions[c] ?? 0) !== (local.lastSeen[c] ?? 0);
   const toRead = all.filter((c) => remoteReset || localReset || dirty.has(c) || changedRemotely(c) || levelResetDiffers(c));
@@ -269,6 +274,7 @@ export async function syncOnce(local: LocalState, tx: RemoteTx, now: number): Pr
     otherDays: local.otherDays,
     settings: null,
     favorites: null,
+    hidden: null,
     resetAt,
     levelResets,
     dropBefore: {},
@@ -336,14 +342,15 @@ export async function syncOnce(local: LocalState, tx: RemoteTx, now: number): Pr
     if (!theirs || m.fromLocal) writes.push(['settings', JSON.stringify({ updated: m.updated, value: m.value, times: m.times })]);
   }
 
-  // favourites
-  if (remote.has('favs')) {
-    const theirsChunk = remote.get('favs') ?? null;
-    const mine = local.favorites ?? {};
+  // favourites and hidden sentences
+  for (const [id, key] of [['favs', 'favorites'], ['hidden', 'hidden']] as const) {
+    if (!remote.has(id)) continue;
+    const theirsChunk = remote.get(id) ?? null;
+    const mine = local[key] ?? {};
     const merged = mergeFavorites(mine, theirsChunk ? (JSON.parse(theirsChunk.data) as Favorites) : {});
     const enc = encodeFavorites(merged);
-    if (enc !== encodeFavorites(mine)) result.favorites = merged;
-    if (theirsChunk ? theirsChunk.data !== enc : Object.keys(merged).length > 0) writes.push(['favs', enc]);
+    if (enc !== encodeFavorites(mine)) result[key] = merged;
+    if (theirsChunk ? theirsChunk.data !== enc : Object.keys(merged).length > 0) writes.push([id, enc]);
   }
 
   // write changed chunks and the new versions
@@ -361,7 +368,7 @@ export async function syncOnce(local: LocalState, tx: RemoteTx, now: number): Pr
   return result;
 }
 
-export const allChunkIds = (levels: number[], deck = 1) => [...levels.map((lv) => progressChunk(lv, deck)), 'days', 'settings', 'favs'];
+export const allChunkIds = (levels: number[], deck = 1) => [...levels.map((lv) => progressChunk(lv, deck)), 'days', 'settings', 'favs', 'hidden'];
 
 /** Apply a sync result to a local snapshot (pure; the app applies the same changes to IndexedDB). */
 export function applyResult(local: LocalState, r: SyncResult, synced: string[]): LocalState {
@@ -380,6 +387,7 @@ export function applyResult(local: LocalState, r: SyncResult, synced: string[]):
     settingsUpdated: r.settings ? r.settings.updated : local.settingsUpdated,
     settingsTimes: r.settings ? r.settings.times : local.settingsTimes,
     favorites: r.favorites ?? local.favorites,
+    hidden: r.hidden ?? local.hidden,
     resetAt: r.resetAt,
     levelResets: r.levelResets,
     lastSeen: r.lastSeen,
