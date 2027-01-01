@@ -3,6 +3,8 @@ import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import type { Progress } from './srs';
 import type { DayStat } from './scoring';
 import { DEFAULT_SETTINGS, deviceSettings, type Settings } from './settings';
+import { migrateHidden, type Hidden } from './hidden';
+import type { Item } from './deck';
 import { mergeFavorites, newer, progressChunk, sumDays, type Favorites, type SyncResult } from './sync/core';
 
 interface LueckeDB extends DBSchema {
@@ -27,6 +29,8 @@ export interface Backup {
   settings: Settings;
   /** favourite sentences (added later; older backups have none) */
   favorites?: Favorites;
+  /** hidden sentences (added later too) */
+  hidden?: Hidden;
 }
 
 export interface LocalData {
@@ -39,6 +43,7 @@ export interface LocalData {
   /** "Reset level" times, by progress chunk id (see sync/core.ts) */
   levelResets: Record<string, number>;
   favorites: Favorites;
+  hidden: Hidden;
 }
 
 let dbp: Promise<IDBPDatabase<LueckeDB>> | null = null;
@@ -121,7 +126,7 @@ export async function deviceId(): Promise<string> {
 
 export async function loadAll(): Promise<LocalData> {
   return withDb(async (d) => {
-    const [progress, days, settings, otherDays, settingsUpdated, resetAt, levelResets, favorites] = await Promise.all([
+    const [progress, days, settings, otherDays, settingsUpdated, resetAt, levelResets, favorites, hidden] = await Promise.all([
       d.getAll('progress'),
       d.getAll('days'),
       d.get('kv', 'settings') as Promise<Partial<Settings> | undefined>,
@@ -130,6 +135,7 @@ export async function loadAll(): Promise<LocalData> {
       d.get('kv', 'resetAt') as Promise<number | undefined>,
       d.get('kv', 'levelResets') as Promise<Record<string, number> | undefined>,
       d.get('kv', 'favorites') as Promise<Favorites | undefined>,
+      d.get('kv', 'hidden') as Promise<Hidden | undefined>,
     ]);
     return {
       progress,
@@ -140,6 +146,7 @@ export async function loadAll(): Promise<LocalData> {
       resetAt: resetAt ?? 0,
       levelResets: levelResets ?? {},
       favorites: favorites ?? {},
+      hidden: hidden ?? {},
     };
   });
 }
@@ -162,6 +169,15 @@ export async function saveFavorite(id: number, on: boolean, lv: number, at = Dat
     await tx.store.put(favs, 'favorites');
     await tx.done;
     return favs;
+  });
+}
+
+/** Hide sentences or show them again (entries from hideEntries). */
+export async function saveHidden(entries: Hidden): Promise<void> {
+  return withDb(async (d) => {
+    const tx = d.transaction('kv', 'readwrite');
+    await tx.store.put(mergeFavorites(((await tx.store.get('hidden')) ?? {}) as Hidden, entries), 'hidden');
+    await tx.done;
   });
 }
 
@@ -209,6 +225,7 @@ export async function applySync(r: SyncResult, deck?: number): Promise<void> {
     for (const [c, t] of Object.entries(localResets)) if (t > (merged[c] ?? 0)) merged[c] = t;
     await kv.put(merged, 'levelResets');
     if (r.favorites) await kv.put(mergeFavorites(((await kv.get('favorites')) ?? {}) as Favorites, r.favorites), 'favorites');
+    if (r.hidden) await kv.put(mergeFavorites(((await kv.get('hidden')) ?? {}) as Hidden, r.hidden), 'hidden');
     if (r.settings) {
       // keep this device's own settings as they are now (they may have changed during the sync)
       const cur = ((await kv.get('settings')) ?? {}) as Partial<Settings>;
@@ -220,8 +237,8 @@ export async function applySync(r: SyncResult, deck?: number): Promise<void> {
 }
 
 export async function exportBackup(): Promise<Backup> {
-  const { progress, days, otherDays, settings, favorites } = await loadAll();
-  return { app: 'luecke', version: 1, exported: new Date().toISOString(), progress, days, otherDays, settings, favorites };
+  const { progress, days, otherDays, settings, favorites, hidden } = await loadAll();
+  return { app: 'luecke', version: 1, exported: new Date().toISOString(), progress, days, otherDays, settings, favorites, hidden };
 }
 
 export function validateBackup(x: unknown): Backup {
@@ -284,6 +301,7 @@ export async function importBackup(raw: unknown, levelOf?: Map<number, number>, 
     kv.put(Date.now(), 'settingsUpdated');
     kv.put(resetSinceBackup ? {} : (b.otherDays ?? {}), 'otherDays');
     if (b.favorites) kv.put(mergeFavorites(((await kv.get('favorites')) ?? {}) as Favorites, b.favorites), 'favorites');
+    if (b.hidden) kv.put(mergeFavorites(((await kv.get('hidden')) ?? {}) as Hidden, b.hidden), 'hidden');
     await tx.done;
     return { restored, dropped };
   });
@@ -330,7 +348,7 @@ export async function resetLevel(lv: number, chunk: string, at = Date.now()): Pr
  * Re-file every progress record under its new level and drop the ones that are gone.
  * Returns how many records changed.
  */
-export async function migrateProgress(levelOf: Map<number, number>): Promise<number> {
+export async function migrateProgress(levelOf: Map<number, number>, deck: Item[] = []): Promise<number> {
   return withDb(async (d) => {
     const tx = d.transaction(['progress', 'kv'], 'readwrite');
     const store = tx.objectStore('progress');
@@ -353,6 +371,8 @@ export async function migrateProgress(levelOf: Map<number, number>): Promise<num
       if (lv !== undefined) moved[id] = [on, t, lv];
     }
     await tx.objectStore('kv').put(moved, 'favorites');
+    const hidden = (await tx.objectStore('kv').get('hidden')) as Hidden | undefined;
+    if (hidden) await tx.objectStore('kv').put(migrateHidden(hidden, deck), 'hidden');
     await tx.done;
     return changed;
   });

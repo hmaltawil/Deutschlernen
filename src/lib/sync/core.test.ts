@@ -72,7 +72,7 @@ describe('deck versions', () => {
     const { progressChunk } = await import('./core');
     expect(progressChunk(5)).toBe('p5');
     expect(progressChunk(5, 2)).toBe('v2p5');
-    expect(allChunkIds([1, 2], 2)).toEqual(['v2p1', 'v2p2', 'days', 'settings', 'favs']);
+    expect(allChunkIds([1, 2], 2)).toEqual(['v2p1', 'v2p2', 'days', 'settings', 'favs', 'hidden']);
   });
   it('a v2 device ignores v1 progress chunks', async () => {
     const remote = new FakeRemote();
@@ -273,11 +273,28 @@ describe('two devices', () => {
     expect(on(B)).toEqual(['11', '12', '13']);
   });
 
+  it('hidden sentences and words sync; showing one again later wins', async () => {
+    const remote = new FakeRemote();
+    let A = device('A', { hidden: { 'w:Weg': [1, 1000, 0], 10: [1, 1000, 3], 'w:Arm': [1, 900, 0] } });
+    let B = device('B');
+    A = await sync(remote, A, 2000);
+    B = await sync(remote, B, 2100);
+    expect(B.hidden).toEqual(A.hidden);
+    B = { ...B, hidden: { ...B.hidden!, 10: [0, 3000, 3] }, dirty: ['hidden'] };
+    B = await sync(remote, B, 3100);
+    A = await sync(remote, A, 3200);
+    expect(A.hidden![10]).toEqual([0, 3000, 3]);
+    // equal data, whatever the key order, is not written again
+    const v = A.lastSeen.hidden;
+    A = await sync(remote, { ...A, hidden: Object.fromEntries(Object.entries(A.hidden!).reverse()), dirty: ['hidden'] }, 4000);
+    expect(A.lastSeen.hidden).toBe(v);
+  });
+
   it('local answers made while a sync was running are not overwritten', () => {
     const before = device('A', { progress: [p(1, 1, 1000, 1)] });
     const result = {
       progressPut: [p(1, 1, 900, 3)], progressDelete: [], ownDays: null, otherDays: {}, settings: null,
-      resetAt: 0, levelResets: {}, dropBefore: {}, lastSeen: {}, wrote: [], favorites: null,
+      resetAt: 0, levelResets: {}, dropBefore: {}, lastSeen: {}, wrote: [], favorites: null, hidden: null,
     };
     const after = applyResult({ ...before, progress: [p(1, 1, 2000, 2)] }, result, []);
     expect(after.progress[0].stage).toBe(2);
