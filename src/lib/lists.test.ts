@@ -11,7 +11,7 @@ describe('practice lists', () => {
     expect(isOftenMissed(p)).toBe(true);
     expect(isOftenMissed(review(newProgress(2, 1, T), false, T))).toBe(false); // only once
     let q = p;
-    for (let i = 0; i < 3; i++) q = review(q, true, T + 100 + i);
+    for (let i = 0; i < 3; i++) q = review(q, true, i ? q.due : T + 100); // each on its review day
     expect(q.stage).toBe(3);
     expect(isOftenMissed(q)).toBe(false); // 75%: off the list
     expect(isOftenMissed(markKnown(p, T + 50))).toBe(false);

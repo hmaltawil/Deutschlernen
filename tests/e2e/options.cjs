@@ -116,7 +116,7 @@ const fold = (s) => s.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, '
   const pts = await page.textContent('.pts-pop').catch(() => '');
   ok(/Richtig/.test(verdict) && pts.trim() === '+4', `fixed answer counts as right for half points (${verdict}, ${pts})`);
   await page.waitForTimeout(400);
-  await page.click('.next-bar button');
+  await page.click('.next-bar .primary');
 
   // cards until the umlaut one: answer right
   for (let i = 1; i < umIndex; i++) {
@@ -125,7 +125,7 @@ const fold = (s) => s.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, '
     await page.keyboard.press('Enter');
     await page.waitForSelector('.feedback');
     await page.waitForTimeout(400);
-    await page.click('.next-bar button');
+    await page.click('.next-bar .primary');
   }
   // the umlaut card: ae/oe/ue/ss is not accepted when strict
   await page.waitForSelector('.blank-input');
@@ -157,7 +157,7 @@ const fold = (s) => s.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, '
     await page.keyboard.press('Enter');
     await page.waitForSelector('.feedback');
     await page.waitForTimeout(400);
-    await page.click('.next-bar button');
+    await page.click('.next-bar .primary');
     await page.waitForSelector('.blank-input');
     a = await card();
   }

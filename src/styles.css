@@ -83,10 +83,77 @@
   color-scheme: dark;
 }
 
+/* ---------- high contrast (Settings → Appearance), light then dark ---------- */
+:root[data-contrast='high'] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f0f0f0;
+  --ink: #000000;
+  --ink-2: #1a1a1a;
+  --muted: #3a3a3a;
+  --line: #6b6b6b;
+  --accent: #0b4f3f;
+  --accent-hover: #063528;
+  --gap: #8a4b00;
+  --good: #0b5a2b;
+  --bad: #9b1c0a;
+  --shadow: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-contrast='high']:not([data-theme='light']) {
+    --bg: #000000;
+    --surface: #000000;
+    --surface-2: #1f1f1f;
+    --ink: #ffffff;
+    --ink-2: #f2f2f2;
+    --muted: #d0d0d0;
+    --line: #a0a0a0;
+    --accent: #7fe8ca;
+    --accent-hover: #a6f3dd;
+    --accent-ink: #000000;
+    --gap: #ffd27a;
+    --good: #7df0a6;
+    --bad: #ffa190;
+  }
+}
+:root[data-theme='dark'][data-contrast='high'] {
+  --bg: #000000;
+  --surface: #000000;
+  --surface-2: #1f1f1f;
+  --ink: #ffffff;
+  --ink-2: #f2f2f2;
+  --muted: #d0d0d0;
+  --line: #a0a0a0;
+  --accent: #7fe8ca;
+  --accent-hover: #a6f3dd;
+  --accent-ink: #000000;
+  --gap: #ffd27a;
+  --good: #7df0a6;
+  --bad: #ffa190;
+}
+
+:root[data-contrast='high'] .choice.dim {
+  opacity: 0.8;
+}
+
+/* ---------- text size: every size in this file is in rem ---------- */
+:root[data-text='small'] {
+  font-size: 15px;
+}
+:root[data-text='large'] {
+  font-size: 18px;
+}
+:root[data-text='xlarge'] {
+  font-size: 20px;
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+html {
+  font-size: 16px;
 }
 html,
 body {
@@ -94,7 +161,6 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font);
-  font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -107,6 +173,11 @@ input,
 select {
   font: inherit;
   color: inherit;
+}
+/* iPhone zooms in on fields with text under 16px */
+:where(:root[data-text='small']) input,
+:where(:root[data-text='small']) select {
+  font-size: 16px;
 }
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -1056,10 +1127,19 @@ table.data td:first-child {
   .next-bar {
     position: sticky;
     bottom: calc(12px + env(safe-area-inset-bottom));
+    flex-wrap: nowrap;
   }
   .next-bar .btn {
-    width: 100%;
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 8px;
     box-shadow: var(--shadow);
+  }
+  .next-bar .btn.primary {
+    flex-grow: 1.4;
+  }
+  .next-bar .kbd {
+    display: none;
   }
   .hero {
     grid-template-columns: 1fr;
@@ -1103,6 +1183,9 @@ table.data td:first-child {
 }
 .field select {
   max-width: 100%;
+}
+.field:not(.stacked) > select {
+  max-width: 50vw;
 }
 .qr {
   width: 168px;

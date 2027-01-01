@@ -5,19 +5,19 @@
  *   meta      { versions: {chunkId: version}, resetAt }
  *   p1 … p30  progress of one deck level: [[id, stage, due, correct, wrong, first, last], …]
  *   days      daily stats per device: { deviceId: [[date, points, correct, wrong, learned, reviewed], …] }
- *   settings  { updated, value }
+ *   settings  { updated, value, times: { setting: changed ms } }
  *   favs      favourite sentences: { id: [on 0/1, changed ms, level] }
  *
  * Merge rules
  *   progress  per sentence, the most recently answered record wins
  *   days      each device owns its own entry; totals are the sum over devices
- *   settings  the most recently changed copy wins (device-only settings are never taken from it)
+ *   settings  per setting the latest change wins (device-only settings are never taken from another device)
  *   reset     "reset progress" stores resetAt; anything older is dropped everywhere
  *   level     "reset level" stores levelResets[chunk]; older answers in that level are dropped
  *   favs      per sentence the latest change (star / unstar) wins
  */
 import type { DayStat } from '../scoring';
-import { deviceSettings, type Settings } from '../settings';
+import { DEFAULT_SETTINGS, deviceSettings, isDeviceKey, type Settings } from '../settings';
 import type { Progress } from '../srs';
 
 export const FORMAT = 1;
@@ -54,6 +54,51 @@ export function encodeFavorites(f: Favorites): string {
   return JSON.stringify(Object.fromEntries(Object.keys(f).sort((x, y) => Number(x) - Number(y)).map((k) => [k, f[k]])));
 }
 
+/** When each shared setting last changed (ms); '*' stands for every setting without its own entry. */
+export type SettingsTimes = Record<string, number>;
+
+export interface StampedSettings {
+  value: Partial<Settings>;
+  times: SettingsTimes;
+}
+
+/** Times for settings saved before changes were tracked one by one: all from their last change. */
+export const settingsTimesOf = (times: SettingsTimes | undefined, updated: number): SettingsTimes => times ?? { '*': updated };
+const latest = (times: SettingsTimes) => Math.max(0, ...Object.values(times));
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+/**
+ * Merge the shared settings one by one, the latest change of each wins. Device-only settings stay
+ * `local`'s. `fromRemote`: the local copy has to change; `fromLocal`: the remote copy has to.
+ */
+export function mergeSettings(local: StampedSettings, remote: StampedSettings) {
+  const l = local.value as Record<string, unknown>;
+  const r = remote.value as Record<string, unknown>;
+  const value: Record<string, unknown> = { ...deviceSettings(local.value) };
+  const times: SettingsTimes = {};
+  let fromRemote = false;
+  let fromLocal = false;
+  for (const k of new Set([...Object.keys(l), ...Object.keys(r)])) {
+    if (isDeviceKey(k)) continue;
+    const lt = local.times[k] ?? local.times['*'] ?? 0;
+    const rt = remote.times[k] ?? remote.times['*'] ?? 0;
+    let takeRemote: boolean;
+    if (r[k] === undefined) {
+      // the other copy never had it (e.g. an older app version): worth sending only if it was changed
+      takeRemote = false;
+      if (l[k] !== undefined && !same(l[k], (DEFAULT_SETTINGS as unknown as Record<string, unknown>)[k])) fromLocal = true;
+    } else if (l[k] === undefined || rt > lt) takeRemote = true;
+    else if (lt > rt) {
+      takeRemote = false;
+      fromLocal = true;
+    } else takeRemote = !same(l[k], r[k]); // same time, different value: the stored copy, so devices agree
+    if (takeRemote) fromRemote = true;
+    value[k] = takeRemote ? r[k] : l[k];
+    times[k] = takeRemote ? rt : lt;
+  }
+  return { value: value as Partial<Settings>, times, updated: latest(times), fromRemote, fromLocal };
+}
+
 export interface LocalState {
   deviceId: string;
   /** deck version (manifest.version) */
@@ -64,6 +109,7 @@ export interface LocalState {
   otherDays: Record<string, DayStat[]>;
   settings: Settings;
   settingsUpdated: number;
+  settingsTimes?: SettingsTimes;
   resetAt: number;
   /** level resets this device knows about (progress chunk id → time) */
   levelResets?: Record<string, number>;
@@ -78,8 +124,8 @@ export interface SyncResult {
   /** replacement for this device's own days (only after a reset elsewhere) */
   ownDays: DayStat[] | null;
   otherDays: Record<string, DayStat[]>;
-  /** newer settings from another device */
-  settings: { value: Settings; updated: number } | null;
+  /** the merged settings, if another device had newer ones */
+  settings: { value: Settings; updated: number; times: SettingsTimes } | null;
   /** favourites after merging, if they changed */
   favorites: Favorites | null;
   resetAt: number;
@@ -278,16 +324,16 @@ export async function syncOnce(local: LocalState, tx: RemoteTx, now: number): Pr
     result.otherDays = {};
   }
 
-  // settings (device-only ones — voice, theme, auto-save — are never taken from another device)
+  // settings, one by one (device-only ones — voice, theme, … — are never taken from another device)
   if (remote.has('settings')) {
     const theirsChunk = remote.get('settings') ?? null;
-    const theirs = theirsChunk ? (JSON.parse(theirsChunk.data) as { updated: number; value: Settings }) : null;
-    if (theirs && theirs.updated > local.settingsUpdated) {
-      result.settings = { updated: theirs.updated, value: { ...theirs.value, ...deviceSettings(local.settings) } };
-    } else if (!theirs || local.settingsUpdated > theirs.updated) {
-      // still uploaded in full, so devices on an older version don't reset their own voice/theme
-      writes.push(['settings', JSON.stringify({ updated: local.settingsUpdated, value: local.settings })]);
-    }
+    // (no `times`: written by an older app version)
+    const theirs = theirsChunk ? (JSON.parse(theirsChunk.data) as { updated: number; value: Partial<Settings>; times?: SettingsTimes }) : null;
+    const mine = { value: local.settings, times: settingsTimesOf(local.settingsTimes, local.settingsUpdated) };
+    const m = mergeSettings(mine, theirs ? { value: theirs.value, times: settingsTimesOf(theirs.times, theirs.updated) } : { value: {}, times: {} });
+    if (m.fromRemote) result.settings = { updated: m.updated, value: m.value as Settings, times: m.times };
+    // still uploaded in full, so devices on an older version don't reset their own voice/theme
+    if (!theirs || m.fromLocal) writes.push(['settings', JSON.stringify({ updated: m.updated, value: m.value, times: m.times })]);
   }
 
   // favourites
@@ -332,6 +378,7 @@ export function applyResult(local: LocalState, r: SyncResult, synced: string[]):
     otherDays: r.otherDays,
     settings: r.settings ? r.settings.value : local.settings,
     settingsUpdated: r.settings ? r.settings.updated : local.settingsUpdated,
+    settingsTimes: r.settings ? r.settings.times : local.settingsTimes,
     favorites: r.favorites ?? local.favorites,
     resetAt: r.resetAt,
     levelResets: r.levelResets,

@@ -3,7 +3,8 @@ import { exportBackup, importBackup, resetProgress, validateBackup } from '../li
 import { levelIndex } from '../lib/deck';
 import { count } from '../lib/text';
 import { piper, speakText } from '../lib/audio';
-import { DEFAULT_SETTINGS, VOICES, type Theme } from '../lib/settings';
+import { playSfx } from '../lib/audio/sfx';
+import { DEFAULT_SETTINGS, VOICES, type TextSize, type Theme } from '../lib/settings';
 import { useStore } from '../store';
 import { ModePicker } from './Home';
 import { IconDownload, IconVolume } from './Icons';
@@ -196,6 +197,35 @@ export function SettingsPage({ joinCode }: { joinCode?: string }) {
           </select>
         </div>
         <div className="field">
+          <label htmlFor="reviews-round">Reviews per round</label>
+          <select
+            id="reviews-round"
+            value={settings.reviewsPerRound}
+            onChange={(e) => updateSettings({ reviewsPerRound: e.target.value === 'half' ? 'half' : Number(e.target.value) })}
+          >
+            <option value="half">Half the round</option>
+            {[3, 5, 10, 15].map((n) => (
+              <option key={n} value={n}>
+                At most {n}
+              </option>
+            ))}
+            <option value={0}>No limit</option>
+          </select>
+          <span className="hint">In Play, the rest of the round is new sentences. The Review button always gives you reviews only.</span>
+        </div>
+        <div className="field">
+          <label htmlFor="reviews-day">Reviews per day</label>
+          <select id="reviews-day" value={settings.reviewsPerDay} onChange={(e) => updateSettings({ reviewsPerDay: Number(e.target.value) })}>
+            {[10, 20, 30, 50, 100, 200].map((n) => (
+              <option key={n} value={n}>
+                At most {n}
+              </option>
+            ))}
+            <option value={0}>No limit</option>
+          </select>
+          <span className="hint">After that many, Play gives you only new sentences for the day. Reviews left over wait for you.</span>
+        </div>
+        <div className="field">
           <label htmlFor="goal">Daily goal (points)</label>
           <select id="goal" value={settings.dailyGoal} onChange={(e) => updateSettings({ dailyGoal: Number(e.target.value) })}>
             {[50, 100, 200, 300, 500, 1000].map((n) => (
@@ -298,6 +328,18 @@ export function SettingsPage({ joinCode }: { joinCode?: string }) {
           <Toggle id="autoplay" checked={settings.autoplay} onChange={(v) => updateSettings({ autoplay: v })} />
         </div>
         <div className="field">
+          <label htmlFor="sounds">Sound effects</label>
+          <Toggle
+            id="sounds"
+            checked={settings.sounds}
+            onChange={(v) => {
+              updateSettings({ sounds: v });
+              if (v) playSfx('right');
+            }}
+          />
+          <span className="hint">A short sound for right and wrong answers, and at the end of a round. Set separately on each device.</span>
+        </div>
+        <div className="field">
           <label htmlFor="loop-audio">Loop audio</label>
           <Toggle id="loop-audio" checked={settings.loopAudio} onChange={(v) => updateSettings({ loopAudio: v })} />
           <span className="hint">Repeat the sentence with a short pause until you go on — for speaking along with it.</span>
@@ -358,6 +400,21 @@ export function SettingsPage({ joinCode }: { joinCode?: string }) {
               </button>
             ))}
           </div>
+        </div>
+        <div className="field">
+          <label htmlFor="contrast">High contrast</label>
+          <Toggle id="contrast" checked={settings.highContrast} onChange={(v) => updateSettings({ highContrast: v })} />
+          <span className="hint">Stronger text, colours and outlines. Works with the light and the dark theme.</span>
+        </div>
+        <div className="field">
+          <label htmlFor="text-size">Text size</label>
+          <select id="text-size" value={settings.textSize} onChange={(e) => updateSettings({ textSize: e.target.value as TextSize })}>
+            <option value="small">Small</option>
+            <option value="normal">Normal</option>
+            <option value="large">Large</option>
+            <option value="xlarge">Extra large</option>
+          </select>
+          <span className="hint">Theme, contrast and text size are set separately on each device.</span>
         </div>
       </section>
 

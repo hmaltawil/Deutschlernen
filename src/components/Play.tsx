@@ -2,9 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } fro
 import { checkAnswer, checkDictation, DICT_WORD, onTrack, type DictationResult, type DictWord, type Verdict } from '../lib/answer';
 import { getItems, loadLevel, tatoebaUrl, type Item } from '../lib/deck';
 import { pointsFor } from '../lib/scoring';
-import { choices, currentLevel, makeCards, pickNew, pickReviews, requeue, type Card, type Mode, type RoundKind } from '../lib/session';
-import { DAY, mastery, type Progress } from '../lib/srs';
+import { choices, currentLevel, makeCards, pickNew, pickReviews, requeue, reviewedToday, reviewLimits, type Card, type Mode, type RoundKind } from '../lib/session';
+import { daysUntilDue, mastery, type Progress } from '../lib/srs';
 import { piper, play, preload, stop, plannedSource, type Source } from '../lib/audio';
+import { playSfx, SFX_MS } from '../lib/audio/sfx';
 import { VOICES, type Settings } from '../lib/settings';
 import { useStore } from '../store';
 import { go } from '../router';
@@ -82,13 +83,21 @@ export function Play({ kind, level }: { kind: RoundKind; level?: number }) {
       }
       // with a level: only that level's reviews and new sentences
       const pool = level ? [...prog.values()].filter((p) => p.lv === level) : prog.values();
-      const reviews = pickReviews(pool, now, settings.roundSize, kind);
-      const reviewItems = await getItems(reviews);
+      const due = pickReviews(pool, now, settings.roundSize, kind);
+      // Play mixes reviews with new sentences: limits keep a pile of reviews from filling every round
+      const limits =
+        kind === 'mixed'
+          ? reviewLimits(settings.roundSize, settings.reviewsPerRound, settings.reviewsPerDay, reviewedToday(prog.values(), now))
+          : { round: due.length, fill: due.length };
+      let reviewItems = await getItems(due.slice(0, limits.round));
       const need = kind === 'review' ? 0 : settings.roundSize - reviewItems.length;
       const played = new Map<number, number>();
       for (const p of prog.values()) played.set(p.lv, (played.get(p.lv) ?? 0) + 1);
       const from = level ?? currentLevel(played, manifest.levels, settings.currentLevel);
       const fresh = need > 0 ? await pickNew(prog, need, from, level ?? manifest.levels.length, loadLevel) : [];
+      // no new sentences left to fill the round: more reviews instead
+      const more = due.slice(limits.round, Math.min(limits.fill, settings.roundSize - fresh.length));
+      if (more.length) reviewItems = [...reviewItems, ...(await getItems(more))];
       if (cancelled) return;
       store.pinLevels([...new Set(fresh.map((x) => x.lv))], true); // levels you play show on Home
       const c = makeCards(reviewItems, fresh);
@@ -157,8 +166,11 @@ export function Play({ kind, level }: { kind: RoundKind; level?: number }) {
   const onNext = useCallback(() => {
     stop();
     if (idx + 1 < cards.length) setIdx(idx + 1);
-    else setPhase('done');
-  }, [idx, cards.length]);
+    else {
+      if (settings.sounds) playSfx('done');
+      setPhase('done');
+    }
+  }, [idx, cards.length, settings.sounds]);
 
   if (phase === 'loading') return <div className="spinner" aria-label="Loading" />;
   if (phase === 'error') return <div className="card">Could not load sentences: {err}</div>;
@@ -242,6 +254,7 @@ export function Play({ kind, level }: { kind: RoundKind; level?: number }) {
         onNext={onNext}
         isLast={idx + 1 >= cards.length}
         stage={store.progress.get(card.item.id)?.stage ?? 0}
+        wasKnown={!!store.progress.get(card.item.id)?.known}
         fav={store.favoriteIds.has(card.item.id)}
         onFav={() => store.toggleFavorite(card.item.id, card.item.lv)}
       />
@@ -297,9 +310,8 @@ function sourceLabel(src: Source | null, item: Item, voice: string) {
   return null;
 }
 
-function nextReviewText(p: Progress | null): string {
-  if (!p) return '';
-  const days = Math.round((p.due - p.last) / DAY);
+function nextReviewText(p: Progress): string {
+  const days = daysUntilDue(p, p.last);
   if (days <= 0) return 'You’ll see it again soon.';
   return `Next review in ${days} day${days === 1 ? '' : 's'}.`;
 }
@@ -310,6 +322,8 @@ interface CardProps {
   settings: Settings;
   isLast: boolean;
   stage: number;
+  /** marked "known" on an earlier day (it can still come up in Favourites) */
+  wasKnown: boolean;
   onAnswer(correct: boolean, given: string, hint: boolean, usedMode: Mode): Outcome;
   /** mark as known (or undo); resolves with the record from before the change */
   onKnown(known: boolean, restore: Progress | null): Promise<Progress | null>;
@@ -319,7 +333,7 @@ interface CardProps {
   onFav(): void;
 }
 
-function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onNext, fav, onFav }: CardProps) {
+function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, onKnown, onNext, fav, onFav }: CardProps) {
   const { item } = card;
   const [startStage] = useState(stage);
   const [given, setGiven] = useState('');
@@ -338,7 +352,8 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
   const nextRef = useRef<HTMLButtonElement>(null);
   const answeredAt = useRef(0);
   const answered = verdict !== null;
-  const [known, setKnown] = useState(false);
+  const [known, setKnown] = useState(wasKnown);
+  const [startKnown] = useState(wasKnown);
   const [beforeKnown, setBeforeKnown] = useState<Progress | null>(null);
   const answerSaved = useRef<Promise<unknown> | null>(null);
   const [saveError, setSaveError] = useState(false);
@@ -348,6 +363,7 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
   const toggleKnown = useCallback(async () => {
     if (knownBusy.current) return;
     knownBusy.current = true;
+    nextRef.current?.focus({ preventScroll: true }); // Enter goes on, it doesn't undo this
     try {
       await answerSaved.current; // keep the order: the answer is stored before the "known" mark
       if (!known) {
@@ -431,13 +447,19 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
       if (fromChoice) setChosen(value);
       const used: Mode = mode === 'listen' && revealedEarly ? 'text' : mode;
       // play first, while the tap is fresh (iPhone only lets sound start right after a tap)
-      if (settings.autoplay) speak();
+      if (settings.sounds) playSfx(v === 'correct' ? 'right' : 'wrong');
+      if (settings.autoplay) {
+        if (settings.sounds) {
+          stop();
+          setTimeout(() => alive.current && speak(), SFX_MS);
+        } else speak();
+      }
       const res = onAnswer(v === 'correct', value, hint || secondChance, used);
       setOutcome(res);
       answerSaved.current = res.saved.catch(() => {});
       res.saved.catch(() => setSaveError(true));
     },
-    [verdict, item.a, item.de, mode, dictation, revealedEarly, hint, onAnswer, settings.autoplay, settings.secondTry, speak, strict, secondChance],
+    [verdict, item.a, item.de, mode, dictation, revealedEarly, hint, onAnswer, settings.autoplay, settings.sounds, settings.secondTry, speak, strict, secondChance],
   );
 
   useEffect(() => {
@@ -734,9 +756,11 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
               ))}
             </div>
           )}
-          {outcome && !card.retry && outcome.after && (
+          {outcome && !card.retry && outcome.after && !known && !outcome.after.known && (
             <div className="small muted">
-              {verdict === 'correct' ? (
+              {outcome.before && outcome.after.stage === outcome.before.stage && outcome.after.due === outcome.before.due ? (
+                <>Extra practice: your review schedule stays the same. </>
+              ) : verdict === 'correct' ? (
                 <>
                   Mastery {mastery(outcome.before?.stage ?? 0)}% → <strong>{mastery(outcome.after.stage)}%</strong> ·{' '}
                 </>
@@ -768,32 +792,28 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
               Sentence #{item.id} on Tatoeba
             </a>
           </div>
-          {outcome && (
-            <div className="known-row" aria-live="polite">
-              {known ? (
-                <>
-                  <span className="small">
-                    <IconCheck size={16} /> Marked as known — it won’t come back in reviews.
-                  </span>
-                  <button type="button" className="btn ghost" onClick={toggleKnown}>
-                    Undo
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button type="button" className="btn" onClick={toggleKnown} data-testid="known">
-                    <IconCheck size={18} /> I know this <span className="kbd">K</span>
-                  </button>
-                  <span className="tiny muted">Too easy? It won’t come back in reviews.</span>
-                </>
-              )}
-            </div>
-          )}
+          <div className="known-row" aria-live="polite">
+            {known && (
+              <span className="small">
+                <IconCheck size={16} /> Marked as known — it won’t come back in reviews.
+              </span>
+            )}
+          </div>
         </div>
       )}
 
       {answered && (
         <div className="next-bar">
+          {outcome &&
+            (known ? (
+              <button type="button" className="btn big" onClick={toggleKnown} data-testid="unknown">
+                {startKnown ? 'Review again' : 'Undo known'}
+              </button>
+            ) : (
+              <button type="button" className="btn big" onClick={toggleKnown} data-testid="known" title="Too easy? It won’t come back in reviews.">
+                I know this <span className="kbd">K</span>
+              </button>
+            ))}
           <button type="button" ref={nextRef} className="btn primary big" onClick={onNext}>
             {isLast ? 'Finish' : 'Next'} <span className="kbd" style={{ color: 'inherit', borderColor: 'currentColor' }}>Enter</span>
           </button>

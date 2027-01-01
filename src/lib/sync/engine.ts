@@ -191,6 +191,7 @@ export function syncNow(): Promise<void> {
       otherDays: data.otherDays,
       settings: data.settings,
       settingsUpdated: data.settingsUpdated,
+      settingsTimes: data.settingsTimes,
       resetAt: data.resetAt,
       levelResets: data.levelResets,
       favorites: data.favorites,
@@ -198,15 +199,14 @@ export function syncNow(): Promise<void> {
       dirty: [...new Set([...Object.keys(dirtyMap), ...memSnapshot.keys()])],
     };
     const r = await (await getRemote()).transact(cfg.syncId, (tx) => syncOnce(local, tx, Date.now()));
-    await applySync(r, manifest.version);
+    const stored = await applySync(r, manifest.version);
+    // always tell the UI, whatever the sync brought (favourites alone, or the last stats of another device gone)
+    for (const h of appliedHooks) h({ ...r, settings: r.settings && { ...r.settings, value: stored } });
     await clearDirty(dirtyMap, memSnapshot);
     if (config !== cfg) return; // turned off meanwhile
     cfg.lastSeen = r.lastSeen;
     cfg.lastSync = Date.now();
     await setKv('sync', cfg);
-    if (r.progressPut.length || r.progressDelete.length || r.ownDays || r.settings || Object.keys(r.otherDays).length) {
-      for (const h of appliedHooks) h(r);
-    }
     set({ state: 'idle', lastSync: cfg.lastSync, error: undefined });
     mark('sync');
   })()
