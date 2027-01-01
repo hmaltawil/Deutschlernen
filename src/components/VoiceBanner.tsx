@@ -6,7 +6,7 @@ import { useVoice } from './useVoice';
 
 /** Invites the learner to download the on-device neural voice used for sentences without a recording. */
 export function VoiceBanner({ compact = false }: { compact?: boolean }) {
-  const { settings } = useStore();
+  const { settings, manifest } = useStore();
   const v = useVoice();
   const voice = VOICES.find((x) => x.id === settings.voice) ?? VOICES[0];
   if (v.state === 'ready' || v.state === 'unknown') return null;
@@ -36,7 +36,8 @@ export function VoiceBanner({ compact = false }: { compact?: boolean }) {
             <strong>Make every sentence sound natural</strong>
             {!compact && (
               <span className="small muted">
-                About a third of sentences have a native-speaker recording. For the rest, download a neural German
+                {manifest ? `About ${Math.round((manifest.audio / manifest.total) * 100)}% of sentences` : 'Some sentences'} have a
+                native-speaker recording, most of them in the early levels. For the rest, download a neural German
                 voice ({voice.label.split(' —')[0]}, {voice.mb} MB, once). It runs on your device and works offline.
               </span>
             )}

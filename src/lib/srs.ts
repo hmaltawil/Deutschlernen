@@ -4,6 +4,8 @@
  * A correct answer moves up one stage and schedules the next review after
  * intervals[stage-1] days; at 100% it keeps being reviewed every last interval.
  * A wrong answer drops to stage 0 and is due again immediately.
+ * Reviews come due by the day: a sentence is due from midnight of its review day.
+ * Practising a sentence before it is due (favourites, Often missed) doesn't move it up.
  */
 
 export const DAY = 24 * 60 * 60 * 1000;
@@ -35,14 +37,29 @@ export function review(
   now: number,
   intervals: readonly number[] = DEFAULT_INTERVALS,
 ): Progress {
-  const { known: _drop, ...rest } = p; // answering a sentence again puts it back into normal reviews
-  void _drop;
-  if (!correct) {
-    return { ...rest, stage: 0, due: now, wrong: p.wrong + 1, last: now };
-  }
+  const counted = { ...p, correct: p.correct + (correct ? 1 : 0), wrong: p.wrong + (correct ? 0 : 1), last: now };
+  // known stays known until you choose "Review again"
+  if (p.known) return counted;
+  if (!correct) return { ...counted, stage: 0, due: now };
+  // extra practice before the review day: the schedule stays as it is
+  if (!isDue(p, now)) return counted;
   const stage = Math.min(p.stage + 1, MAX_STAGE);
   const days = intervals[stage - 1] ?? intervals[intervals.length - 1];
-  return { ...rest, stage, due: now + days * DAY, correct: p.correct + 1, last: now };
+  return { ...counted, stage, due: addDays(now, days) };
+}
+
+/** The same time of day `n` calendar days later (also when the clocks change in between). */
+function addDays(ts: number, n: number): number {
+  const d = new Date(ts);
+  d.setDate(d.getDate() + n);
+  return d.getTime();
+}
+
+const startOfDay = (ts: number) => new Date(ts).setHours(0, 0, 0, 0);
+
+/** Calendar days from `from` until the sentence is due (0 = that same day or earlier). */
+export function daysUntilDue(p: Progress, from: number): number {
+  return Math.max(0, Math.round((startOfDay(p.due) - startOfDay(from)) / DAY));
 }
 
 /** Far enough in the future that a known sentence never comes due (and still fits a Date). */
@@ -76,8 +93,20 @@ export function mastery(stage: number): number {
   return Math.round((Math.max(0, Math.min(stage, MAX_STAGE)) / MAX_STAGE) * 100);
 }
 
+// isDue runs over all progress with the same `now`: work out the end of that day only once
+let cutoffFor = NaN;
+let cutoff = 0;
+function endOfDay(now: number): number {
+  if (now !== cutoffFor) {
+    cutoff = new Date(now).setHours(24, 0, 0, 0);
+    cutoffFor = now;
+  }
+  return cutoff;
+}
+
+/** Due today or earlier (by the day, not by the hour). */
 export function isDue(p: Progress, now: number): boolean {
-  return !p.known && p.due <= now;
+  return !p.known && p.due < endOfDay(now);
 }
 
 export function dueList(all: Iterable<Progress>, now: number): Progress[] {

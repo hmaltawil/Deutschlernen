@@ -59,16 +59,17 @@ scripts/tts-version.mjs      TTS_VERSION = ort<ver>-piper<ver> (also injected as
 public/deck/                 generated deck (committed)        public/audio/  generated bundles (committed)
 src/store.tsx                React context: progress, days, settings; recordAnswer / setKnown; migrations
 src/lib/db.ts                IndexedDB ('luecke' v1: progress, days, kv) — every call goes through withDb()
-src/lib/srs.ts               stages 0–4, intervals 1/7/30/120 days, "known" sentences (keep their stage)
-src/lib/session.ts           rounds (due reviews first, then new), currentLevel(), choices (seededRandom), requeue
+src/lib/srs.ts               stages 0–4, intervals 1/7/30/120 days, due by the day, "known" sentences (keep their stage)
+src/lib/session.ts           rounds (due reviews first, then new), review limits, currentLevel(), choices (seededRandom), requeue
 src/lib/scoring.ts           points, day stats, streaks, goal history (goalOn)
 src/lib/levels.ts            per-level numbers for the Home level cards, which levels show on Home
 src/lib/lists.ts             Favourites and Often missed (wrong ≥ 2 and under 75%)
+src/lib/tabs.ts              keeps several open tabs in step (BroadcastChannel)
 src/lib/hidden.ts            hidden sentences and words (never played or reviewed)
 src/lib/search.ts            sentence search (pure: index + ranking)
 src/lib/words.ts             word info: loading per level, lines of the word box
 src/lib/answer.ts            typed-answer checking (case-insensitive, ae/oe/ue/ss unless strict), onTrack(), checkDictation()
-src/lib/audio/               index.ts (source chain, unlock), recordings.ts (bundles), piper.ts, webspeech.ts
+src/lib/audio/               index.ts (source chain, unlock), recordings.ts (bundles), piper.ts, webspeech.ts, sfx.ts (sound effects)
 src/workers/                 piper.worker.ts (neural voice), recordings.worker.ts (writes bundles to OPFS)
 src/lib/offline.ts           service-worker registration, saving bundles, cleanup of old caches
 src/lib/sync/                code.ts (sync codes), core.ts (pure merge), firestore.ts, engine.ts, config.ts
@@ -154,9 +155,12 @@ runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache S
   `settings`, `favs` (favourites), `hidden` (hidden sentences).
   One Firestore Lite transaction per sync; only changed chunks are read/written.
 - Merge (`src/lib/sync/core.ts`, pure + unit-tested): per sentence the latest answer wins; each device
-  owns its own day stats (totals are sums); newer settings win; "Reset progress" stores `resetAt` and
+  owns its own day stats (totals are sums); settings merge one by one, the latest change of each
+  wins (`mergeSettings`; change times in kv `settingsTimes` and in the chunk's `times`, `'*'` = all others; a
+  chunk without `times` comes from an older app version and counts as one block); "Reset progress" stores `resetAt` and
   clears every device. "Known" is an optional 8th column in progress rows.
-- **Device-only settings** (`DEVICE_SETTINGS` in `src/lib/settings.ts`: voice, theme, autoSaveRecordings, umlautButtons)
+- **Device-only settings** (`DEVICE_SETTINGS` in `src/lib/settings.ts`: voice, theme, highContrast, textSize, sounds, autoSaveRecordings,
+  umlautButtons)
   are never taken from another device (a synced voice used to leave the other device on the robotic
   browser voice). They are still uploaded, so devices on an older version keep theirs. Changing only
   those doesn't bump `settingsUpdated`.
@@ -173,6 +177,19 @@ runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache S
 - Triggers: start, ~15 s after changes, end of round, online/visibility changes, every 3 min while open.
 - Normal use is ~1% of the free daily quotas; the sync e2e suite writes ~150 docs per run.
 
+## Review schedule and limits
+
+- **Due by the day:** `isDue` is true from midnight of the review day, so practising earlier in the day than
+  last time never misses reviews. `review()` adds calendar days (safe when the clocks change).
+- **Extra practice** (a sentence answered before its review day, e.g. in Favourites) counts right/wrong and
+  earns points, but a right answer leaves stage and due date alone. A wrong answer still resets it to 0%.
+- **Known** sentences stay known whatever you answer; only "Review again" / "Undo known" changes that.
+- **Limits** (`reviewLimits`, only for `kind=mixed`): `reviewsPerRound` (default `'half'`, 0 = none) and
+  `reviewsPerDay` (default 0 = none). Review rounds ignore both. When no new sentences are left, reviews fill
+  the round up to the daily limit.
+- **Several tabs:** `saveAnswer` adds the answer's stats to the stored day inside one transaction (never writes a
+  tab's own total), `saveSettings` writes only the changed keys, and `tabs.ts` tells the other tabs.
+
 ## Practice lists, loop audio, dictation
 
 - **Favourites**: star on the card (F key) or in sentence lists. Stored in kv `favorites` = `{id: [on, changed, level]}`
@@ -184,6 +201,13 @@ runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache S
   or tap Stop (a generation counter stops stale loops).
 - **Dictate** mode (`dictation`, 12 pts): the whole sentence is hidden and played; you type all of it;
   `checkDictation` aligns words (LCS) and marks missed/extra ones; one word off by a letter = "close".
+
+## Look and sounds
+
+- Text size sets the root font size (`data-text` on `<html>`): keep font sizes in `styles.css` in `rem`.
+- High contrast (`data-contrast="high"`) overrides the colour variables for light and dark.
+- Sound effects are Web Audio tones, so they don't touch the sentence player; the sentence waits `SFX_MS`.
+- On phones the sticky bar under an answer holds "I know this" and Next (nothing else may hide behind it).
 
 ## Search and hidden sentences
 
