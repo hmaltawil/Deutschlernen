@@ -20,6 +20,7 @@ from https://downloads.tatoeba.org (CC BY 2.0 FR), then:
 Output: public/deck/manifest.json and public/deck/level-NN.json
 Run:    python3 scripts/build_deck.py [--offline] [--report]
 Then:   python3 scripts/fetch_audio.py   (recordings + per-level bundles)
+        python3 scripts/build_words.py   (word info), python3 scripts/build_choices.py (final wrong options)
 Stdlib only; deterministic for a given set of input files.
 """
 from __future__ import annotations

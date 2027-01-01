@@ -30,6 +30,7 @@ npm run e2e                             # browser suites, see tests/e2e/README.m
 python3 scripts/build_deck.py --report  # rebuild the sentence deck (downloads Tatoeba to data/raw/)
 python3 scripts/fetch_audio.py          # download recordings to data/audio/ and rebuild the bundles
 python3 scripts/build_words.py --report # word info from Wiktionary → public/deck/words/ (downloads 1.1 GB to data/raw/)
+python3 scripts/build_choices.py --report # wrong options of the same word type (no downloads; run after build_words.py)
 ```
 
 ## Deploying
@@ -54,6 +55,7 @@ python3 scripts/build_words.py --report # word info from Wiktionary → public/d
 scripts/build_deck.py        deck builder (stdlib Python): Tatoeba → public/deck/{manifest,level-NN}.json
 scripts/fetch_audio.py       recordings → data/audio/*.mp3 (local) → public/audio/level-NN-<hash>.pack
 scripts/build_words.py       Wiktionary (kaikki.org extract) → public/deck/words/level-NN.json (word info)
+scripts/build_choices.py     wrong options (`d`) from the deck's own words, using the word info; rewrites only `d`
 scripts/copy-tts-assets.mjs  ONNX Runtime + Piper phonemizer WASM → public/tts/<TTS_VERSION>/
 scripts/tts-version.mjs      TTS_VERSION = ort<ver>-piper<ver> (also injected as __TTS_VERSION__)
 public/deck/                 generated deck (committed)        public/audio/  generated bundles (committed)
@@ -94,8 +96,10 @@ Not in git (rebuildable): `data/raw/` (Tatoeba exports, Wiktionary extract), `da
    whose structure percentile fits that place (curve tilted with `frac ** 0.6`), so common words come
    in short sentences and rare words in long, complex ones. Extra sentences with native audio are
    allowed for common words. A rarity cap per level keeps rare words out of early levels.
-5. 30 equal levels (~1,090 sentences); 3 multiple-choice distractors per item (similar rank, same
-   noun/non-noun class, similar length, no shared prefix).
+5. 30 equal levels (~1,090 sentences); 3 first-pass multiple-choice distractors per item.
+6. `build_choices.py` (after `build_words.py`) replaces them: same word type, form and noun gender as the
+   answer, similar rank and length, and no meaning that is in the English translation or the answer's own
+   meaning (it could be right too). Words without word info keep the first-pass options.
 
 Result: 32,672 sentences, 22,685 words, 6,148 with native audio (mostly in early levels — Tatoeba
 recordings are short everyday sentences; later levels mostly use the neural voice).
