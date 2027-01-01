@@ -1,0 +1,536 @@
+# Hand-written entries for scripts/build_glossary.py (columns: see the top of that file).
+# form(s)	base form	part of speech	meaning	form description
+# Small words
+der	der	article	the	masculine subject; also dative or genitive feminine, genitive plural
+der	der	pronoun	who, which, that (starts a relative clause); he, that one
+die	der	article	the	feminine or plural, subject or object
+die	der	pronoun	who, which, that (starts a relative clause); she, they, that one
+das	der	article	the	neuter, subject or object
+das	das	pronoun	that, this, it; which (starts a relative clause)
+den	der	article	the	masculine object (accusative); also dative plural
+den	der	pronoun	whom, which, that; him, that one	accusative masculine
+dem	der	article	the	dative masculine or neuter
+dem	der	pronoun	to whom, to which; him, that one	dative masculine or neuter
+des	der	article	of the	genitive masculine or neuter
+denen	der	pronoun	whom, which; them	dative plural
+deren	der	pronoun	whose; their	genitive feminine or plural
+dessen	der	pronoun	whose; his	genitive masculine or neuter
+ich	ich	pronoun	I
+mich	ich	pronoun	me, myself	accusative
+mir	ich	pronoun	me, to me, myself	dative
+du	du	pronoun	you (one person, informal)
+dich	du	pronoun	you, yourself (informal)	accusative
+dir	du	pronoun	you, to you, yourself (informal)	dative
+er	er	pronoun	he; it (for der-words)
+ihn	er	pronoun	him; it (for der-words)	accusative
+ihm	er	pronoun	him, to him; it	dative of er and es
+es	es	pronoun	it; there (es gibt = there is)
+sie	sie	pronoun	she; her; they; them; it (for die-words)
+Sie	Sie	pronoun	you (formal)
+Ihnen	Sie	pronoun	you, to you (formal)	dative
+ihnen	sie	pronoun	them, to them	dative plural
+ihr	ihr	determiner	her; their	before a masculine subject or a neuter noun
+ihr	sie	pronoun	her, to her	dative
+ihr	ihr	pronoun	you (several people, informal)
+sein	sein	verb	to be
+sein	sein	determiner	his, its	before a masculine subject or a neuter noun
+wir	wir	pronoun	we
+uns	wir	pronoun	us, to us, ourselves, each other	accusative or dative
+euch	ihr	pronoun	you, yourselves (several people, informal)	accusative or dative
+sich	sich	pronoun	himself, herself, itself, themselves, yourself; each other. Often part of a verb and not translated
+man	man	pronoun	one, you, people in general
+wer	wer	pronoun	who
+wen	wer	pronoun	whom, who	accusative
+wem	wer	pronoun	to whom, who	dative
+wessen	wer	pronoun	whose	genitive
+was	was	pronoun	what; something (short for etwas); which
+etwas	etwas	pronoun	something, anything; a little, somewhat
+nichts	nichts	pronoun	nothing
+jemand	jemand	pronoun	somebody, anybody
+jemanden	jemand	pronoun	somebody, anybody	accusative
+jemandem	jemand	pronoun	somebody, to somebody	dative
+niemand	niemand	pronoun	nobody
+niemanden	niemand	pronoun	nobody	accusative
+niemandem	niemand	pronoun	nobody, to nobody	dative
+alles	alles	pronoun	everything, all
+alle	alle	determiner	all; everybody
+alle	alle	adverb	finished, all gone
+allen	alle	determiner	all; everybody	dative plural
+aller	alle	determiner	of all	genitive plural
+allem	alles	pronoun	everything; vor allem = above all	dative
+einer	ein	article	a, an	dative or genitive, before a feminine noun
+einer	einer	pronoun	one; somebody
+eines	ein	article	of a	genitive, before a masculine or neuter noun
+eines	eines	pronoun	one
+eins	eins	number	one
+ein	ein	article	a, an	before a masculine subject or a neuter noun
+ein	ein	number	one
+einen	ein	article	a, an	before a masculine object (accusative)
+eine	ein	article	a, an	before a feminine noun
+einem	ein	article	a, an	dative, before a masculine or neuter noun
+einige	einige	determiner	some, several, a few
+einigen	einige	determiner	some, several, a few	dative plural
+andere, anderen, anderer, anderes, anderem	ander-	adjective	other, different
+beide, beiden, beider, beides	beide	determiner	both, the two
+viel	viel	determiner	much, a lot of
+viele, vielen, vieler, vieles	viel	determiner	many, a lot of
+paar	paar	determiner	a few, some (ein paar)
+Paar	das Paar, die Paare	noun	pair, couple
+mehr	mehr	determiner	more; nicht mehr = no longer, kein … mehr = no more
+selbst	selbst	adverb	myself, yourself, himself …; even
+selber	selber	adverb	myself, yourself, himself … (colloquial for selbst)
+mit	mit	preposition	with; by (means of transport). Takes the dative
+ab	ab	preposition	from … on. Also a verb part meaning off, away
+aus	aus	preposition	out of, from; made of. Takes the dative
+aus	aus	adverb	off, out, over
+an	an	preposition	on, at, by; to
+an	an	adverb	on (switched on); also the first part of many verbs (anfangen, ankommen)
+auf	auf	preposition	on, onto; at; for
+auf	auf	adverb	open; up. Also the first part of many verbs (aufstehen, aufhören)
+bei	bei	preposition	at, near, with, at the home of; during. Takes the dative
+beim	beim	contraction	at the, with the; while …ing (bei + dem)
+bis	bis	preposition	until, up to, by
+bis	bis	conjunction	until
+durch	durch	preposition	through; by, by means of. Takes the accusative
+für	für	preposition	for. Takes the accusative
+gegen	gegen	preposition	against; around (a time); towards. Takes the accusative
+in	in	preposition	in, into; to (a place)
+im	im	contraction	in the (in + dem)
+ins	ins	contraction	into the, to the (in + das)
+am	am	contraction	on the, at the (an + dem); am besten = best
+ans	ans	contraction	to the, on the (an + das)
+aufs	aufs	contraction	onto the (auf + das)
+ums	ums	contraction	around the, about the (um + das)
+fürs	fürs	contraction	for the (für + das)
+vom	vom	contraction	from the, of the (von + dem)
+zum	zum	contraction	to the, for the (zu + dem)
+zur	zur	contraction	to the (zu + der)
+nach	nach	preposition	after; to (cities, countries); according to. Takes the dative
+ohne	ohne	preposition	without. Takes the accusative; ohne … zu = without …ing
+seit	seit	preposition	since, for (time up to now). Takes the dative
+seit	seit	conjunction	since (time)
+über	über	preposition	over, above, across; about; more than
+um	um	preposition	around; at (clock time); um … zu = in order to
+unter	unter	preposition	under, below; among
+von	von	preposition	from, of; by. Takes the dative
+vor	vor	preposition	before, in front of; ago
+zu	zu	preposition	to, at; for. Before a verb: to (zu gehen = to go)
+zu	zu	adverb	too (zu groß = too big); closed
+und	und	conjunction	and
+oder	oder	conjunction	or; at the end of a question: right?
+aber	aber	conjunction	but, however
+sondern	sondern	conjunction	but rather, but instead (after a "not")
+denn	denn	conjunction	because, for
+denn	denn	particle	makes a question sound interested; usually not translated
+dass	dass	conjunction	that
+daß	dass	conjunction	that (old spelling)
+wenn	wenn	conjunction	if; when, whenever
+als	als	conjunction	when (one time in the past); than; as
+ob	ob	conjunction	whether, if
+weil	weil	conjunction	because
+da	da	adverb	there, here; then
+da	da	conjunction	since, because
+damit	damit	conjunction	so that
+damit	damit	adverb	with it, with that
+während	während	conjunction	while
+während	während	preposition	during
+wie	wie	adverb	how
+wie	wie	conjunction	as, like
+wo	wo	adverb	where
+wann	wann	adverb	when (in questions)
+warum	warum	adverb	why
+nicht	nicht	adverb	not
+auch	auch	adverb	also, too; even
+noch	noch	adverb	still, yet; noch ein = another
+schon	schon	adverb	already; certainly, all right
+doch	doch	particle	yes (after a negative); after all, surely; do (in commands)
+doch	doch	conjunction	but, however
+ja	ja	particle	yes; as you know, indeed
+nein	nein	particle	no
+mal	mal	particle	just, once; softens a request (Komm mal her!)
+Mal	das Mal, die Male	noun	time (das erste Mal = the first time)
+immer	immer	adverb	always; immer mehr = more and more
+so	so	adverb	so, like this, such; so … wie = as … as
+nur	nur	adverb	only, just
+gerade	gerade	adverb	just now, at the moment; straight
+ganz	ganz	adverb	quite, completely
+ganz	ganz	adjective	whole, all
+gern, gerne	gern	adverb	gladly; with a verb: to like doing it (ich lese gern = I like reading)
+lieber	lieber	adverb	rather, preferably
+lieber	lieb	adjective	dear
+Was	was	pronoun	what; something; which
+halt	halt	particle	just, simply (that's how it is)
+halt	halten	verb	stop!; hold	command form
+ehe	ehe	conjunction	before
+hin	hin	adverb	there, to that place; also the first part of many verbs
+her	her	adverb	here, from there; ago
+dar	dar	particle	first part of verbs such as darstellen (to represent)
+fort	fort	adverb	away, gone; also the first part of many verbs
+los	los	adverb	off, going; was ist los? = what's wrong?
+statt	statt	preposition	instead of
+besser	gut	adjective	better	comparative
+besseres, Besseres	gut	adjective	better; etwas Besseres = something better	comparative
+seien	sein	verb	be, are	Konjunktiv I · wir, sie/Sie; command form with Sie
+seiest	sein	verb	be, are	Konjunktiv I · du
+ward	werden	verb	became, was	old past tense of werden
+werd	werden	verb	will; to become	short for werde
+könntest, könntet	können	verb	could	Konjunktiv II
+läuft	laufen	verb	to run, to walk; to be on, to work	present tense · er/sie/es
+läufst	laufen	verb	to run, to walk	present tense · du
+sieht	sehen	verb	to see; sieht … aus = looks	present tense · er/sie/es
+verhält	verhalten	verb	to behave (sich verhalten)	present tense · er/sie/es
+gib	geben	verb	to give	command form · du
+nimm	nehmen	verb	to take	command form · du
+sprich	sprechen	verb	to speak	command form · du
+iss	essen	verb	to eat	command form · du
+komm	kommen	verb	to come	command form · du
+hör	hören	verb	to hear, to listen	command form · du
+zieh	ziehen	verb	to pull; to move	command form · du
+schlaf	schlafen	verb	to sleep	command form · du
+Schlaf	der Schlaf	noun	sleep
+schau	schauen	verb	to look	command form · du
+schreib	schreiben	verb	to write	command form · du
+merk	merken	verb	to notice; sich merken = to remember	command form · du
+lieg	liegen	verb	to lie	command form · du
+treib	treiben	verb	to drive; to do (sport)	command form · du
+siehe	sehen	verb	see	command form, used for references
+begib	begeben	verb	to go, to proceed (sich begeben)	command form · du
+ergib	ergeben	verb	to surrender (sich ergeben)	command form · du
+fandest	finden	verb	to find	past tense · du
+brächtest	bringen	verb	to bring	Konjunktiv II · du
+gälte	gelten	verb	to be valid, to count as	Konjunktiv II · ich, er/sie/es
+wußtet	wissen	verb	to know	past tense · ihr (old spelling)
+mußtet	müssen	verb	to have to	past tense · ihr (old spelling)
+gemußt	müssen	verb	to have to	past participle (old spelling)
+gehn	gehen	verb	to go	short for gehen
+sehn	sehen	verb	to see	short for sehen
+goldne	golden	adjective	golden	short for goldene
+unsres	unser	determiner	our	short for unseres
+höhere	hoch	adjective	higher	comparative with the ending -e
+älteres	alt	adjective	older	comparative with the ending -es
+schärfsten	scharf	adjective	sharpest	superlative with the ending -en
+Herz	das Herz, die Herzen	noun	heart
+Herzens	das Herz, die Herzen	noun	heart	genitive
+Grunde	der Grund, die Gründe	noun	reason; im Grunde = basically	dative
+Gange	der Gang, die Gänge	noun	going, corridor; im Gange = under way	dative
+Fuße	der Fuß, die Füße	noun	foot	dative
+Füsse	der Fuß, die Füße	noun	foot	plural (Swiss spelling)
+Dorfe	das Dorf, die Dörfer	noun	village	dative
+Schlosse	das Schloss, die Schlösser	noun	castle; lock	dative
+Baume	der Baum, die Bäume	noun	tree	dative
+Zuge	der Zug, die Züge	noun	train; pull; course	dative
+Bänden	der Band, die Bände	noun	volume (book)	dative plural
+Glaubens	der Glaube	noun	faith, belief	genitive
+Manne	der Mann, die Männer	noun	man	dative
+teil	teil	particle	part of teilnehmen (to take part)
+wieviel	wie viel	determiner	how much, how many (old spelling)
+letztemal	letztes Mal	adverb	the last time (das letzte Mal, old spelling)
+letztesmal	letztes Mal	adverb	last time (old spelling)
+erstenmal	erstes Mal	adverb	the first time (zum ersten Mal, old spelling)
+erstemal	erstes Mal	adverb	the first time (old spelling)
+nächstesmal, nächstemal	nächstes Mal	adverb	next time (old spelling)
+jedesmal	jedes Mal	adverb	every time (old spelling)
+abend	Abend	adverb	evening (heute abend = this evening, old spelling)
+nachmittag	Nachmittag	adverb	afternoon (old spelling)
+vormittag	Vormittag	adverb	morning (old spelling)
+nacht	Nacht	adverb	night (heute nacht = tonight, old spelling)
+angst	Angst	particle	afraid (mir ist angst = I am afraid)
+bezug	Bezug	noun	reference (in bezug auf = regarding, old spelling)
+welch	welch	determiner	what, what a
+irgendwelchen	irgendwelche	determiner	some, any
+ebendiesem	ebendieser	determiner	this very
+diejenigen	derjenige	pronoun	those, the ones	plural
+meinigen	der meinige	pronoun	mine
+usw	und so weiter	phrase	and so on, etc.
+bzw	beziehungsweise	conjunction	or, respectively
+ca	circa	adverb	about, approximately
+Dr	Doktor	noun	Dr., doctor
+gen	gen	preposition	towards (literary)
+wider	wider	preposition	against
+ergo	ergo	adverb	therefore
+umhin	umhin	particle	nicht umhinkönnen = can't help doing something
+anheim	anheim	particle	anheimfallen = to fall victim to
+zuteil	zuteil	particle	zuteilwerden = to be given to
+zuwege	zuwege	particle	zuwege bringen = to manage
+nachhinein	im Nachhinein	adverb	afterwards, in hindsight
+kraft	kraft	preposition	by virtue of
+zweifel	zweifeln	verb	to doubt
+dasein	da sein	verb	to be there, to exist
+dazusein	da sein	verb	to be there	zu-infinitive
+hiersein, hierzusein	hier sein	verb	to be here
+hiergewesen	hier sein	verb	been here	past participle
+dagewesen	da sein	verb	been there	past participle
+nö	nö	particle	nope
+hopp	hopp	interjection	quick!, up!
+en, gros	en gros	phrase	wholesale (French)
+Maria, Marias	Maria	name	a woman's name; usually Mary in the English sentence
+Mary, Marys	Mary	name	a woman's name
+Tom, Toms	Tom	name	a man's name
+# Words no gap sentence covers, or split into misleading parts
+Johannes	Johannes	name	a man's name (John)
+Willi	Willi	name	a man's name
+Abertausende	Abertausende	noun	thousands upon thousands
+Armreife	der Armreif, die Armreife	noun	bangle	plural
+Armutszeugnis	das Armutszeugnis	noun	proof of incompetence, poor show
+Buchweizen	der Buchweizen	noun	buckwheat
+Gabelbock	der Gabelbock, die Gabelböcke	noun	pronghorn (kind of antelope)
+Knistern	das Knistern	noun	crackling, rustling
+Kreuzzügen	der Kreuzzug, die Kreuzzüge	noun	crusade	dative plural
+Nachrede	die Nachrede	noun	gossip; üble Nachrede = slander
+Pleitegeier	der Pleitegeier	noun	threat of bankruptcy (literally: bankruptcy vulture)
+Radioaktive	radioaktiv	adjective	radioactive	with the ending -e
+Rohrspatz	der Rohrspatz	noun	reed bunting; schimpfen wie ein Rohrspatz = to curse loudly
+Unterscheidung	die Unterscheidung, die Unterscheidungen	noun	distinction
+Vorhinein	im Vorhinein	noun	in advance
+Vormund	der Vormund, die Vormunde	noun	guardian (of a child)
+Wollpullover	der Wollpullover, die Wollpullover	noun	woollen jumper
+Meter	der Meter, die Meter	noun	metre
+Kilometer	der Kilometer, die Kilometer	noun	kilometre
+Kilometern	der Kilometer, die Kilometer	noun	kilometre	dative plural
+Zentimeter	der Zentimeter, die Zentimeter	noun	centimetre
+Quadratmeter	der Quadratmeter, die Quadratmeter	noun	square metre
+März	der März	noun	March
+Jänner	der Jänner	noun	January (Austrian)
+Coronavirus	das Coronavirus, die Coronaviren	noun	coronavirus
+Coronaimpfung	die Coronaimpfung, die Coronaimpfungen	noun	Covid vaccination
+Türe	die Tür, die Türen	noun	door	older form of Tür
+E-Mail-Adresse	die E-Mail-Adresse, die E-Mail-Adressen	noun	email address
+E-Mail	die E-Mail, die E-Mails	noun	email
+E-Mails	die E-Mail, die E-Mails	noun	email	plural
+Mission	die Mission, die Missionen	noun	mission
+U-Bahn	die U-Bahn, die U-Bahnen	noun	underground, subway
+U-Boot	das U-Boot, die U-Boote	noun	submarine
+willkommen	willkommen	adjective	welcome
+Vase	die Vase, die Vasen	noun	vase
+Album	das Album, die Alben	noun	album
+Albums	das Album, die Alben	noun	album	genitive
+Berberisch	das Berberisch	noun	Berber (language)
+Berberische	das Berberische	noun	Berber (language)
+T-Shirt	das T-Shirt, die T-Shirts	noun	T-shirt
+T-Shirts	das T-Shirt, die T-Shirts	noun	T-shirt	plural
+Shirt	das Shirt, die Shirts	noun	shirt
+Gentleman	der Gentleman, die Gentlemen	noun	gentleman
+Potential	das Potential, die Potentiale	noun	potential
+Meeting	das Meeting, die Meetings	noun	meeting
+Meetings	das Meeting, die Meetings	noun	meeting	plural
+frites	Pommes frites	noun	chips, French fries
+Reinheit	die Reinheit	noun	purity
+Zombies	der Zombie, die Zombies	noun	zombie	plural
+Garage	die Garage, die Garagen	noun	garage
+Ticket	das Ticket, die Tickets	noun	ticket
+Tickets	das Ticket, die Tickets	noun	ticket	plural
+Café	das Café, die Cafés	noun	café
+Jeans	die Jeans, die Jeans	noun	jeans
+Petition	die Petition, die Petitionen	noun	petition
+Fauna	die Fauna	noun	fauna, animal life
+Flora	die Flora	noun	flora, plant life
+Pool	der Pool, die Pools	noun	pool
+Shampoo	das Shampoo, die Shampoos	noun	shampoo
+Joghurt	der Joghurt, die Joghurts	noun	yoghurt
+Drink	der Drink, die Drinks	noun	drink
+versteigert	versteigern	verb	to auction	past participle
+Farm	die Farm, die Farmen	noun	farm
+verhöhnt	verhöhnen	verb	to mock, to jeer at	past participle
+Betäubung	die Betäubung, die Betäubungen	noun	anaesthetic, numbness
+rüttelte	rütteln	verb	to shake	past tense · ich, er/sie/es
+ebensowenig	ebenso wenig	adverb	just as little, no more than (old spelling)
+ebensogut	ebenso gut	adverb	just as well (old spelling)
+genausoviel	genauso viel	adverb	just as much (old spelling)
+Parade	die Parade, die Paraden	noun	parade
+Sardinien	das Sardinien	name	Sardinia
+unverschlossen	unverschlossen	adjective	unlocked
+Knabe	der Knabe, die Knaben	noun	boy (old-fashioned)
+Knaben	der Knabe, die Knaben	noun	boy (old-fashioned)	plural, or singular object
+Budget	das Budget, die Budgets	noun	budget
+Arbeitslosenunterstützung	die Arbeitslosenunterstützung	noun	unemployment benefit
+US-Amerikanerin	die US-Amerikanerin, die US-Amerikanerinnen	noun	American (woman)
+Sushi	das Sushi	noun	sushi
+Volleyball	der Volleyball	noun	volleyball
+Basketball	der Basketball	noun	basketball
+Hockey	das Hockey	noun	hockey
+Rugby	das Rugby	noun	rugby
+zweckentfremdet	zweckentfremden	verb	to use for another purpose	past participle
+Durchsetzungsvermögen	das Durchsetzungsvermögen	noun	assertiveness
+Buchklub	der Buchklub, die Buchklubs	noun	book club
+Forum	das Forum, die Foren	noun	forum
+Scheiterns	das Scheitern	noun	failure	genitive
+hineinzukommen	hineinkommen	verb	to get in, to come in	zu-infinitive
+Festival	das Festival, die Festivals	noun	festival
+Röstbrot	das Röstbrot, die Röstbrote	noun	toast
+zugehörig	zugehörig	adjective	belonging (to)
+Mitspracherecht	das Mitspracherecht	noun	right to have a say
+Single	der Single, die Singles	noun	single person
+Alligator	der Alligator, die Alligatoren	noun	alligator
+Kiemen	die Kieme, die Kiemen	noun	gill (of a fish)	plural
+Mohrrüben	die Mohrrübe, die Mohrrüben	noun	carrot	plural
+Äußeren	das Äußere	noun	outward appearance	dative
+Cello	das Cello, die Celli	noun	cello
+Gehirnerschütterung	die Gehirnerschütterung, die Gehirnerschütterungen	noun	concussion
+heimwärts	heimwärts	adverb	homewards
+Sandwich	das Sandwich, die Sandwiches	noun	sandwich
+paffte	paffen	verb	to puff (smoke)	past tense · ich, er/sie/es
+Urmenschen	der Urmensch, die Urmenschen	noun	prehistoric human	plural
+verrissen	verreißen	verb	to tear apart (in a review)	past participle
+Refrain	der Refrain, die Refrains	noun	chorus (of a song)
+Epilepsie	die Epilepsie	noun	epilepsy
+Düsenflugzeug	das Düsenflugzeug, die Düsenflugzeuge	noun	jet plane
+naturwissenschaftlichen	naturwissenschaftlich	adjective	scientific	with the ending -en
+Prophetie	die Prophetie	noun	prophecy
+willigte	einwilligen	verb	to agree, to consent	past tense · ich, er/sie/es
+Kompromiss	der Kompromiss, die Kompromisse	noun	compromise
+Kompromisse	der Kompromiss, die Kompromisse	noun	compromise	plural
+rauh	rau	adjective	rough (old spelling)
+rauhe	rau	adjective	rough (old spelling)	with the ending -e
+Wikinger	der Wikinger, die Wikinger	noun	Viking
+abstammt	abstammen	verb	to be descended from	present tense · er/sie/es
+herzförmige	herzförmig	adjective	heart-shaped	with the ending -e
+Schlamperei	die Schlamperei	noun	sloppiness
+Richterin	die Richterin, die Richterinnen	noun	judge (woman)
+kikeriki	kikeriki	interjection	cock-a-doodle-doo
+Nörgelei	die Nörgelei, die Nörgeleien	noun	nagging, grumbling
+nörgelt	nörgeln	verb	to nag, to grumble	present tense · er/sie/es
+Minimum	das Minimum	noun	minimum
+allzusehr	allzu sehr	adverb	too much (old spelling)
+allzugut	allzu gut	adverb	too well (old spelling)
+allzugern	allzu gern	adverb	only too gladly (old spelling)
+allzubald	allzu bald	adverb	too soon (old spelling)
+allzulange	allzu lange	adverb	too long (old spelling)
+Engstirnigkeit	die Engstirnigkeit	noun	narrow-mindedness
+Aroma	das Aroma, die Aromen	noun	flavour, aroma
+Schneeschaufeln	das Schneeschaufeln	noun	shovelling snow
+entriss	entreißen	verb	to snatch away	past tense · ich, er/sie/es
+entrissen	entreißen	verb	to snatch away	past participle
+Dschungel	der Dschungel, die Dschungel	noun	jungle
+behaftet	behaftet	adjective	afflicted (with)
+Auktion	die Auktion, die Auktionen	noun	auction
+Aufmerksamkeitsspanne	die Aufmerksamkeitsspanne	noun	attention span
+Alarm	der Alarm, die Alarme	noun	alarm
+Sitzgurte	der Sitzgurt, die Sitzgurte	noun	seat belt	plural
+luftdicht	luftdicht	adjective	airtight
+beschriftet	beschriften	verb	to label	past participle
+Filmemacher	der Filmemacher, die Filmemacher	noun	film-maker
+Diabetes	der Diabetes	noun	diabetes
+zuckerkrank	zuckerkrank	adjective	diabetic
+herzuschieben	herschieben	verb	to push along	zu-infinitive
+Arbeitspensum	das Arbeitspensum	noun	workload
+Waggontür	die Waggontür, die Waggontüren	noun	carriage door
+Puter	der Puter, die Puter	noun	turkey
+Reiher	der Reiher, die Reiher	noun	heron
+Elben	der Elb, die Elben	noun	elf	plural
+Sonett	das Sonett, die Sonette	noun	sonnet
+Inspiration	die Inspiration, die Inspirationen	noun	inspiration
+Vegetation	die Vegetation	noun	vegetation
+Clown	der Clown, die Clowns	noun	clown
+Touristenattraktion	die Touristenattraktion, die Touristenattraktionen	noun	tourist attraction
+nordöstlichen	nordöstlich	adjective	north-eastern	with the ending -en
+außerirdischen	außerirdisch	adjective	extraterrestrial	with the ending -en
+Artefakte	das Artefakt, die Artefakte	noun	artefact	plural
+Ableben	das Ableben	noun	death, passing
+einundvierzig	einundvierzig	number	forty-one
+einundachtzig	einundachtzig	number	eighty-one
+zweiundachtzig	zweiundachtzig	number	eighty-two
+fünfundneunzig	fünfundneunzig	number	ninety-five
+hundertachtzig	hundertachtzig	number	one hundred and eighty
+Passage	die Passage, die Passagen	noun	passage
+Alchimie	die Alchimie	noun	alchemy
+Puzzle	das Puzzle, die Puzzles	noun	jigsaw puzzle
+Kerbholz	das Kerbholz	noun	tally stick; etwas auf dem Kerbholz haben = to have done something bad
+Vererbung	die Vererbung	noun	heredity
+samstags	samstags	adverb	on Saturdays
+Kleingedruckte	das Kleingedruckte	noun	small print
+veranschaulichen	veranschaulichen	verb	to illustrate
+gestutzt	stutzen	verb	to trim, to clip	past participle
+spazierengegangen, spazierengehen	spazieren gehen	verb	to go for a walk
+rapide	rapide	adjective	rapid
+Marihuana	das Marihuana	noun	marijuana
+Galizien	das Galizien	name	Galicia
+lebenswichtige	lebenswichtig	adjective	vital	with the ending -e
+Abholzung	die Abholzung	noun	deforestation
+fadenscheinige	fadenscheinig	adjective	flimsy, threadbare	with the ending -e
+heruntergefahren	herunterfahren	verb	to shut down; to drive down	past participle
+Schlenker	der Schlenker, die Schlenker	noun	detour, swerve
+Andeutungen	die Andeutung, die Andeutungen	noun	hint, allusion	plural
+Zwist	der Zwist	noun	quarrel, discord
+Pracht	die Pracht	noun	splendour
+Klassenkameradin	die Klassenkameradin, die Klassenkameradinnen	noun	classmate (girl)
+freundete	anfreunden	verb	to make friends (sich anfreunden)	past tense · ich, er/sie/es
+Gong	der Gong, die Gongs	noun	gong
+unbegabt	unbegabt	adjective	untalented
+Slip	der Slip, die Slips	noun	briefs, underpants
+Elite	die Elite, die Eliten	noun	elite
+Anleihen	die Anleihe, die Anleihen	noun	bond, loan	plural
+strategisch	strategisch	adjective	strategic
+Antikörper	der Antikörper, die Antikörper	noun	antibody
+zuerkannt	zuerkennen	verb	to award	past participle
+aufsammeln	aufsammeln	verb	to pick up, to gather
+hineingeraten	hineingeraten	verb	to get into
+Plankton	das Plankton	noun	plankton
+Expedition	die Expedition, die Expeditionen	noun	expedition
+Erschaffung	die Erschaffung	noun	creation
+schwelgten	schwelgen	verb	to indulge, to revel	past tense · wir, sie/Sie
+mitzählt	mitzählen	verb	to count, to include	present tense · er/sie/es
+Status	der Status	noun	status
+flackerte	flackern	verb	to flicker	past tense · ich, er/sie/es
+Stadium	das Stadium, die Stadien	noun	stage, phase
+Larven	die Larve, die Larven	noun	larva	plural
+Legierung	die Legierung, die Legierungen	noun	alloy
+Planierraupe	die Planierraupe, die Planierraupen	noun	bulldozer
+Kehrtwende	die Kehrtwende, die Kehrtwenden	noun	about-turn, U-turn
+aufnahmebereit	aufnahmebereit	adjective	receptive
+besudelt	besudeln	verb	to soil	past participle
+Föderation	die Föderation, die Föderationen	noun	federation
+Wanderweg	der Wanderweg, die Wanderwege	noun	hiking trail
+Wanderschuhe	der Wanderschuh, die Wanderschuhe	noun	hiking boot	plural
+Wachteleier	das Wachtelei, die Wachteleier	noun	quail egg	plural
+Reaktor	der Reaktor, die Reaktoren	noun	reactor
+Malz	das Malz	noun	malt
+stranguliert	strangulieren	verb	to strangle	past participle
+Manager	der Manager, die Manager	noun	manager
+Kanzlerin	die Kanzlerin, die Kanzlerinnen	noun	chancellor (woman)
+Herrin	die Herrin, die Herrinnen	noun	mistress, lady
+allesamt	allesamt	adverb	all of them
+ziemlicher, ziemliches	ziemlich	adjective	considerable, quite a
+Elfmeterschießen	das Elfmeterschießen	noun	penalty shoot-out
+Plural	der Plural, die Plurale	noun	plural
+Terror	der Terror	noun	terror
+Akustik	die Akustik	noun	acoustics
+Haushälterin	die Haushälterin, die Haushälterinnen	noun	housekeeper
+halbmast	halbmast	adverb	at half-mast
+ungeschützt	ungeschützt	adjective	unprotected
+teils	teils	adverb	partly
+vertikal	vertikal	adjective	vertical
+Milben	die Milbe, die Milben	noun	mite	plural
+super	super	adjective	great, super
+# Better meanings for some very common base forms
+@Schwanz	noun	tail; (vulgar) penis
+@Hahn	noun	cock, rooster; tap
+@Wurst	noun	sausage
+@Hündin	noun	female dog
+@Büffel	noun	buffalo
+@sein	verb	to be
+@haben	verb	to have; with a past participle: have done, did
+@werden	verb	to become, to get; with a verb: will; with a past participle: to be (done)
+@können	verb	can, to be able to
+@müssen	verb	must, to have to
+@sollen	verb	should, to be supposed to
+@wollen	verb	to want (to)
+@mögen	verb	to like; möchte = would like
+@gehen	verb	to go, to walk; es geht = it works, it's all right
+@geben	verb	to give; es gibt = there is, there are
+@kommen	verb	to come
+@machen	verb	to make, to do
+@lassen	verb	to let, to leave; to have something done
+@sehen	verb	to see, to look
+@stehen	verb	to stand; to be written
+@fahren	verb	to go (by vehicle), to drive
+@scheinen	verb	to seem; to shine
+@sprechen	verb	to speak, to talk
+@Auge	noun	eye
+@Haus	noun	house; zu Hause = at home, nach Hause = home
+@Fenster	noun	window
+@Schule	noun	school
+@Uhr	noun	clock, watch; o'clock
+@Arbeit	noun	work, job
+@Französisch	noun	French (language)
+@Jahr	noun	year
+@Wort	noun	word

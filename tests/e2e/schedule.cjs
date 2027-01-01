@@ -113,7 +113,7 @@ const DAY = 86400000;
       out[(await page.$('.badge.new')) ? 'new' : 'review']++;
       await page.waitForTimeout(360);
       await page.click('.next-bar .primary');
-      await page.waitForSelector('.choice:not([disabled]), .summary-list');
+      await page.waitForSelector('.choice:not(.ok, .bad, .dim), .summary-list');
     }
     return out;
   };
@@ -153,7 +153,7 @@ const DAY = 86400000;
   await choose(page);
   await page.waitForTimeout(400);
   await page.click('.next-bar .primary');
-  await page.waitForSelector('.choice:not([disabled])');
+  await page.waitForSelector('.choice:not(.ok, .bad, .dim)');
   await choose(page); // 4 + 4 (second in a row)
   await choose(tab2, false);
   await page.waitForTimeout(300);
