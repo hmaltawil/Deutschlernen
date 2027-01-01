@@ -6,7 +6,7 @@ Each fix: {"<sentence id>": {"was": German before, "de"?: German after, "en"?: n
 "also"?: [other words that are just as right in the gap], "retire"?: why it leaves the deck}}.
 Safe to run again. Retired sentences leave the level file; their ids go to the manifest (`retired`),
 so progress on them stays stored but isn't counted. A sentence with a recording may only change in
-punctuation: the audio can't change with it.
+punctuation, spaces and capitals: the audio can't change with it.
 """
 import json
 import re
@@ -17,7 +17,7 @@ DECK = ROOT / "public/deck"
 
 
 def letters(s):
-    return re.sub(r"[\W_]+", "", s)
+    return re.sub(r"[\W_]+", "", s).casefold()
 
 
 def apply_level(items, fixes, retired, n):
@@ -38,13 +38,14 @@ def apply_level(items, fixes, retired, n):
         new = fix.get("de")
         if new and it["de"] != new:
             if it.get("au") and letters(new) != letters(it["de"]):
-                raise SystemExit(f"{where}: has a recording, only punctuation may change")
-            word = re.compile(rf"(?<!\w){re.escape(it['a'])}(?!\w)")
+                raise SystemExit(f"{where}: has a recording, only punctuation and capitals may change")
+            word = re.compile(rf"(?<!\w){re.escape(it['a'])}(?!\w)", re.I)
             nth = len(word.findall(it["de"][: it["c"][0]]))
             spots = [m.span() for m in word.finditer(new)]
             if len(spots) <= nth:
                 raise SystemExit(f"{where}: the missing word {it['a']!r} is gone")
             it["de"], it["c"] = new, list(spots[nth])
+            it["a"] = new[slice(*it["c"])]
         if fix.get("en"):
             it["en"] = fix["en"]
         if fix.get("also"):
