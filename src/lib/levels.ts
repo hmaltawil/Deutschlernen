@@ -18,7 +18,7 @@ export interface LevelStat {
 
 const empty = (): LevelStat => ({ played: 0, mastered: 0, due: 0, newToday: 0, reviewedToday: 0, lastPlayed: 0 });
 
-export function levelStats(progress: Iterable<Progress>, now: number): Map<number, LevelStat> {
+export function levelStats(progress: Iterable<Progress>, now: number, hidden?: Set<number>): Map<number, LevelStat> {
   const startOfToday = new Date(now).setHours(0, 0, 0, 0);
   const out = new Map<number, LevelStat>();
   for (const p of progress) {
@@ -26,7 +26,7 @@ export function levelStats(progress: Iterable<Progress>, now: number): Map<numbe
     if (!s) out.set(p.lv, (s = empty()));
     s.played++;
     if (isMastered(p)) s.mastered++;
-    if (isDue(p, now)) s.due++;
+    if (isDue(p, now) && !hidden?.has(p.id)) s.due++;
     if (p.last >= startOfToday) {
       if (p.first >= startOfToday) s.newToday++;
       else s.reviewedToday++;

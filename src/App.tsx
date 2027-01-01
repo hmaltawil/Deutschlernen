@@ -4,6 +4,7 @@ import { Home } from './components/Home';
 import { IconChart, IconGear, IconHome, IconLayers } from './components/Icons';
 import { LevelDetail, Levels } from './components/Levels';
 import { Play } from './components/Play';
+import { SearchPage } from './components/Search';
 import { SettingsPage } from './components/Settings';
 import { Stats } from './components/Stats';
 import { Wordmark } from './components/Wordmark';
@@ -16,7 +17,7 @@ import { mark } from './lib/startup';
 
 const NAV = [
   { to: '/', label: 'Home', icon: IconHome, match: (p: string) => p === '/' || p.startsWith('/list/') },
-  { to: '/levels', label: 'Levels', icon: IconLayers, match: (p: string) => p.startsWith('/levels') },
+  { to: '/levels', label: 'Levels', icon: IconLayers, match: (p: string) => p.startsWith('/levels') || p === '/search' },
   { to: '/stats', label: 'Stats', icon: IconChart, match: (p: string) => p === '/stats' },
   { to: '/settings', label: 'Settings', icon: IconGear, match: (p: string) => p === '/settings' || p === '/credits' || p === '/sync' },
 ];
@@ -39,11 +40,12 @@ export function App() {
     page = <Play key={`${kind}-${level}`} kind={kind} level={level} />;
   } else if (path === '/levels') page = <Levels />;
   else if (path.startsWith('/levels/')) page = <LevelDetail n={Number(path.split('/')[2])} />;
+  else if (path === '/search') page = <SearchPage initial={params.get('q') ?? ''} initialIn={params.get('in')} />;
   else if (path === '/stats') page = <Stats />;
   else if (path === '/settings') page = <SettingsPage />;
   else if (path === '/sync') page = <SettingsPage key={params.get('code') ?? ''} joinCode={params.get('code') ?? undefined} />;
   else if (path === '/credits') page = <Credits />;
-  else if (path === '/list/fav' || path === '/list/missed') page = <ListPage key={path} kind={path.slice(6) as ListKind} />;
+  else if (path === '/list/fav' || path === '/list/missed' || path === '/list/hidden') page = <ListPage key={path} kind={path.slice(6) as ListKind} />;
   else page = <Home />;
 
   return (

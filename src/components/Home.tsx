@@ -5,7 +5,7 @@ import { isMastered } from '../lib/srs';
 import { statOf } from '../lib/levels';
 import { noun } from '../lib/text';
 import { useStore } from '../store';
-import { IconClock, IconFlame, IconHeadphones, IconKeyboard, IconList, IconPen, IconPlay } from './Icons';
+import { IconClock, IconFlame, IconHeadphones, IconKeyboard, IconList, IconPen, IconPlay, IconSearch } from './Icons';
 import { Ring } from './Ring';
 import { VoiceBanner } from './VoiceBanner';
 import { LevelCard } from './LevelCard';
@@ -120,7 +120,12 @@ export function Home() {
       </section>
 
       <section className="stack" style={{ gap: 12 }}>
-        <h2>Your lists</h2>
+        <div className="spread">
+          <h2>Your lists</h2>
+          <a className="btn ghost" style={{ minHeight: 36, padding: '6px 10px' }} href="#/search">
+            <IconSearch size={16} /> Search sentences
+          </a>
+        </div>
         <ListsCard />
       </section>
 

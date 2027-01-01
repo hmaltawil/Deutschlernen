@@ -91,15 +91,15 @@ export function loadLevel(n: number): Promise<Item[]> {
   return p;
 }
 
+/** Every sentence of the deck, in level order (loads all level files). */
+export async function loadDeck(): Promise<Item[]> {
+  const m = await loadManifest();
+  return (await Promise.all(m.levels.map((l) => loadLevel(l.n)))).flat();
+}
+
 /** Which level every sentence of the current deck is in (loads all level files). */
 export async function levelIndex(): Promise<Map<number, number>> {
-  const m = await loadManifest();
-  const all = await Promise.all(m.levels.map((l) => loadLevel(l.n)));
-  const out = new Map<number, number>();
-  m.levels.forEach((l, i) => {
-    for (const it of all[i]) out.set(it.id, l.n);
-  });
-  return out;
+  return new Map((await loadDeck()).map((it) => [it.id, it.lv]));
 }
 
 /** Load the given items (grouped by level) and return them in the requested order. */
