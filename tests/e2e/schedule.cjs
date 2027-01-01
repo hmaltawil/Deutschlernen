@@ -185,7 +185,7 @@ const DAY = 86400000;
   const wide = [];
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 664 });
-    for (const h of ['#/play?kind=new', '#/', '#/levels', '#/stats', '#/settings']) {
+    for (const h of ['#/play?kind=new', '#/', '#/levels', '#/practice/grammar', '#/set/gender', '#/stats', '#/settings']) {
       await page.goto(U + h);
       if (h.includes('play')) await choose(page);
       await page.waitForTimeout(150);

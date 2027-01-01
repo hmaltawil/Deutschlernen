@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { checkDictation, checkWords, DICT_WORD, onTrack, type DictationResult, type DictWord, type Verdict } from '../lib/answer';
-import { getItems, loadLevel, tatoebaUrl, type Item } from '../lib/deck';
+import { nextInSet, setProgress, setRefs } from '../lib/collections';
+import { getItems, loadLevel, sentenceId, tatoebaUrl, type Item } from '../lib/deck';
 import { pointsFor } from '../lib/scoring';
 import { choices, currentLevel, makeCards, pickNew, pickReviews, requeue, reviewedToday, reviewLimits, type Card, type Mode, type RoundKind } from '../lib/session';
 import { daysUntilDue, mastery, type Progress } from '../lib/srs';
@@ -13,7 +14,7 @@ import { IconCheck, IconPlay, IconStar, IconVolume, IconX } from './Icons';
 import { Ring } from './Ring';
 import { syncSoon } from '../lib/sync/engine';
 import { applyUpdateIfReady, ensureLevelSaved } from '../lib/offline';
-import { loadWords } from '../lib/words';
+import { loadWords, type WordInfo } from '../lib/words';
 import { count } from '../lib/text';
 import { favoriteRefs, oftenMissed } from '../lib/lists';
 import { withoutHidden } from '../lib/hidden';
@@ -39,9 +40,13 @@ interface Result extends Outcome {
   given: string;
 }
 
+/** Levels whose word info the cards need (grammar exercises bring their own explanation). */
+const wordLevels = (cards: Card[]) => new Set(cards.filter((c) => !c.item.sid).map((c) => c.item.lv));
+
 type Phase = 'loading' | 'playing' | 'done' | 'empty' | 'error';
 
-export function Play({ kind, level }: { kind: RoundKind; level?: number }) {
+/** `level`: only that level. `set`: only that collection (grammar topic, topic or A1–B2 level). */
+export function Play({ kind, level, set }: { kind: RoundKind; level?: number; set?: string }) {
   const store = useStore();
   const { manifest, settings } = store;
   const progressRef = useRef(store.progress);
@@ -83,12 +88,13 @@ export function Play({ kind, level }: { kind: RoundKind; level?: number }) {
         setCombo(0);
         setPhase(c.length ? 'playing' : 'empty');
         piper.warm(settings.voice);
-        if (settings.wordInfo) for (const lv of new Set(c.map((x) => x.item.lv))) loadWords(lv).catch(() => {});
+        if (settings.wordInfo) for (const lv of wordLevels(c)) loadWords(lv).catch(() => {});
         return;
       }
-      // with a level: only that level's reviews and new sentences
+      // with a level or collection: only its reviews and new sentences
       const hidden = store.hiddenIds;
-      const pool = withoutHidden(prog.values(), hidden).filter((p) => !level || p.lv === level);
+      const refs = set ? await setRefs(set) : null;
+      const pool = withoutHidden(refs ? setProgress(refs, prog) : prog.values(), hidden).filter((p) => !level || p.lv === level);
       const due = pickReviews(pool, now, settings.roundSize, kind);
       // Play mixes reviews with new sentences: limits keep a pile of reviews from filling every round
       const limits =
@@ -99,12 +105,13 @@ export function Play({ kind, level }: { kind: RoundKind; level?: number }) {
       const need = kind === 'review' ? 0 : settings.roundSize - reviewItems.length;
       const from = level ?? currentLevel(store.donePerLevel, manifest.levels, settings.currentLevel);
       const skip = { has: (id: number) => prog.has(id) || hidden.has(id) };
-      const fresh = need > 0 ? await pickNew(skip, need, from, level ?? manifest.levels.length, loadLevel) : [];
+      const fresh = need <= 0 ? [] : refs ? await getItems(nextInSet(refs, skip, need)) : await pickNew(skip, need, from, level ?? manifest.levels.length, loadLevel);
       // no new sentences left to fill the round: more reviews instead
       const more = due.slice(limits.round, Math.min(limits.fill, settings.roundSize - fresh.length));
       if (more.length) reviewItems = [...reviewItems, ...(await getItems(more))];
       if (cancelled) return;
-      store.pinLevels([...new Set(fresh.map((x) => x.lv))], true); // levels you play show on Home
+      if (set) store.startSet(set);
+      else store.pinLevels([...new Set(fresh.map((x) => x.lv))], true); // levels you play show on Home
       const c = makeCards(reviewItems, fresh);
       setCards(c);
       setIdx(0);
@@ -113,9 +120,9 @@ export function Play({ kind, level }: { kind: RoundKind; level?: number }) {
       setPhase(c.length ? 'playing' : 'empty');
       piper.warm(settings.voice);
       // word info for these levels, ready by the time you answer
-      if (settings.wordInfo) for (const lv of new Set(c.map((x) => x.item.lv))) loadWords(lv).catch(() => {});
-      // keep this level's recordings on the device for offline use
-      if (settings.autoSaveRecordings) for (const lv of new Set(fresh.map((x) => x.lv))) ensureLevelSaved(lv);
+      if (settings.wordInfo) for (const lv of wordLevels(c)) loadWords(lv).catch(() => {});
+      // keep this level's recordings on the device for offline use (a collection spans many levels)
+      if (!set && settings.autoSaveRecordings) for (const lv of new Set(fresh.map((x) => x.lv))) ensureLevelSaved(lv);
     })().catch((e) => {
       if (!cancelled) {
         setErr((e as Error).message);
@@ -126,7 +133,7 @@ export function Play({ kind, level }: { kind: RoundKind; level?: number }) {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [manifest, round, kind, level]);
+  }, [manifest, round, kind, level, set]);
 
   useEffect(() => () => stop(), []);
 
@@ -213,6 +220,22 @@ export function Play({ kind, level }: { kind: RoundKind; level?: number }) {
         <div className="row" style={{ justifyContent: 'center' }}>
           <a className="btn" href="#/">
             Home
+          </a>
+        </div>
+      </div>
+    );
+  }
+  if (phase === 'empty' && set) {
+    return (
+      <div className="card stack center">
+        <h2>{kind === 'review' ? 'Nothing to review here right now' : 'You have played all of these!'}</h2>
+        <p className="muted">Reviews come back as their intervals run out.</p>
+        <div className="row" style={{ justifyContent: 'center' }}>
+          <a className="btn" href="#/">
+            Home
+          </a>
+          <a className="btn primary" href={`#/set/${set}`}>
+            Back to the collection
           </a>
         </div>
       </div>
@@ -478,10 +501,10 @@ function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, ot
     }
   };
   const tapWord = (word: string, start: number, el: HTMLElement) =>
-    show({ word, el, ctx: { de: item.de, en: item.en, start, hidden: answered ? undefined : item.c[0] } });
+    show({ word, el, ctx: { de: item.de, en: item.en, start, hidden: answered ? undefined : item.c[0] }, meaningOnly: !!item.sid && !answered });
   // the missing word: the word info made for this very sentence, if there is one
   const tapAnswer = (el: HTMLElement) =>
-    loadWords(item.lv)
+    (item.sid ? Promise.resolve<Record<string, WordInfo>>({}) : loadWords(item.lv))
       .then((all) => all[String(item.id)], () => undefined)
       .then((info) => {
         if (info) show({ word: item.a, el, ctx: {}, info });
@@ -690,9 +713,13 @@ function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, ot
           ) : (
             <span className="badge review">Review · {mastery(startStage)}%</span>
           )}
-          <span className="badge" title="Frequency rank of the missing word">
-            #{item.r.toLocaleString()}
-          </span>
+          {item.sid ? (
+            <span className="badge">Grammar</span>
+          ) : (
+            <span className="badge" title="Frequency rank of the missing word">
+              #{item.r.toLocaleString()}
+            </span>
+          )}
         </div>
         <div className="row" style={{ gap: 2 }}>
         <button
@@ -749,6 +776,11 @@ function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, ot
       </div>
 
       {(settings.showHint || answered) && <div className="translation">{item.en}</div>}
+      {typing && !answered && item.b && (
+        <div className="small muted" data-testid="base-word">
+          Base word: <strong lang="de">{item.b}</strong>
+        </div>
+      )}
       {tapHint && revealed && <div className="tiny muted tap-hint">Tap any word to see its meaning.</div>}
 
       {(mode === 'listen' || dictation) && !answered && !hidden && (
@@ -878,7 +910,13 @@ function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, ot
               <strong lang="de">{matched}</strong>. This sentence has <strong lang="de">{item.a}</strong>.
             </div>
           )}
-          {settings.wordInfo && <WordBox item={item} />}
+          {item.n ? (
+            <div className="word-box" data-testid="grammar-note">
+              {item.n}
+            </div>
+          ) : (
+            settings.wordInfo && <WordBox item={item} />
+          )}
           <ExplainBox item={item} />
           {typing && given && verdict !== 'correct' && (
             <div className="small">
@@ -935,8 +973,8 @@ function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, ot
             <span className="source">{sourceLabel(source, item, settings.voice)}</span>
           </div>
           <div className="small">
-            <a href={tatoebaUrl(item.id)} target="_blank" rel="noreferrer">
-              Sentence #{item.id} on Tatoeba
+            <a href={tatoebaUrl(sentenceId(item))} target="_blank" rel="noreferrer">
+              Sentence #{sentenceId(item)} on Tatoeba
             </a>
           </div>
           <div className="known-row" aria-live="polite">

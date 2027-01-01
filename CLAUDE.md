@@ -29,10 +29,11 @@ npm run test:rules                      # Firestore rules + sync against the emu
 npm run e2e                             # browser suites, see tests/e2e/README.md
 python3 scripts/build_deck.py --report  # rebuild the sentence deck (downloads Tatoeba to data/raw/)
 python3 scripts/fetch_audio.py          # download recordings to data/audio/ and rebuild the bundles
+python3 scripts/build_collections.py --report # grammar, topics, A1–B2 from the finished deck → public/deck/collections/ (no download)
 python3 scripts/build_words.py --report # word info from Wiktionary → public/deck/words/ (downloads 1.1 GB to data/raw/)
 python3 scripts/apply_fixes.py            # reviewed corrections (data/fixes/) → deck; run before build_choices.py
 python3 scripts/build_choices.py --report # wrong options of the same word type (no downloads; run after build_words.py)
-# after apply_fixes/build_choices always run build_glossary.py (next line), and check explain/level-10.json
+# after apply_fixes/build_choices always run build_collections.py and build_glossary.py, and check explain/level-10.json
 python3 scripts/build_glossary.py --report # tap-a-word meanings → public/deck/glossary.json (no download; after build_words, build_deck or new choices)
 ```
 
@@ -60,6 +61,7 @@ scripts/fetch_audio.py       recordings → data/audio/*.mp3 (local) → public/
 scripts/build_words.py       Wiktionary (kaikki.org extract) → public/deck/words/level-NN.json (word info)
 scripts/apply_fixes.py       reviewed corrections, accepted synonyms and retired sentences (data/fixes/level-NN.json)
 scripts/build_choices.py     wrong options (`d`) from the deck's own words, using the word info; rewrites only `d`
+scripts/build_collections.py grammar exercises, topics, A1–B2; rules in build_grammar.py, word lists in topics.py
 scripts/build_glossary.py    word files + scripts/glossary_extra.tsv → public/deck/glossary.json (meaning of any word)
 scripts/copy-tts-assets.mjs  ONNX Runtime + Piper phonemizer WASM → public/tts/<TTS_VERSION>/
 scripts/tts-version.mjs      TTS_VERSION = ort<ver>-piper<ver> (also injected as __TTS_VERSION__)
@@ -71,6 +73,7 @@ src/lib/session.ts           rounds (due reviews first, then new), review limits
 src/lib/scoring.ts           points, day stats, streaks, goal history (goalOn)
 src/lib/levels.ts            per-level numbers for the Home level cards, which levels show on Home
 src/lib/lists.ts             Favourites and Often missed (wrong ≥ 2 and under 75%)
+src/lib/collections.ts       grammar topics, topics, A1–B2: index, sentence lists, next sentences, recently played
 src/lib/tabs.ts              keeps several open tabs in step (BroadcastChannel)
 src/lib/accepted.ts          other words that count as right when typing (deck's `also` + your own)
 src/lib/hidden.ts            hidden sentences and words (never played or reviewed)
@@ -141,6 +144,28 @@ rare verb forms (*ich besser*) lose. Fallbacks: verbs/adjectives used as nouns, 
 known parts. Coverage 98%. Always run with `--report` and read the random samples. ~3.4 MB raw in 30
 files, precached (they're JSON under `deck/`); loaded per level when a round starts. Setting `wordInfo`.
 
+## Collections: grammar, topics, A1–B2
+
+`scripts/build_collections.py` derives these from the finished deck. **Run it again after any change to the deck,
+word info or recordings** (`collections.test.ts` fails when the files no longer fit the deck). Always read the
+`--report` samples.
+
+- **Topics** (16) and **A1–B2** are lists of deck sentence ids; playing one counts for its level as usual. Topics come
+  from hand-written word lists matched to the missing word's base form, or the last part of a compound. A1–B2 is our own
+  estimate (commonness of the word's most frequent form, sentence length, grammar), and the app says so; 8,000 harder
+  sentences are in none of them.
+- **Grammar** (20 topics, up to 300 exercises each): the same sentences with the gap moved to an article, ending, verb form …
+  Rules check gender, verb forms and hat/ist against the word info, and skip unclear cases. Choices that could also be
+  right (kann/darf, weil/da, zu/nach) are never offered together. Each exercise has a one-line rule (`n`), shown
+  instead of the word info, and `b`, the base word shown when typing.
+- Grammar progress is stored like extra levels 101–120 (`GRAMMAR_LEVELS`, chunks `v2p101` …; no Firestore rule change).
+  Exercise id = topic number × 10⁹ + sentence id. Keep topic numbers fixed. Use `progressLevels()` wherever all progress
+  levels are needed, and `playedCount`/`masteredCount` for the 30 levels only. `build_collections.py` adds
+  exercises that are gone to the manifest's `retired`, so their progress stops counting (and takes them out if they return).
+- Pages `#/practice/grammar|topics|cefr` (tabs on Levels), `#/set/<id>`; rounds `#/play?kind=mixed|review&set=<id>`.
+  Collections don't add level cards to Home and don't auto-save recording bundles (they span many levels);
+  `settings.recentSets` shows the last three on Home.
+
 ## Audio (natural first)
 
 1. **Native-speaker recording** (CC BY / CC BY-NC only; NC means non-commercial use only). Stored as
@@ -159,7 +184,7 @@ sentences with one recording; the per-recording endpoint is rate-limited (~1 req
 ## Offline
 
 `vite-plugin-pwa` (generateSW, `autoUpdate`, `clientsClaim` + `skipWaiting` so the very first visit is
-controlled). Precache = app shell + all deck JSON incl. word info, glossary and explanations (~12 MB; files over 4 MB are left out, see `maximumFileSizeToCacheInBytes`). Runtime cache `tts-runtime` for the voice
+controlled). Precache = app shell + all deck JSON incl. word info, glossary, explanations and collections (~14 MB; files over 4 MB are left out, see `maximumFileSizeToCacheInBytes`). Runtime cache `tts-runtime` for the voice
 runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache Storage** (see pitfalls).
 
 ## Sync (optional, Firebase)
@@ -248,6 +273,8 @@ runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache S
 - Hiding never touches progress, so "Show again" (`#/list/hidden`, or any list row) restores the schedule.
   Anything that picks or counts sentences to play must leave out `store.hiddenIds`; `donePerLevel` = played +
   hidden-unplayed decides when a level is finished.
+- Grammar exercises can be hidden one by one only (the gap is a form like *der*, not a word to hide), and hiding one
+  doesn't hide the sentence in its level, or the other way round.
 - Before the answer, the card's menu must not name the missing word.
 
 ## Tap a word, explanations
@@ -257,7 +284,8 @@ runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache S
   `.choice:not(.ok, .bad, .dim)`). `glossary.json` = `{e: [word info], f: {form: [[entry, form description?]]}}`, 2.2 MB,
   loaded on the first tap. Built from the word files, so no download; small words and gaps are in
   `scripts/glossary_extra.tsv` (edit by hand). ~98.5% of the words in sentences have an entry. Before answering, a tapped
-  particle must not reveal the missing verb (`hidden` in `LookupContext`).
+  particle must not reveal the missing verb (`hidden` in `LookupContext`), and in grammar exercises only the meaning
+  shows (`meaningOnly`), because gender or verb forms would give the answer away.
 - Words are `<span role="button">`, not `<button>`: buttons can't break across lines and long compounds must.
 - **Explanations** (`ExplainBox.tsx`, `explain.ts`): trial for Level 10 only (`EXPLAINED`). `public/deck/explain/level-NN.json`
   = `{sentence id: {why, parts?, extra?}}`, loaded on the first tap of Explain (E key). Markup: `*German*`, `**key ending**`.

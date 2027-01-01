@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
+import { isGrammarLevel } from '../lib/collections';
 import { loadDeck, type Item } from '../lib/deck';
 import { sameWord } from '../lib/hidden';
 import { IconHide, IconMore } from './Icons';
@@ -30,7 +31,7 @@ export function HideMenu({ item, secret = false, onHide }: { item: Item; secret?
   const wrap = useRef<HTMLDivElement>(null);
   useDismiss(open, wrap, () => setOpen(false));
   useEffect(() => {
-    if (!open) return;
+    if (!open || isGrammarLevel(item.lv)) return; // grammar: the gap is a form like "der", not a word to hide
     let on = true;
     loadDeck()
       .then((all) => on && setSame(all.filter((x) => sameWord(item, x))))

@@ -9,6 +9,8 @@ export interface Tapped {
   ctx: LookupContext;
   /** already known: the sentence's own word info for the missing word */
   info?: WordInfo;
+  /** unanswered grammar exercise: gender, verb forms and case would give the answer away */
+  meaningOnly?: boolean;
 }
 
 /** German text in which every word can be tapped. `offset` is where `text` starts in the sentence. */
@@ -64,7 +66,7 @@ export function WordPopover({ tapped, card, onClose }: { tapped: Tapped; card: R
   const [failed, setFailed] = useState(false);
   const [top, setTop] = useState<number | null>(null);
   const box = useRef<HTMLDivElement>(null);
-  const { word, el, ctx, info } = tapped;
+  const { word, el, ctx, info, meaningOnly } = tapped;
 
   useEffect(() => {
     let on = true;
@@ -112,7 +114,7 @@ export function WordPopover({ tapped, card, onClose }: { tapped: Tapped; card: R
   }, [el, onClose]);
 
   const [best, ...rest] = m?.readings ?? [];
-  const lines = best && wordLines(best, m!.split ?? word);
+  const lines = best && wordLines(meaningOnly ? { l: best.l, p: best.p, m: best.m } : best, m!.split ?? word);
   return (
     <div
       ref={box}

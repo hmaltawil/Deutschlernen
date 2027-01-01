@@ -46,7 +46,7 @@ function forget(name?: string) {
 
 /** The recording of an item as an audio blob: from the saved bundle, else from the website. */
 export async function recordingBlob(item: Item): Promise<Blob> {
-  const b = (await bundles()).get(item.lv);
+  const b = (await bundles()).get(item.al ?? item.lv);
   if (!item.ap || !b) throw new Error('no bundled recording');
   const [off, len] = item.ap;
   const f = await savedBundle(b);
