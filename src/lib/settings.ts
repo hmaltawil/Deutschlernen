@@ -32,6 +32,8 @@ export interface Settings {
   currentLevel?: number;
   /** levels shown on Home (unset: every level you have played, plus the current one) */
   pinnedLevels?: number[];
+  /** grammar topics, topics and A1–B2 levels played last, newest first (shown on Home) */
+  recentSets?: string[];
   /** Choose/Type: the speaker button works before answering (hearing the sentence gives the word away) */
   audioBeforeAnswer: boolean;
   /** Type/Listen: the box turns green/red while typing, depending on whether it matches so far */

@@ -30,4 +30,11 @@ describe('hidden sentences', () => {
     const deck = [{ ...path, lv: 7 }, item(50, 'Ein Weg.', 'Weg', 8), away];
     expect(migrateHidden(h, deck)).toEqual({ 'w:Weg': [1, 10, 0], 1: [1, 10, 7], 50: [1, 10, 8] });
   });
+  it('grammar exercises: kept on a deck update, and not hidden because of their word', () => {
+    const der = item(101000000001, 'Der Weg ist lang.', 'Der', 101);
+    const other = item(101000000002, 'Der Zug kommt.', 'Der', 101);
+    const h = { ...hideEntries([der], true, 10), 'w:Der': [1, 10, 0] as [1, number, number] };
+    expect(migrateHidden(h, [der, other])).toEqual({ 'w:Der': [1, 10, 0], [der.id]: [1, 10, 101] });
+    expect(hideEntries([der], false, 20)).toEqual({ [der.id]: [0, 20, 101] });
+  });
 });

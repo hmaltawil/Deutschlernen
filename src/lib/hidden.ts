@@ -3,6 +3,7 @@
  * Stored like favourites ({id: [on, changed, level]}); hiding every sentence with a missing word
  * also stores "w:<word>", so sentences a later deck adds for that word get hidden too.
  */
+import { isGrammarLevel } from './collections';
 import type { Item } from './deck';
 import type { Ref } from './lists';
 import type { Progress } from './srs';
@@ -46,7 +47,7 @@ export function hideEntries(items: Item[], on: boolean, at: number, word?: strin
   const out: Hidden = {};
   for (const it of items) {
     out[it.id] = [on ? 1 : 0, at, it.lv];
-    if (!on) out[WORD + it.a] = [0, at, 0];
+    if (!on && !isGrammarLevel(it.lv)) out[WORD + it.a] = [0, at, 0];
   }
   if (word) out[WORD + word] = [on ? 1 : 0, at, 0];
   return out;
@@ -63,7 +64,7 @@ export function migrateHidden(h: Hidden, deck: Item[]): Hidden {
   }
   for (const it of deck) {
     const old = h[it.id];
-    const since = words.get(it.a);
+    const since = isGrammarLevel(it.lv) ? undefined : words.get(it.a); // "der" in a grammar exercise isn't a hidden word
     if (old) out[it.id] = [old[0], old[1], it.lv];
     else if (since !== undefined) out[it.id] = [1, since, it.lv];
   }

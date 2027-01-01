@@ -15,7 +15,7 @@ const weekday = (key: string) => {
 };
 
 export function Stats() {
-  const { manifest, progress, days, settings, today, now, dueCount, playedPerLevel, masteredPerLevel, hiddenIds } = useStore();
+  const { manifest, progress, days, settings, today, now, dueCount, playedCount, playedPerLevel, masteredPerLevel, hiddenIds } = useStore();
 
   const streak = useMemo(() => streaks(days.values(), settings.dailyGoal, today, settings.goalHistory), [days, settings.dailyGoal, today, settings.goalHistory]);
 
@@ -105,7 +105,7 @@ export function Stats() {
         </div>
         <div className="tile">
           <div className="label">Sentences played</div>
-          <div className="value">{progress.size.toLocaleString()}</div>
+          <div className="value">{playedCount.toLocaleString()}</div>
           <div className="sub">of {manifest.total.toLocaleString()}</div>
         </div>
         <div className="tile">

@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { streaks } from '../lib/scoring';
 import type { Mode } from '../lib/session';
-import { isMastered } from '../lib/srs';
 import { statOf } from '../lib/levels';
 import { noun } from '../lib/text';
 import { useStore } from '../store';
@@ -10,6 +9,7 @@ import { Ring } from './Ring';
 import { VoiceBanner } from './VoiceBanner';
 import { LevelCard } from './LevelCard';
 import { ListsCard } from './Lists';
+import { PracticeCard } from './Sets';
 import { useSync } from './Sync';
 
 export const MODES: { id: Mode; label: string; desc: string; icon: JSX.Element }[] = [
@@ -38,12 +38,11 @@ export function ModePicker() {
 }
 
 export function Home() {
-  const { manifest, settings, days, today, dueCount, progress, levelStats, homeLevels, currentLevel } = useStore();
+  const { manifest, settings, days, today, dueCount, progress, playedCount, masteredCount, levelStats, homeLevels, currentLevel } = useStore();
   const sync = useSync();
   const syncing = sync.state !== 'off' && sync.state !== 'unavailable';
   const pts = days.get(today)?.points ?? 0;
   const streak = useMemo(() => streaks(days.values(), settings.dailyGoal, today, settings.goalHistory), [days, settings.dailyGoal, today, settings.goalHistory]);
-  const mastered = useMemo(() => [...progress.values()].filter(isMastered).length, [progress]);
   if (!manifest) return null;
   const goalLeft = Math.max(settings.dailyGoal - pts, 0);
 
@@ -120,6 +119,11 @@ export function Home() {
       </section>
 
       <section className="stack" style={{ gap: 12 }}>
+        <h2>More practice</h2>
+        <PracticeCard />
+      </section>
+
+      <section className="stack" style={{ gap: 12 }}>
         <div className="spread">
           <h2>Your lists</h2>
           <a className="btn ghost" style={{ minHeight: 36, padding: '6px 10px' }} href="#/search">
@@ -132,12 +136,12 @@ export function Home() {
       <section className="tiles">
         <div className="tile">
           <div className="label">Sentences played</div>
-          <div className="value">{progress.size.toLocaleString()}</div>
+          <div className="value">{playedCount.toLocaleString()}</div>
           <div className="sub">of {manifest.total.toLocaleString()}</div>
         </div>
         <div className="tile">
           <div className="label">Mastered</div>
-          <div className="value">{mastered.toLocaleString()}</div>
+          <div className="value">{masteredCount.toLocaleString()}</div>
           <div className="sub">at 100%</div>
         </div>
         <div className="tile">
