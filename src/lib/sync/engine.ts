@@ -195,6 +195,7 @@ export function syncNow(): Promise<void> {
       resetAt: data.resetAt,
       levelResets: data.levelResets,
       favorites: data.favorites,
+      hidden: data.hidden,
       lastSeen: cfg.lastSeen,
       dirty: [...new Set([...Object.keys(dirtyMap), ...memSnapshot.keys()])],
     };
@@ -205,7 +206,7 @@ export function syncNow(): Promise<void> {
     cfg.lastSeen = r.lastSeen;
     cfg.lastSync = Date.now();
     await setKv('sync', cfg);
-    if (r.progressPut.length || r.progressDelete.length || r.ownDays || r.settings || Object.keys(r.otherDays).length) {
+    if (r.progressPut.length || r.progressDelete.length || r.ownDays || r.settings || r.hidden || Object.keys(r.otherDays).length) {
       for (const h of appliedHooks) h(r);
     }
     set({ state: 'idle', lastSync: cfg.lastSync, error: undefined });

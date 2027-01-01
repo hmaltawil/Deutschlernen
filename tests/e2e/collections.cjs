@@ -67,6 +67,22 @@ const ok = (c, m) => {
   await page.waitForSelector('.choices');
   ok((await cardId()) === wrongId, 'the wrong one is up for review in the topic');
 
+  // hide the exercise that is up for review: gone from the reviews and not played again
+  await page.click('.cloze-card [aria-label="More options"]');
+  await page.waitForTimeout(500);
+  ok((await page.$$('.menu [role=menuitem]')).length === 1, 'a grammar exercise can only be hidden by itself, not by its word');
+  await page.click('.menu >> text=Hide this sentence');
+  await page.waitForSelector('.hidden-note');
+  await page.goto(U + '#/set/gender');
+  await page.waitForSelector('.level-actions a:has-text("Review (0)")');
+  ok(true, 'hidden: left out of the reviews');
+  const unplayed = await page.$$eval('.sent-row:not(.is-hidden)', (e) => e.filter((r) => r.querySelector('.dot').title === 'Not played yet').map((r) => Number(r.dataset.id)));
+  await page.click(`.sent-row[data-id="${unplayed[0]}"] [aria-label="More options"]`);
+  await page.click('.menu >> text=Hide this sentence');
+  await page.click('.level-actions a.primary');
+  await page.waitForSelector('.choices');
+  ok((await cardId()) === unplayed[1], 'Play skips a hidden exercise');
+
   // typed adjective endings show the base word
   await page.goto(U + '#/');
   await page.click('.seg button:has-text("Type")');

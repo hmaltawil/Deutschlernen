@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { levelSummary, type LevelInfo } from '../lib/deck';
 import type { LevelStat } from '../lib/levels';
 import { useStore } from '../store';
 import { count } from '../lib/text';
+import { useDismiss } from './HideMenu';
 import { IconHide, IconList, IconMore, IconPlay, IconReset } from './Icons';
 
 /** Share of a level as a percentage: one decimal below 10% ("0.5%", "2.0%"), whole numbers above. */
@@ -23,23 +24,13 @@ export async function confirmResetLevel(n: number, played: number, syncing: bool
 
 /** One level on Home: today's numbers, progress, Play / Review, and a menu (sentences, remove, reset). */
 export function LevelCard({ info, stat, isCurrent, syncing }: { info: LevelInfo; stat: LevelStat; isCurrent: boolean; syncing: boolean }) {
-  const { pinLevels, resetLevel } = useStore();
+  const { pinLevels, resetLevel, donePerLevel } = useStore();
   const [menu, setMenu] = useState(false);
   const [msg, setMsg] = useState('');
   const wrap = useRef<HTMLDivElement>(null);
   const n = info.n;
 
-  useEffect(() => {
-    if (!menu) return;
-    const outside = (e: PointerEvent) => !wrap.current?.contains(e.target as Node) && setMenu(false);
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
-    document.addEventListener('pointerdown', outside);
-    document.addEventListener('keydown', esc);
-    return () => {
-      document.removeEventListener('pointerdown', outside);
-      document.removeEventListener('keydown', esc);
-    };
-  }, [menu]);
+  useDismiss(menu, wrap, () => setMenu(false));
 
   const reset = async () => {
     setMenu(false);
@@ -47,7 +38,7 @@ export function LevelCard({ info, stat, isCurrent, syncing }: { info: LevelInfo;
     if (k !== null) setMsg(`Level ${n} was reset: ${count(k, 'sentence is', 'sentences are')} new again.`);
   };
 
-  const done = stat.played >= info.count;
+  const done = (donePerLevel.get(n) ?? 0) >= info.count; // played, or hidden
   return (
     <section className="card level-card" data-testid={isCurrent ? 'current-level' : undefined} data-level={n}>
       <div className="level-card-head">

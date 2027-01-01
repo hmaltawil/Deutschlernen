@@ -15,7 +15,7 @@ const weekday = (key: string) => {
 };
 
 export function Stats() {
-  const { manifest, progress, days, settings, today, now, dueCount, playedCount, playedPerLevel, masteredPerLevel } = useStore();
+  const { manifest, progress, days, settings, today, now, dueCount, playedCount, playedPerLevel, masteredPerLevel, hiddenIds } = useStore();
 
   const streak = useMemo(() => streaks(days.values(), settings.dailyGoal, today, settings.goalHistory), [days, settings.dailyGoal, today, settings.goalHistory]);
 
@@ -52,7 +52,7 @@ export function Stats() {
   const forecast: Datum[] = useMemo(() => {
     const counts = new Map<string, number>();
     for (const p of progress.values()) {
-      if (p.known) continue;
+      if (p.known || hiddenIds.has(p.id)) continue;
       const key = p.due <= now ? today : dayKey(p.due);
       counts.set(key, (counts.get(key) ?? 0) + 1);
     }
@@ -65,7 +65,7 @@ export function Stats() {
         value: counts.get(key) ?? 0,
       };
     });
-  }, [progress, now, today]);
+  }, [progress, now, today, hiddenIds]);
 
   const week = last30.slice(-7).reduce((s, d) => s + d.value, 0);
   if (!manifest) return null;

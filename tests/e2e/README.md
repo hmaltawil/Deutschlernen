@@ -25,6 +25,7 @@ and prints `PASS`/`FAIL` lines; it exits non-zero on failure. Screenshots go to
 | `home-levels.cjs` | Level cards on Home: levels you play appear (in level order) with today's numbers; Play / Review only that level; Remove from Home / Show on Home; Reset level (progress gone, other levels and points kept) |
 | `practice.cjs` | Word info after answering (and switching it off), favourites (F key, list page, favourites round), Often missed, loop audio and Stop, Dictate mode |
 | `collections.cjs` | Grammar, topics and A1–B2: pages, a grammar round (rule after the answer, review in the topic), base word when typing, a topic round, last played on Home, grammar not counted as played sentences |
+| `search-hide.cjs` | Sentence search (base forms, umlauts, English, address kept); hiding a sentence or a whole missing word, before and after answering; Undo, Hidden list and Show again; hidden sentences left out of reviews |
 | `known.cjs` | "I know this" (button, K key, undo, no re-ask, Known filter, Review again) and "your level" on Home |
 | `migrate.cjs` | Progress from an older deck is re-filed under the new levels once |
 | `recordings.cjs` | Recording bundles: auto-save of the played level, offline playback, Save all / Stop / Remove, cleanup of outdated bundles and of the old per-recording cache |

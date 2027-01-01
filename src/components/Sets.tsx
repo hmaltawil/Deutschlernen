@@ -111,7 +111,7 @@ export function SetsPage({ group }: { group: SetGroup }) {
 
 /** One collection: what it is, Play, Review, and its sentences. */
 export function SetPage({ id }: { id: string }) {
-  const { progress, now } = useStore();
+  const { progress, now, hiddenIds } = useStore();
   const index = useSetIndex();
   const [refs, setRefList] = useState<Ref[] | null | 'error'>(null);
   const [items, setItems] = useState<Item[] | null>(null);
@@ -139,8 +139,8 @@ export function SetPage({ id }: { id: string }) {
   }, [refs, limit]);
   const stat = useMemo(() => {
     const ps = Array.isArray(refs) ? setProgress(refs, progress) : [];
-    return { played: ps.length, mastered: ps.filter(isMastered).length, due: ps.filter((p) => isDue(p, now)).length };
-  }, [refs, progress, now]);
+    return { played: ps.length, mastered: ps.filter(isMastered).length, due: ps.filter((p) => isDue(p, now) && !hiddenIds.has(p.id)).length };
+  }, [refs, progress, now, hiddenIds]);
 
   if (index === 'error' || refs === 'error') return <LoadError />;
   if (!index || !refs) return <div className="spinner" aria-label="Loading" />;

@@ -67,6 +67,8 @@ src/lib/scoring.ts           points, day stats, streaks, goal history (goalOn)
 src/lib/levels.ts            per-level numbers for the Home level cards, which levels show on Home
 src/lib/lists.ts             Favourites and Often missed (wrong ≥ 2 and under 75%)
 src/lib/collections.ts       grammar topics, topics, A1–B2: index, sentence lists, next sentences, recently played
+src/lib/hidden.ts            hidden sentences and words (never played or reviewed)
+src/lib/search.ts            sentence search (pure: index + ranking)
 src/lib/words.ts             word info: loading per level, lines of the word box
 src/lib/answer.ts            typed-answer checking (case-insensitive, ae/oe/ue/ss unless strict), onTrack(), checkDictation()
 src/lib/audio/               index.ts (source chain, unlock), recordings.ts (bundles), piper.ts, webspeech.ts
@@ -174,7 +176,7 @@ runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache S
   `#/sync?code=…`); the server only sees `SHA-256("luecke-sync-v1:" + code)` → `sync/<id>/chunks/<chunk>`.
   Rules allow read + create/update with size/shape checks; no listing across codes, no deletes.
 - Chunks: `meta` (versions, resetAt, levelResets), `v2p1…v2p30` (progress per level), `days` (per device),
-  `settings`, `favs` (favourites).
+  `settings`, `favs` (favourites), `hidden` (hidden sentences).
   One Firestore Lite transaction per sync; only changed chunks are read/written.
 - Merge (`src/lib/sync/core.ts`, pure + unit-tested): per sentence the latest answer wins; each device
   owns its own day stats (totals are sums); newer settings win; "Reset progress" stores `resetAt` and
@@ -207,6 +209,22 @@ runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache S
   or tap Stop (a generation counter stops stale loops).
 - **Dictate** mode (`dictation`, 12 pts): the whole sentence is hidden and played; you type all of it;
   `checkDictation` aligns words (LCS) and marks missed/extra ones; one word off by a letter = "close".
+
+## Search and hidden sentences
+
+- **Search** (`#/search?q=…&in=de|en`, from Levels and Home): loads all level files + word info on first use and
+  keeps the index in memory. Order: missing word, its base form (*gehen* finds *ging*), whole word, start of a
+  word, inside a word. Umlaut dots/ß may be left out; a typed umlaut must match.
+- **Hide** ("⋮" on a card or in sentence lists, H key on a card): one sentence, or every sentence with the same
+  missing word. kv `hidden` = `{id: [on, changed, level], "w:<word>": [on, changed, 0]}`, synced as chunk `hidden`
+  with the same merge as favourites; in backups. The word entry only matters on a deck update (`migrateHidden`
+  hides the word's new sentences).
+- Hiding never touches progress, so "Show again" (`#/list/hidden`, or any list row) restores the schedule.
+  Anything that picks or counts sentences to play must leave out `store.hiddenIds`; `donePerLevel` = played +
+  hidden-unplayed decides when a level is finished.
+- Grammar exercises can be hidden one by one only (the gap is a form like *der*, not a word to hide), and hiding one
+  doesn't hide the sentence in its level, or the other way round.
+- Before the answer, the card's menu must not name the missing word.
 
 ## Home level cards
 

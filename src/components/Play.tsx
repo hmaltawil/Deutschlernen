@@ -16,6 +16,8 @@ import { applyUpdateIfReady, ensureLevelSaved } from '../lib/offline';
 import { loadWords } from '../lib/words';
 import { count } from '../lib/text';
 import { favoriteRefs, oftenMissed } from '../lib/lists';
+import { withoutHidden } from '../lib/hidden';
+import { HideMenu } from './HideMenu';
 import { WordBox } from './WordBox';
 
 interface Outcome {
@@ -72,7 +74,7 @@ export function Play({ kind, level, set }: { kind: RoundKind; level?: number; se
       const prog = progressRef.current;
       if (kind === 'fav' || kind === 'missed') {
         // a practice list: its sentences, least recently played first
-        const refs = kind === 'fav' ? favoriteRefs(store.favorites, prog) : oftenMissed(prog.values());
+        const refs = (kind === 'fav' ? favoriteRefs(store.favorites, prog) : oftenMissed(prog.values())).filter((r) => !store.hiddenIds.has(r.id));
         const items = await getItems(refs.slice(0, settings.roundSize));
         if (cancelled) return;
         const c = items.map((item) => ({ item, isNew: !prog.has(item.id), retry: false }));
@@ -86,15 +88,15 @@ export function Play({ kind, level, set }: { kind: RoundKind; level?: number; se
         return;
       }
       // with a level or collection: only its reviews and new sentences
+      const hidden = store.hiddenIds;
       const refs = set ? await setRefs(set) : null;
-      const pool = refs ? setProgress(refs, prog) : level ? [...prog.values()].filter((p) => p.lv === level) : prog.values();
+      const pool = withoutHidden(refs ? setProgress(refs, prog) : prog.values(), hidden).filter((p) => !level || p.lv === level);
       const reviews = pickReviews(pool, now, settings.roundSize, kind);
       const reviewItems = await getItems(reviews);
       const need = kind === 'review' ? 0 : settings.roundSize - reviewItems.length;
-      const played = new Map<number, number>();
-      for (const p of prog.values()) played.set(p.lv, (played.get(p.lv) ?? 0) + 1);
-      const from = level ?? currentLevel(played, manifest.levels, settings.currentLevel);
-      const fresh = need <= 0 ? [] : refs ? await getItems(nextInSet(refs, prog, need)) : await pickNew(prog, need, from, level ?? manifest.levels.length, loadLevel);
+      const from = level ?? currentLevel(store.donePerLevel, manifest.levels, settings.currentLevel);
+      const skip = { has: (id: number) => prog.has(id) || hidden.has(id) };
+      const fresh = need <= 0 ? [] : refs ? await getItems(nextInSet(refs, skip, need)) : await pickNew(skip, need, from, level ?? manifest.levels.length, loadLevel);
       if (cancelled) return;
       if (set) store.startSet(set);
       else store.pinLevels([...new Set(fresh.map((x) => x.lv))], true); // levels you play show on Home
@@ -161,11 +163,13 @@ export function Play({ kind, level, set }: { kind: RoundKind; level?: number; se
     [cards, idx, store],
   );
 
+  // the next card that wasn't hidden meanwhile (-1: none left)
+  const nextIdx = cards.findIndex((c, i) => i > idx && !store.hiddenIds.has(c.item.id));
   const onNext = useCallback(() => {
     stop();
-    if (idx + 1 < cards.length) setIdx(idx + 1);
+    if (nextIdx >= 0) setIdx(nextIdx);
     else setPhase('done');
-  }, [idx, cards.length]);
+  }, [nextIdx]);
 
   if (phase === 'loading') return <div className="spinner" aria-label="Loading" />;
   if (phase === 'error') return <div className="card">Could not load sentences: {err}</div>;
@@ -263,10 +267,12 @@ export function Play({ kind, level, set }: { kind: RoundKind; level?: number; se
         onAnswer={onAnswer}
         onKnown={onKnown}
         onNext={onNext}
-        isLast={idx + 1 >= cards.length}
+        isLast={nextIdx < 0}
         stage={store.progress.get(card.item.id)?.stage ?? 0}
         fav={store.favoriteIds.has(card.item.id)}
         onFav={() => store.toggleFavorite(card.item.id, card.item.lv)}
+        hidden={store.hiddenIds.has(card.item.id)}
+        onHide={store.setHidden}
       />
     </div>
   );
@@ -340,9 +346,12 @@ interface CardProps {
   /** this sentence is a favourite */
   fav: boolean;
   onFav(): void;
+  /** this sentence is hidden (just now, from this card) */
+  hidden: boolean;
+  onHide(items: Item[], on: boolean, word?: string): void;
 }
 
-function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onNext, fav, onFav }: CardProps) {
+function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onNext, fav, onFav, hidden, onHide }: CardProps) {
   const { item } = card;
   const [startStage] = useState(stage);
   const [given, setGiven] = useState('');
@@ -429,6 +438,15 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
     setLooping(false);
   };
 
+  // hide this sentence (or all with its missing word); Undo brings back exactly what was hidden
+  const [hid, setHid] = useState<{ items: Item[]; word?: string }>({ items: [item] });
+  const hide = (items: Item[], word?: string) => {
+    stopLoop();
+    setHid({ items, word });
+    onHide(items, true, word);
+  };
+  const toggleHidden = () => (hidden ? onHide(hid.items, false, hid.word) : hide([item]));
+
   useEffect(() => {
     if (mode === 'listen' || dictation) speak();
     else setSource(plannedSource(item));
@@ -439,7 +457,7 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
 
   const submit = useCallback(
     async (value: string, fromChoice: boolean, giveUp = false) => {
-      if (verdict) return;
+      if (verdict || hidden) return;
       const d = dictation ? checkDictation(value, item.de, { strict }) : null;
       const v: Verdict = d ? d.verdict : fromChoice ? (value === item.a ? 'correct' : 'wrong') : checkAnswer(value, item.a, { strict });
       if (v === 'close' && !giveUp && settings.secondTry && !secondChance) {
@@ -460,16 +478,16 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
       answerSaved.current = res.saved.catch(() => {});
       res.saved.catch(() => setSaveError(true));
     },
-    [verdict, item.a, item.de, mode, dictation, revealedEarly, hint, onAnswer, settings.autoplay, settings.secondTry, speak, strict, secondChance],
+    [verdict, hidden, item.a, item.de, mode, dictation, revealedEarly, hint, onAnswer, settings.autoplay, settings.secondTry, speak, strict, secondChance],
   );
 
   useEffect(() => {
-    if (answered) nextRef.current?.focus({ preventScroll: true });
-  }, [answered]);
+    if (answered || hidden) nextRef.current?.focus({ preventScroll: true });
+  }, [answered, hidden]);
 
   // keyboard: 1–4 choose, Enter next, R replay
-  const keyState = useRef({ answered, opts, submit, onNext, speak, mode, toggleKnown, outcome, canHear, onFav });
-  keyState.current = { answered, opts, submit, onNext, speak, mode, toggleKnown, outcome, canHear, onFav };
+  const keyState = useRef({ answered, hidden, opts, submit, onNext, speak, mode, toggleKnown, toggleHidden, outcome, canHear, onFav });
+  keyState.current = { answered, hidden, opts, submit, onNext, speak, mode, toggleKnown, toggleHidden, outcome, canHear, onFav };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const s = keyState.current;
@@ -479,7 +497,7 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
       if (!s.answered && s.mode === 'mc' && /^[1-4]$/.test(e.key)) {
         e.preventDefault();
         s.submit(s.opts[Number(e.key) - 1], true);
-      } else if (s.answered && e.key === 'Enter' && tag !== 'BUTTON' && tag !== 'A') {
+      } else if ((s.answered || s.hidden) && e.key === 'Enter' && tag !== 'BUTTON' && tag !== 'A') {
         if (performance.now() - answeredAt.current < 350) return;
         e.preventDefault();
         s.onNext();
@@ -492,6 +510,9 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
       } else if (!inField && (e.key === 'f' || e.key === 'F')) {
         e.preventDefault();
         s.onFav();
+      } else if (!inField && (e.key === 'h' || e.key === 'H')) {
+        e.preventDefault();
+        s.toggleHidden();
       }
     };
     window.addEventListener('keydown', onKey);
@@ -537,6 +558,7 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
         value={given}
         onChange={(e) => setGiven(e.target.value)}
         aria-label="Missing word"
+        disabled={hidden}
         autoComplete="off"
         autoCorrect="off"
         autoCapitalize="off"
@@ -602,8 +624,20 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
         >
           <IconStar filled={fav} />
         </button>
+        {!hidden && <HideMenu item={item} secret={!answered} onHide={hide} />}
         </div>
       </div>
+
+      {hidden && (
+        <div className="hidden-note" role="status">
+          <span className="small">
+            {hid.items.length > 1 ? `Hidden: all ${hid.items.length} sentences with this missing word.` : 'Hidden. This sentence won’t come back.'}
+          </span>
+          <button type="button" className="btn ghost" onClick={toggleHidden}>
+            Undo
+          </button>
+        </div>
+      )}
 
       <div className="sentence" lang="de">
         {dictation ? (
@@ -628,7 +662,7 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
         </div>
       )}
 
-      {(mode === 'listen' || dictation) && !answered && (
+      {(mode === 'listen' || dictation) && !answered && !hidden && (
         <div className="row" style={{ marginTop: 14 }}>
           {blocked ? (
             <button type="button" className="btn primary" onClick={speak}>
@@ -663,9 +697,9 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
       {mode === 'mc' && (
         <div className={`choices ${Math.max(...opts.map((o) => o.length)) >= 11 ? 'long' : ''}`} role="group" aria-label="Choices">
           {opts.map((o, i) => {
-            const cls = !answered ? '' : o === item.a ? 'ok' : o === chosen ? 'bad' : 'dim';
+            const cls = !answered ? (hidden ? 'dim' : '') : o === item.a ? 'ok' : o === chosen ? 'bad' : 'dim';
             return (
-              <button key={o} type="button" className={`choice ${cls}`} disabled={answered} onClick={() => submit(o, true)} lang="de">
+              <button key={o} type="button" className={`choice ${cls}`} disabled={answered || hidden} onClick={() => submit(o, true)} lang="de">
                 <span className="kbd">{i + 1}</span>
                 <span className="choice-word">{o}</span>
               </button>
@@ -674,7 +708,7 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
         </div>
       )}
 
-      {(typing || dictation) && !answered && (
+      {(typing || dictation) && !answered && !hidden && (
         <div className="stack" style={{ marginTop: 18, gap: 12 }}>
           {dictation && (
             <textarea
@@ -830,7 +864,7 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
         </div>
       )}
 
-      {answered && (
+      {(answered || hidden) && (
         <div className="next-bar">
           <button type="button" ref={nextRef} className="btn primary big" onClick={onNext}>
             {isLast ? 'Finish' : 'Next'} <span className="kbd" style={{ color: 'inherit', borderColor: 'currentColor' }}>Enter</span>

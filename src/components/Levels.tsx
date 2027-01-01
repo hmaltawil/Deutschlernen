@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { levelSummary, loadLevel, type Item } from '../lib/deck';
-import { currentLevel } from '../lib/session';
 import { useStore } from '../store';
-import { IconArrowLeft, IconCheck, IconPlay, IconReset } from './Icons';
+import { IconArrowLeft, IconCheck, IconPlay, IconReset, IconSearch } from './Icons';
 import { confirmResetLevel } from './LevelCard';
 import { SentenceRow } from './SentenceRow';
 import { PracticeTabs } from './Sets';
@@ -11,9 +10,8 @@ import { statOf } from '../lib/levels';
 import { count } from '../lib/text';
 
 export function Levels() {
-  const { manifest, playedPerLevel, masteredPerLevel, settings } = useStore();
+  const { manifest, playedPerLevel, masteredPerLevel, currentLevel: mine } = useStore();
   if (!manifest) return null;
-  const mine = currentLevel(playedPerLevel, manifest.levels, settings.currentLevel);
   return (
     <div className="stack" style={{ gap: 16 }}>
       <PracticeTabs current="levels" />
@@ -25,6 +23,9 @@ export function Levels() {
           words, and longer sentences with more complex grammar.
         </p>
       </div>
+      <a className="search-link" href="#/search">
+        <IconSearch size={18} /> Search all sentences
+      </a>
       <section className="card" style={{ padding: '6px 16px' }}>
         {manifest.levels.map((l) => {
           const played = playedPerLevel.get(l.n) ?? 0;
@@ -60,10 +61,10 @@ export function Levels() {
   );
 }
 
-type Filter = 'all' | 'played' | 'unplayed' | 'known' | 'favourites';
+type Filter = 'all' | 'played' | 'unplayed' | 'known' | 'favourites' | 'hidden';
 
 export function LevelDetail({ n }: { n: number }) {
-  const { manifest, progress, playedPerLevel, levelStats, homeLevels, pinLevels, resetLevel, favoriteIds } = useStore();
+  const { manifest, progress, playedPerLevel, levelStats, homeLevels, pinLevels, resetLevel, favoriteIds, hiddenIds } = useStore();
   const sync = useSync();
   const syncing = sync.state !== 'off' && sync.state !== 'unavailable';
   const [msg, setMsg] = useState('');
@@ -85,9 +86,11 @@ export function LevelDetail({ n }: { n: number }) {
             ? !!progress.get(it.id)?.known
             : filter === 'favourites'
               ? favoriteIds.has(it.id)
-              : !progress.has(it.id),
+              : filter === 'hidden'
+                ? hiddenIds.has(it.id)
+                : !progress.has(it.id) && !hiddenIds.has(it.id),
     );
-  }, [items, filter, progress, favoriteIds]);
+  }, [items, filter, progress, favoriteIds, hiddenIds]);
   const info = manifest?.levels.find((l) => l.n === n);
   if (!info) return <div className="card">No such level.</div>;
   const played = playedPerLevel.get(n) ?? 0;
@@ -136,7 +139,7 @@ export function LevelDetail({ n }: { n: number }) {
         </p>
       )}
       <div className="seg" role="group" aria-label="Filter sentences">
-        {(['all', 'played', 'unplayed', 'known', 'favourites'] as Filter[]).map((f) => (
+        {(['all', 'played', 'unplayed', 'known', 'favourites', 'hidden'] as Filter[]).map((f) => (
           <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)} aria-label={f === 'favourites' ? 'Favourites' : undefined}>
             {f === 'favourites' ? '★' : f[0].toUpperCase() + f.slice(1)}
           </button>

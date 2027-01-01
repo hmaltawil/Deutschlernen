@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { levelIndex, loadManifest, type Item, type Manifest } from './lib/deck';
-import { getKv, loadAll, migrateProgress, resetLevel as resetLevelDb, saveAnswer, saveFavorite, saveProgress, saveSettings, setKv } from './lib/db';
+import { levelIndex, loadAllGrammar, loadDeck, loadManifest, type Item, type Manifest } from './lib/deck';
+import { getKv, loadAll, migrateProgress, resetLevel as resetLevelDb, saveAnswer, saveFavorite, saveHidden, saveProgress, saveSettings, setKv } from './lib/db';
 import { defaultPinned, homeLevels as homeLevelsOf, levelStats as levelStatsOf, withPinned, type LevelStat } from './lib/levels';
 import { currentLevel as currentLevelOf } from './lib/session';
 import { dayKey, emptyDay, withGoalChange, type DayStat } from './lib/scoring';
@@ -10,6 +10,7 @@ import { piper } from './lib/audio';
 import { allChunkIds, mergeFavorites, newer, progressChunk, sumDays, type Favorites } from './lib/sync/core';
 import { isGrammarLevel, progressLevels, withRecent } from './lib/collections';
 import { favoriteIds as favoriteIdsOf, isOftenMissed } from './lib/lists';
+import { donePerLevel as doneOf, hiddenIds as hiddenIdsOf, hideEntries, type Hidden } from './lib/hidden';
 import { initSync, markDirty, onSyncApplied } from './lib/sync/engine';
 import { afterFirstScreen, mark } from './lib/startup';
 
@@ -52,6 +53,13 @@ interface Store {
   favorites: Favorites;
   favoriteIds: Set<number>;
   toggleFavorite(id: number, lv: number): void;
+  /** hidden sentences: never played or reviewed until shown again */
+  hidden: Hidden;
+  hiddenIds: Set<number>;
+  /** Hide sentences or show them again; `word` when it's every sentence with that missing word. */
+  setHidden(items: Item[], on: boolean, word?: string): void;
+  /** per level: sentences played, or hidden before they were played */
+  donePerLevel: Map<number, number>;
   /** how many sentences are in "Often missed" */
   missedCount: number;
   /**
@@ -93,6 +101,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [favorites, setFavorites] = useState<Favorites>({});
   const favoritesRef = useRef(favorites);
   favoritesRef.current = favorites;
+  const [hidden, setHiddenState] = useState<Hidden>({});
+  const hiddenRef = useRef(hidden);
+  hiddenRef.current = hidden;
   const [now, setNow] = useState(() => Date.now());
   const progressRef = useRef(progress);
   progressRef.current = progress;
@@ -113,8 +124,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       // deck updated since last time: re-file progress under the new levels (one time)
       const seen = (await getKv<number>('deckVersion')) ?? 1;
       if (seen !== m.version) {
-        if (data.progress.length) {
-          await migrateProgress(await levelIndex());
+        if (data.progress.length || Object.keys(data.favorites).length || Object.keys(data.hidden).length) {
+          await migrateProgress(await levelIndex(), [...(await loadDeck()), ...(await loadAllGrammar())]);
           data = await loadAll();
           markDirty(allChunkIds(progressLevels(m.levels), m.version));
         }
@@ -128,6 +139,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setOtherDays(data.otherDays);
       setSettings(data.settings);
       setFavorites(data.favorites);
+      setHiddenState(data.hidden);
       setReady(true);
       // not needed for the first screen: check the voice once it is up
       afterFirstScreen(() => piper.check(data.settings.voice).then(() => mark('voice')));
@@ -171,6 +183,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           const f = mergeFavorites(favoritesRef.current, r.favorites);
           favoritesRef.current = f;
           setFavorites(f);
+        }
+        if (r.hidden) {
+          const h = mergeFavorites(hiddenRef.current, r.hidden);
+          hiddenRef.current = h;
+          setHiddenState(h);
         }
         if (r.settings) {
           const next = { ...DEFAULT_SETTINGS, ...r.settings.value, ...deviceSettings(settingsRef.current) };
@@ -267,6 +284,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
   const favoriteIds = useMemo(() => favoriteIdsOf(favorites), [favorites]);
 
+  const setHidden = useCallback((items: Item[], on: boolean, word?: string) => {
+    const entries = hideEntries(items, on, Date.now(), word);
+    const h = { ...hiddenRef.current, ...entries };
+    hiddenRef.current = h;
+    setHiddenState(h);
+    saveHidden(entries).then(() => markDirty(['hidden']), () => {});
+  }, []);
+  const hiddenIds = useMemo(() => hiddenIdsOf(hidden), [hidden]);
+
   const days = useMemo(() => {
     const all = sumDays([[...ownDays.values()], ...Object.values(otherDays)]);
     return new Map(all.map((d) => [d.date, d]));
@@ -280,8 +306,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const playedPerLevel = new Map<number, number>();
     const masteredPerLevel = new Map<number, number>();
     for (const p of progress.values()) {
-      if (isDue(p, now)) dueCount++;
-      if (isOftenMissed(p)) missedCount++;
+      const shown = !hiddenIds.has(p.id);
+      if (shown && isDue(p, now)) dueCount++;
+      if (shown && isOftenMissed(p)) missedCount++;
       if (!isGrammarLevel(p.lv)) {
         playedCount++;
         if (isMastered(p)) masteredCount++;
@@ -289,11 +316,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       playedPerLevel.set(p.lv, (playedPerLevel.get(p.lv) ?? 0) + 1);
       if (isMastered(p)) masteredPerLevel.set(p.lv, (masteredPerLevel.get(p.lv) ?? 0) + 1);
     }
-    return { dueCount, missedCount, playedCount, masteredCount, playedPerLevel, masteredPerLevel, levelStats: levelStatsOf(progress.values(), now) };
-  }, [progress, now]);
+    return {
+      dueCount,
+      missedCount,
+      playedCount,
+      masteredCount,
+      playedPerLevel,
+      masteredPerLevel,
+      donePerLevel: doneOf(playedPerLevel, hidden, progress),
+      levelStats: levelStatsOf(progress.values(), now, hiddenIds),
+    };
+  }, [progress, now, hidden, hiddenIds]);
 
   const levelCount = manifest?.levels.length ?? 0;
-  const current = manifest ? currentLevelOf(derived.playedPerLevel, manifest.levels, settings.currentLevel) : 1;
+  const current = manifest ? currentLevelOf(derived.donePerLevel, manifest.levels, settings.currentLevel) : 1;
   const homeLevels = useMemo(
     () => homeLevelsOf(settings.pinnedLevels, derived.levelStats, current, levelCount),
     [settings.pinnedLevels, derived.levelStats, current, levelCount],
@@ -339,6 +375,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     favorites,
     favoriteIds,
     toggleFavorite,
+    hidden,
+    hiddenIds,
+    setHidden,
     reload,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

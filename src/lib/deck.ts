@@ -106,16 +106,18 @@ function loadDeckLevel(n: number): Promise<RawItem[]> {
       });
 }
 
+/** Every sentence of the deck, in level order (loads all level files). No grammar exercises. */
+export async function loadDeck(): Promise<Item[]> {
+  const m = await loadManifest();
+  return (await Promise.all(m.levels.map((l) => loadLevel(l.n)))).flat();
+}
+
+/** Every grammar exercise (loads all grammar files). */
+export const loadAllGrammar = async (): Promise<Item[]> => (await Promise.all(GRAMMAR_LEVELS.map(loadLevel))).flat();
+
 /** Which level every sentence of the current deck is in, and every grammar exercise's topic (loads all files). */
 export async function levelIndex(): Promise<Map<number, number>> {
-  const m = await loadManifest();
-  const levels = [...m.levels.map((l) => l.n), ...GRAMMAR_LEVELS];
-  const all = await Promise.all(levels.map(loadLevel));
-  const out = new Map<number, number>();
-  levels.forEach((n, i) => {
-    for (const it of all[i]) out.set(it.id, n);
-  });
-  return out;
+  return new Map([...(await loadDeck()), ...(await loadAllGrammar())].map((it) => [it.id, it.lv]));
 }
 
 /** Load the given items (grouped by level) and return them in the requested order. */
