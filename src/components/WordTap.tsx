@@ -85,8 +85,10 @@ export function WordPopover({ tapped, card, onClose }: { tapped: Tapped; card: R
   useLayoutEffect(() => {
     if (!box.current || !card.current) return;
     const frame = card.current.getBoundingClientRect();
-    const rects = el.getClientRects();
-    const line = rects[rects.length - 1] ?? el.getBoundingClientRect();
+    // for an answer choice: clear of all four, so they can be tapped one after another
+    const anchor = el.closest('.choices') ?? el;
+    const rects = anchor.getClientRects();
+    const line = rects[rects.length - 1] ?? anchor.getBoundingClientRect();
     const h = box.current.offsetHeight;
     const below = line.bottom + 8;
     const fits = below + h < window.innerHeight - 84 || rects[0].top - 8 - h < 60;

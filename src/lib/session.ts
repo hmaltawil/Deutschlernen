@@ -19,6 +19,28 @@ export function pickReviews(progress: Iterable<Progress>, now: number, size: num
   return dueList(progress, now).slice(0, size);
 }
 
+/** Most reviews in a Play round: half of it, a number, or 0 = no limit. */
+export type RoundReviews = 'half' | number;
+
+/** Sentences reviewed today: answered today, first played on an earlier day. */
+export function reviewedToday(progress: Iterable<Progress>, now: number): number {
+  const start = new Date(now).setHours(0, 0, 0, 0);
+  let n = 0;
+  for (const p of progress) if (p.last >= start && p.first < start) n++;
+  return n;
+}
+
+/**
+ * How many reviews a Play round may hold: `round` is what it starts with, `fill` the most it may take
+ * when there aren't enough new sentences left. Both respect the daily maximum (0 = none).
+ * Review rounds have no limit: there you asked for reviews.
+ */
+export function reviewLimits(size: number, perRound: RoundReviews, perDay: number, doneToday: number): { round: number; fill: number } {
+  const fill = perDay > 0 ? Math.min(size, Math.max(0, perDay - doneToday)) : size;
+  const cap = perRound === 'half' ? Math.ceil(size / 2) : perRound > 0 ? perRound : size;
+  return { round: Math.min(cap, fill), fill };
+}
+
 /**
  * Pick `count` unplayed items, walking levels upward from `fromLevel`.
  * `load` returns the items of a level (in deck order).

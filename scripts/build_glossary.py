@@ -365,7 +365,6 @@ def main() -> None:
         import random
         random.seed(2)
         print(f"{len(splits)} compounds split, e.g.:", *random.sample(splits, min(60, len(splits))), sep="\n  ")
-        print("ALL", " ".join(x.split(" = ")[1].split(" (")[0] + "+" + x.split(" + ")[-1].split(" (")[0] for x in splits))
         print(f"without an entry ({sum(rest.values()):,} places):", ", ".join(f"{t} {c}" for t, c in rest.most_common(1500)))
 
 

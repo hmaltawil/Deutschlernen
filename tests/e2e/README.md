@@ -24,6 +24,9 @@ and prints `PASS`/`FAIL` lines; it exits non-zero on failure. Screenshots go to
 | `update.cjs` | A new version (simulated by changing `dist/sw.js`) never reloads the page during a round; it loads when you leave the round or tap "Next round", and right away on Home. Local preview only |
 | `home-levels.cjs` | Level cards on Home: levels you play appear (in level order) with today's numbers; Play / Review only that level; Remove from Home / Show on Home; Reset level (progress gone, other levels and points kept) |
 | `practice.cjs` | Word info after answering (and switching it off), favourites (F key, list page, favourites round), Often missed, loop audio and Stop, Dictate mode |
+| `schedule.cjs` | Extra practice in lists leaves the review schedule alone, known favourites stay known, the limit on reviews in Play, answers in two open tabs both count, "I know this" is reachable on an iPhone-sized screen, text size, high contrast and sound effects |
+| `search-hide.cjs` | Sentence search (base forms, umlauts, English, address kept); hiding a sentence or a whole missing word, before and after answering; Undo, Hidden list and Show again; hidden sentences left out of reviews |
+| `words-explain.cjs` | Tap a word: its meaning, separable verbs, nothing given away before answering, answer choices after answering, the box stays on screen; Explain (button, E key) on Level 10 only, and every Level 10 sentence has an explanation (phone dark, small phone, computer) |
 | `known.cjs` | "I know this" (button, K key, undo, no re-ask, Known filter, Review again) and "your level" on Home |
 | `migrate.cjs` | Progress from an older deck is re-filed under the new levels once |
 | `recordings.cjs` | Recording bundles: auto-save of the played level, offline playback, Save all / Stop / Remove, cleanup of outdated bundles and of the old per-recording cache |

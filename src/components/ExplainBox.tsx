@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Item } from '../lib/deck';
 import { EXPLAINED, loadExplanations, pieces, type Explanation } from '../lib/explain';
 
@@ -27,6 +27,7 @@ function Rich({ text }: { text: string }) {
 export function ExplainBox({ item }: { item: Item }) {
   const [state, setState] = useState<'closed' | 'loading' | 'open' | 'none' | 'error'>('closed');
   const [ex, setEx] = useState<Explanation | null>(null);
+  const box = useRef<HTMLDivElement>(null);
   const toggle = useCallback(() => {
     if (state === 'loading') return;
     if (state === 'open' || state === 'none') return setState('closed');
@@ -53,6 +54,11 @@ export function ExplainBox({ item }: { item: Item }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [toggle]);
 
+  // bring the text out from behind the Next button (styles.css: scroll-margin-bottom)
+  useEffect(() => {
+    if (state === 'open') box.current?.scrollIntoView({ block: 'nearest' });
+  }, [state]);
+
   if (!EXPLAINED.has(item.lv)) return null;
   const open = state === 'open' || state === 'none';
   return (
@@ -67,7 +73,7 @@ export function ExplainBox({ item }: { item: Item }) {
       )}
       {state === 'none' && <div className="small muted">There is no explanation for this sentence yet.</div>}
       {state === 'open' && ex && (
-        <div className="explain-box">
+        <div className="explain-box" ref={box}>
           <p>
             <Rich text={ex.why} />
           </p>

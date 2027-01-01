@@ -30,6 +30,7 @@ npm run e2e                             # browser suites, see tests/e2e/README.m
 python3 scripts/build_deck.py --report  # rebuild the sentence deck (downloads Tatoeba to data/raw/)
 python3 scripts/fetch_audio.py          # download recordings to data/audio/ and rebuild the bundles
 python3 scripts/build_words.py --report # word info from Wiktionary → public/deck/words/ (downloads 1.1 GB to data/raw/)
+python3 scripts/build_glossary.py --report # tap-a-word meanings → public/deck/glossary.json (no download; after build_words, build_deck or new choices)
 ```
 
 ## Deploying
@@ -54,19 +55,25 @@ python3 scripts/build_words.py --report # word info from Wiktionary → public/d
 scripts/build_deck.py        deck builder (stdlib Python): Tatoeba → public/deck/{manifest,level-NN}.json
 scripts/fetch_audio.py       recordings → data/audio/*.mp3 (local) → public/audio/level-NN-<hash>.pack
 scripts/build_words.py       Wiktionary (kaikki.org extract) → public/deck/words/level-NN.json (word info)
+scripts/build_glossary.py    word files + scripts/glossary_extra.tsv → public/deck/glossary.json (meaning of any word)
 scripts/copy-tts-assets.mjs  ONNX Runtime + Piper phonemizer WASM → public/tts/<TTS_VERSION>/
 scripts/tts-version.mjs      TTS_VERSION = ort<ver>-piper<ver> (also injected as __TTS_VERSION__)
 public/deck/                 generated deck (committed)        public/audio/  generated bundles (committed)
 src/store.tsx                React context: progress, days, settings; recordAnswer / setKnown; migrations
 src/lib/db.ts                IndexedDB ('luecke' v1: progress, days, kv) — every call goes through withDb()
-src/lib/srs.ts               stages 0–4, intervals 1/7/30/120 days, "known" sentences (keep their stage)
-src/lib/session.ts           rounds (due reviews first, then new), currentLevel(), choices (seededRandom), requeue
+src/lib/srs.ts               stages 0–4, intervals 1/7/30/120 days, due by the day, "known" sentences (keep their stage)
+src/lib/session.ts           rounds (due reviews first, then new), review limits, currentLevel(), choices (seededRandom), requeue
 src/lib/scoring.ts           points, day stats, streaks, goal history (goalOn)
 src/lib/levels.ts            per-level numbers for the Home level cards, which levels show on Home
 src/lib/lists.ts             Favourites and Often missed (wrong ≥ 2 and under 75%)
+src/lib/tabs.ts              keeps several open tabs in step (BroadcastChannel)
+src/lib/hidden.ts            hidden sentences and words (never played or reviewed)
+src/lib/search.ts            sentence search (pure: index + ranking)
 src/lib/words.ts             word info: loading per level, lines of the word box
+src/lib/glossary.ts          tap a word: lookUp() (sentence starts, separable verbs, no giveaway of the gap)
+src/lib/explain.ts           explanations: EXPLAINED levels, loading, *German* / **ending** markup
 src/lib/answer.ts            typed-answer checking (case-insensitive, ae/oe/ue/ss unless strict), onTrack(), checkDictation()
-src/lib/audio/               index.ts (source chain, unlock), recordings.ts (bundles), piper.ts, webspeech.ts
+src/lib/audio/               index.ts (source chain, unlock), recordings.ts (bundles), piper.ts, webspeech.ts, sfx.ts (sound effects)
 src/workers/                 piper.worker.ts (neural voice), recordings.worker.ts (writes bundles to OPFS)
 src/lib/offline.ts           service-worker registration, saving bundles, cleanup of old caches
 src/lib/sync/                code.ts (sync codes), core.ts (pure merge), firestore.ts, engine.ts, config.ts
@@ -137,7 +144,7 @@ sentences with one recording; the per-recording endpoint is rate-limited (~1 req
 ## Offline
 
 `vite-plugin-pwa` (generateSW, `autoUpdate`, `clientsClaim` + `skipWaiting` so the very first visit is
-controlled). Precache = app shell + all deck JSON incl. word info (~10 MB, ~80 entries). Runtime cache `tts-runtime` for the voice
+controlled). Precache = app shell + all deck JSON incl. word info, glossary and explanations (~12 MB; files over 4 MB are left out, see `maximumFileSizeToCacheInBytes`). Runtime cache `tts-runtime` for the voice
 runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache Storage** (see pitfalls).
 
 ## Sync (optional, Firebase)
@@ -149,12 +156,15 @@ runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache S
   `#/sync?code=…`); the server only sees `SHA-256("luecke-sync-v1:" + code)` → `sync/<id>/chunks/<chunk>`.
   Rules allow read + create/update with size/shape checks; no listing across codes, no deletes.
 - Chunks: `meta` (versions, resetAt, levelResets), `v2p1…v2p30` (progress per level), `days` (per device),
-  `settings`, `favs` (favourites).
+  `settings`, `favs` (favourites), `hidden` (hidden sentences).
   One Firestore Lite transaction per sync; only changed chunks are read/written.
 - Merge (`src/lib/sync/core.ts`, pure + unit-tested): per sentence the latest answer wins; each device
-  owns its own day stats (totals are sums); newer settings win; "Reset progress" stores `resetAt` and
+  owns its own day stats (totals are sums); settings merge one by one, the latest change of each
+  wins (`mergeSettings`; change times in kv `settingsTimes` and in the chunk's `times`, `'*'` = all others; a
+  chunk without `times` comes from an older app version and counts as one block); "Reset progress" stores `resetAt` and
   clears every device. "Known" is an optional 8th column in progress rows.
-- **Device-only settings** (`DEVICE_SETTINGS` in `src/lib/settings.ts`: voice, theme, autoSaveRecordings, umlautButtons)
+- **Device-only settings** (`DEVICE_SETTINGS` in `src/lib/settings.ts`: voice, theme, highContrast, textSize, sounds, autoSaveRecordings,
+  umlautButtons)
   are never taken from another device (a synced voice used to leave the other device on the robotic
   browser voice). They are still uploaded, so devices on an older version keep theirs. Changing only
   those doesn't bump `settingsUpdated`.
@@ -171,6 +181,19 @@ runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache S
 - Triggers: start, ~15 s after changes, end of round, online/visibility changes, every 3 min while open.
 - Normal use is ~1% of the free daily quotas; the sync e2e suite writes ~150 docs per run.
 
+## Review schedule and limits
+
+- **Due by the day:** `isDue` is true from midnight of the review day, so practising earlier in the day than
+  last time never misses reviews. `review()` adds calendar days (safe when the clocks change).
+- **Extra practice** (a sentence answered before its review day, e.g. in Favourites) counts right/wrong and
+  earns points, but a right answer leaves stage and due date alone. A wrong answer still resets it to 0%.
+- **Known** sentences stay known whatever you answer; only "Review again" / "Undo known" changes that.
+- **Limits** (`reviewLimits`, only for `kind=mixed`): `reviewsPerRound` (default `'half'`, 0 = none) and
+  `reviewsPerDay` (default 0 = none). Review rounds ignore both. When no new sentences are left, reviews fill
+  the round up to the daily limit.
+- **Several tabs:** `saveAnswer` adds the answer's stats to the stored day inside one transaction (never writes a
+  tab's own total), `saveSettings` writes only the changed keys, and `tabs.ts` tells the other tabs.
+
 ## Practice lists, loop audio, dictation
 
 - **Favourites**: star on the card (F key) or in sentence lists. Stored in kv `favorites` = `{id: [on, changed, level]}`
@@ -182,6 +205,43 @@ runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache S
   or tap Stop (a generation counter stops stale loops).
 - **Dictate** mode (`dictation`, 12 pts): the whole sentence is hidden and played; you type all of it;
   `checkDictation` aligns words (LCS) and marks missed/extra ones; one word off by a letter = "close".
+
+## Look and sounds
+
+- Text size sets the root font size (`data-text` on `<html>`): keep font sizes in `styles.css` in `rem`.
+- High contrast (`data-contrast="high"`) overrides the colour variables for light and dark.
+- Sound effects are Web Audio tones, so they don't touch the sentence player; the sentence waits `SFX_MS`.
+- On phones the sticky bar under an answer holds "I know this" and Next (nothing else may hide behind it).
+
+## Search and hidden sentences
+
+- **Search** (`#/search?q=…&in=de|en`, from Levels and Home): loads all level files + word info on first use and
+  keeps the index in memory. Order: missing word, its base form (*gehen* finds *ging*), whole word, start of a
+  word, inside a word. Umlaut dots/ß may be left out; a typed umlaut must match.
+- **Hide** ("⋮" on a card or in sentence lists, H key on a card): one sentence, or every sentence with the same
+  missing word. kv `hidden` = `{id: [on, changed, level], "w:<word>": [on, changed, 0]}`, synced as chunk `hidden`
+  with the same merge as favourites; in backups. The word entry only matters on a deck update (`migrateHidden`
+  hides the word's new sentences).
+- Hiding never touches progress, so "Show again" (`#/list/hidden`, or any list row) restores the schedule.
+  Anything that picks or counts sentences to play must leave out `store.hiddenIds`; `donePerLevel` = played +
+  hidden-unplayed decides when a level is finished.
+- Before the answer, the card's menu must not name the missing word.
+
+## Tap a word, explanations
+
+- **Tap a word** (`WordTap.tsx`, `glossary.ts`): every word of the sentence opens a small box with its meaning; answer
+  choices can be tapped after answering (so they are *not* `disabled` then: tests wait for
+  `.choice:not(.ok, .bad, .dim)`). `glossary.json` = `{e: [word info], f: {form: [[entry, form description?]]}}`, 2.2 MB,
+  loaded on the first tap. Built from the word files, so no download; small words and gaps are in
+  `scripts/glossary_extra.tsv` (edit by hand). ~98.5% of the words in sentences have an entry. Before answering, a tapped
+  particle must not reveal the missing verb (`hidden` in `LookupContext`).
+- Words are `<span role="button">`, not `<button>`: buttons can't break across lines and long compounds must.
+- **Explanations** (`ExplainBox.tsx`, `explain.ts`): trial for Level 10 only (`EXPLAINED`). `public/deck/explain/level-NN.json`
+  = `{sentence id: {why, parts?, extra?}}`, loaded on the first tap of Explain (E key). Markup: `*German*`, `**key ending**`.
+  Written by Claude, and the box says so.
+- Rules for the texts: plain English; why this word and form fit; explain the German, not the loose translation;
+  `why` ≤ 45 words, `extra` ≤ 30, short for simple sentences; `parts` only when the word's make-up is clear and correct;
+  leave out what the word box already shows. If a sentence or its translation changes, check its explanation too.
 
 ## Home level cards
 
@@ -228,24 +288,7 @@ runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache S
 
 ## Ideas discussed, not built yet
 
-**Per-sentence explanations** (button after answering). Agreed format, stored per level
-(e.g. `public/deck/explain/level-NN.json`, loaded only when the button is first tapped, never at startup):
-
-```json
-{ "id": 9922313,
-  "word": { "form": "Meeresspiegels", "lemma": "Meeresspiegel", "pos": "noun", "article": "der",
-            "plural": "Meeresspiegel", "meaning": "sea level" },
-  "why": "*Anstieg des …* means \"rise of the …\", which German says with the genitive …",
-  "parts": "*Meer* (sea) + *Spiegel* (mirror, level)",
-  "extra": "*den Behörden* is dative plural: *etwas ist jemandem verboten* = …" }
-```
-
-Rules: plain English, grammar terms explained, explain the German (not the loose English translation),
-`why` ≤ 45 words, `extra` ≤ 30 words, ~90 words max, short for simple sentences, *italics* for German and
-**bold** for the key ending only, leave optional fields out when unsure. Size ≈ 20 MB raw / ~6 MB
-compressed for all sentences. Plan: pilot on level 1 (≈1,090 sentences) and compare two models before
-doing all levels. Generating everything in a Claude session ≈ 5M output tokens (≈ 10× all code written for
-this project); via the Batch API (list prices Oct 2026) roughly Haiku 5.5 ≈ $4–7, Sonnet 5.5 ≈ $75,
-Opus 5.5 ≈ $150. An API key would be stored by the owner in the cloud environment's settings
-(Network secrets) as `ANTHROPIC_API_KEY`, never pasted into chat. Dictionary facts (lemma, gender, POS)
-could come from Wiktionary data instead of the model.
+**Explanations for the other 29 levels.** Level 10 is the trial (see "Tap a word, explanations"); the owner decides
+after using it. Writing one level is ~55k output tokens, so all levels in a Claude session ≈ 1.6M; the Batch API
+is an alternative (an API key would be stored by the owner in the cloud environment's settings as
+`ANTHROPIC_API_KEY`, never pasted into chat).

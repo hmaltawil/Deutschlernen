@@ -1,14 +1,16 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { levelIndex, loadManifest, type Item, type Manifest } from './lib/deck';
-import { getKv, loadAll, migrateProgress, resetLevel as resetLevelDb, saveAnswer, saveFavorite, saveProgress, saveSettings, setKv } from './lib/db';
+import { levelIndex, loadDeck, loadManifest, type Item, type Manifest } from './lib/deck';
+import { getKv, loadAll, migrateProgress, resetLevel as resetLevelDb, saveAnswer, saveFavorite, saveHidden, saveProgress, saveSettings, setKv } from './lib/db';
 import { defaultPinned, homeLevels as homeLevelsOf, levelStats as levelStatsOf, withPinned, type LevelStat } from './lib/levels';
 import { currentLevel as currentLevelOf } from './lib/session';
-import { dayKey, emptyDay, withGoalChange, type DayStat } from './lib/scoring';
+import { dayKey, withGoalChange, type DayStat } from './lib/scoring';
 import { isDue, isMastered, markKnown, newProgress, review, unmarkKnown, type Progress } from './lib/srs';
-import { DEFAULT_SETTINGS, deviceSettings, onlyDeviceSettings, type Settings } from './lib/settings';
+import { DEFAULT_SETTINGS, onlyDeviceSettings, type Settings } from './lib/settings';
 import { piper } from './lib/audio';
 import { allChunkIds, mergeFavorites, newer, progressChunk, sumDays, type Favorites } from './lib/sync/core';
 import { favoriteIds as favoriteIdsOf, isOftenMissed } from './lib/lists';
+import { onTabMessage } from './lib/tabs';
+import { donePerLevel as doneOf, hiddenIds as hiddenIdsOf, hideEntries, type Hidden } from './lib/hidden';
 import { initSync, markDirty, onSyncApplied } from './lib/sync/engine';
 import { afterFirstScreen, mark } from './lib/startup';
 
@@ -46,6 +48,13 @@ interface Store {
   favorites: Favorites;
   favoriteIds: Set<number>;
   toggleFavorite(id: number, lv: number): void;
+  /** hidden sentences: never played or reviewed until shown again */
+  hidden: Hidden;
+  hiddenIds: Set<number>;
+  /** Hide sentences or show them again; `word` when it's every sentence with that missing word. */
+  setHidden(items: Item[], on: boolean, word?: string): void;
+  /** per level: sentences played, or hidden before they were played */
+  donePerLevel: Map<number, number>;
   /** how many sentences are in "Often missed" */
   missedCount: number;
   /**
@@ -87,6 +96,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [favorites, setFavorites] = useState<Favorites>({});
   const favoritesRef = useRef(favorites);
   favoritesRef.current = favorites;
+  const [hidden, setHiddenState] = useState<Hidden>({});
+  const hiddenRef = useRef(hidden);
+  hiddenRef.current = hidden;
   const [now, setNow] = useState(() => Date.now());
   const progressRef = useRef(progress);
   progressRef.current = progress;
@@ -97,18 +109,36 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const levelResetsRef = useRef<Record<string, number>>({});
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
+  /** settings changed here whose save hasn't finished (a sync finishing meanwhile must not undo them) */
+  const savingSettings = useRef<{ patch: Partial<Settings>; n: number }>({ patch: {}, n: 0 });
+  /** saves under way, and how many there were: reading everything again waits for them */
+  const saves = useRef<Promise<unknown>>(Promise.resolve());
+  const saveCount = useRef(0);
+  const track = useCallback(<T,>(p: Promise<T>): Promise<T> => {
+    saveCount.current++;
+    saves.current = Promise.allSettled([saves.current, p]);
+    return p;
+  }, []);
 
   const reload = useCallback(async () => {
     try {
+      const readAll = async () => {
+        for (;;) {
+          await saves.current;
+          const n = saveCount.current;
+          const d = await loadAll();
+          if (n === saveCount.current) return d; // else something was answered meanwhile: read again
+        }
+      };
       let [m, data] = await Promise.all([
         loadManifest().then((x) => (mark('sentences'), x)),
-        loadAll().then((x) => (mark('progress'), x)),
+        readAll().then((x) => (mark('progress'), x)),
       ]);
       // deck updated since last time: re-file progress under the new levels (one time)
       const seen = (await getKv<number>('deckVersion')) ?? 1;
       if (seen !== m.version) {
-        if (data.progress.length) {
-          await migrateProgress(await levelIndex());
+        if (data.progress.length || Object.keys(data.favorites).length || Object.keys(data.hidden).length) {
+          await migrateProgress(await levelIndex(), await loadDeck());
           data = await loadAll();
           markDirty(allChunkIds(m.levels.map((l) => l.n), m.version));
         }
@@ -122,6 +152,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setOtherDays(data.otherDays);
       setSettings(data.settings);
       setFavorites(data.favorites);
+      setHiddenState(data.hidden);
       setReady(true);
       // not needed for the first screen: check the voice once it is up
       afterFirstScreen(() => piper.check(data.settings.voice).then(() => mark('voice')));
@@ -166,8 +197,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           favoritesRef.current = f;
           setFavorites(f);
         }
+        if (r.hidden) {
+          const h = mergeFavorites(hiddenRef.current, r.hidden);
+          hiddenRef.current = h;
+          setHiddenState(h);
+        }
         if (r.settings) {
-          const next = { ...DEFAULT_SETTINGS, ...r.settings.value, ...deviceSettings(settingsRef.current) };
+          const next = { ...DEFAULT_SETTINGS, ...r.settings.value, ...savingSettings.current.patch };
           settingsRef.current = next;
           setSettings(next);
         }
@@ -176,12 +212,56 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  // theme
+  /** the day's stored total, unless we already count more answers (one of ours still being saved) */
+  const adoptDay = useCallback((day: DayStat) => {
+    const cur = daysRef.current.get(day.date);
+    if (cur && cur.correct + cur.wrong >= day.correct + day.wrong) return;
+    const ds = new Map(daysRef.current).set(day.date, day);
+    daysRef.current = ds;
+    setOwnDays(ds);
+  }, []);
+
+  // follow changes made in another open tab
+  useEffect(
+    () =>
+      onTabMessage((msg) => {
+        if (msg.type === 'reload') return void reload();
+        if (msg.type === 'progress') {
+          const cur = progressRef.current.get(msg.progress.id);
+          if (!cur || !newer(cur, msg.progress)) {
+            const p = new Map(progressRef.current).set(msg.progress.id, msg.progress);
+            progressRef.current = p;
+            setProgress(p);
+          }
+          if (msg.day) adoptDay(msg.day);
+          setNow(Date.now());
+        } else if (msg.type === 'settings') {
+          const next = { ...settingsRef.current, ...msg.patch };
+          settingsRef.current = next;
+          setSettings(next);
+        } else if (msg.type === 'hidden') {
+          const h = mergeFavorites(hiddenRef.current, msg.hidden);
+          hiddenRef.current = h;
+          setHiddenState(h);
+        } else {
+          const f = mergeFavorites(favoritesRef.current, msg.favorites);
+          favoritesRef.current = f;
+          setFavorites(f);
+        }
+      }),
+    [reload, adoptDay],
+  );
+
+  // look: theme, contrast, text size
   useEffect(() => {
-    const root = document.documentElement;
-    if (settings.theme === 'system') root.removeAttribute('data-theme');
-    else root.setAttribute('data-theme', settings.theme);
-  }, [settings.theme]);
+    const { dataset } = document.documentElement;
+    if (settings.theme === 'system') delete dataset.theme;
+    else dataset.theme = settings.theme;
+    if (settings.highContrast) dataset.contrast = 'high';
+    else delete dataset.contrast;
+    if (settings.textSize === 'normal') delete dataset.text;
+    else dataset.text = settings.textSize;
+  }, [settings.theme, settings.highContrast, settings.textSize]);
 
   const recordAnswer = useCallback((a: AnswerInput) => {
     if (a.retry) return { before: progressRef.current.get(a.item.id) ?? null, after: null, saved: Promise.resolve() };
@@ -189,15 +269,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const today = dayKey(t);
     const before = progressRef.current.get(a.item.id) ?? null;
     const after = review(before ?? newProgress(a.item.id, a.item.lv, t), a.correct, t, settingsRef.current.intervals);
-    const d0 = daysRef.current.get(today) ?? emptyDay(today);
-    const day: DayStat = {
-      ...d0,
-      points: d0.points + a.points,
-      correct: d0.correct + (a.correct ? 1 : 0),
-      wrong: d0.wrong + (a.correct ? 0 : 1),
-      learned: d0.learned + (a.isNew ? 1 : 0),
-      reviewed: d0.reviewed + (a.isNew ? 0 : 1),
+    const add: DayStat = {
+      date: today,
+      points: a.points,
+      correct: a.correct ? 1 : 0,
+      wrong: a.correct ? 0 : 1,
+      learned: a.isNew ? 1 : 0,
+      reviewed: a.isNew ? 0 : 1,
     };
+    const d0 = daysRef.current.get(today);
+    const day = d0 ? sumDays([[d0, add]])[0] : add;
     const p = new Map(progressRef.current).set(after.id, after);
     const ds = new Map(daysRef.current).set(today, day);
     progressRef.current = p;
@@ -205,9 +286,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setProgress(p);
     setOwnDays(ds);
     setNow(t);
-    const saved = saveAnswer(after, day).then(() => markDirty([progressChunk(after.lv, deckVersionRef.current), 'days']));
+    const saved = track(saveAnswer(after, add)).then((total) => {
+      adoptDay(total);
+      markDirty([progressChunk(after.lv, deckVersionRef.current), 'days']);
+    });
     return { before, after, saved };
-  }, []);
+  }, [track, adoptDay]);
 
   const setKnown = useCallback(async (id: number, known: boolean, restore?: Progress | null) => {
     const cur = progressRef.current.get(id);
@@ -219,10 +303,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     progressRef.current = p;
     setProgress(p);
     setNow(t);
-    await saveProgress(next);
+    await track(saveProgress(next));
     markDirty([progressChunk(next.lv, deckVersionRef.current)]);
     return next;
-  }, []);
+  }, [track]);
 
   const updateSettings = useCallback((patch: Partial<Settings>) => {
     const cur = settingsRef.current;
@@ -232,10 +316,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const next = { ...cur, ...patch };
     settingsRef.current = next;
     setSettings(next);
-    // voice, theme and auto-save stay on this device: nothing to sync
-    if (onlyDeviceSettings(patch)) saveSettings(next).catch(() => {});
-    else saveSettings(next, Date.now()).then(() => markDirty(['settings']), () => {});
-  }, []);
+    const saving = savingSettings.current;
+    saving.patch = { ...saving.patch, ...patch };
+    saving.n++;
+    // voice, look and auto-save stay on this device: nothing to sync
+    const shared = !onlyDeviceSettings(patch);
+    track(saveSettings(patch, shared ? Date.now() : undefined))
+      .then(() => shared && markDirty(['settings']), () => {})
+      .finally(() => {
+        if (--saving.n === 0) saving.patch = {};
+      });
+  }, [track]);
 
   const resetLevel = useCallback(async (lv: number) => {
     const chunk = progressChunk(lv, deckVersionRef.current);
@@ -246,10 +337,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     levelResetsRef.current = { ...levelResetsRef.current, [chunk]: t };
     setProgress(p);
     setNow(t);
-    const removed = await resetLevelDb(lv, chunk, t);
+    const removed = await track(resetLevelDb(lv, chunk, t));
     markDirty([chunk]);
     return removed;
-  }, []);
+  }, [track]);
 
   const toggleFavorite = useCallback((id: number, lv: number) => {
     const on = favoritesRef.current[id]?.[0] !== 1;
@@ -257,9 +348,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const f: Favorites = { ...favoritesRef.current, [id]: [on ? 1 : 0, t, lv] };
     favoritesRef.current = f;
     setFavorites(f);
-    saveFavorite(id, on, lv, t).then(() => markDirty(['favs']), () => {});
-  }, []);
+    track(saveFavorite(id, on, lv, t)).then(() => markDirty(['favs']), () => {});
+  }, [track]);
   const favoriteIds = useMemo(() => favoriteIdsOf(favorites), [favorites]);
+
+  const setHidden = useCallback((items: Item[], on: boolean, word?: string) => {
+    const entries = hideEntries(items, on, Date.now(), word);
+    const h = { ...hiddenRef.current, ...entries };
+    hiddenRef.current = h;
+    setHiddenState(h);
+    track(saveHidden(entries)).then(() => markDirty(['hidden']), () => {});
+  }, [track]);
+  const hiddenIds = useMemo(() => hiddenIdsOf(hidden), [hidden]);
 
   const days = useMemo(() => {
     const all = sumDays([[...ownDays.values()], ...Object.values(otherDays)]);
@@ -272,16 +372,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const playedPerLevel = new Map<number, number>();
     const masteredPerLevel = new Map<number, number>();
     for (const p of progress.values()) {
-      if (isDue(p, now)) dueCount++;
-      if (isOftenMissed(p)) missedCount++;
+      const shown = !hiddenIds.has(p.id);
+      if (shown && isDue(p, now)) dueCount++;
+      if (shown && isOftenMissed(p)) missedCount++;
       playedPerLevel.set(p.lv, (playedPerLevel.get(p.lv) ?? 0) + 1);
       if (isMastered(p)) masteredPerLevel.set(p.lv, (masteredPerLevel.get(p.lv) ?? 0) + 1);
     }
-    return { dueCount, missedCount, playedPerLevel, masteredPerLevel, levelStats: levelStatsOf(progress.values(), now) };
-  }, [progress, now]);
+    return { dueCount, missedCount, playedPerLevel, masteredPerLevel, donePerLevel: doneOf(playedPerLevel, hidden, progress), levelStats: levelStatsOf(progress.values(), now, hiddenIds) };
+  }, [progress, now, hidden, hiddenIds]);
 
   const levelCount = manifest?.levels.length ?? 0;
-  const current = manifest ? currentLevelOf(derived.playedPerLevel, manifest.levels, settings.currentLevel) : 1;
+  const current = manifest ? currentLevelOf(derived.donePerLevel, manifest.levels, settings.currentLevel) : 1;
   const homeLevels = useMemo(
     () => homeLevelsOf(settings.pinnedLevels, derived.levelStats, current, levelCount),
     [settings.pinnedLevels, derived.levelStats, current, levelCount],
@@ -316,6 +417,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     favorites,
     favoriteIds,
     toggleFavorite,
+    hidden,
+    hiddenIds,
+    setHidden,
     reload,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
