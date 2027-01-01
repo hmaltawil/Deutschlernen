@@ -29,6 +29,7 @@ npm run test:rules                      # Firestore rules + sync against the emu
 npm run e2e                             # browser suites, see tests/e2e/README.md
 python3 scripts/build_deck.py --report  # rebuild the sentence deck (downloads Tatoeba to data/raw/)
 python3 scripts/fetch_audio.py          # download recordings to data/audio/ and rebuild the bundles
+python3 scripts/build_collections.py --report # grammar, topics, A1–B2 from the finished deck → public/deck/collections/ (no download)
 python3 scripts/build_words.py --report # word info from Wiktionary → public/deck/words/ (downloads 1.1 GB to data/raw/)
 ```
 
@@ -54,6 +55,7 @@ python3 scripts/build_words.py --report # word info from Wiktionary → public/d
 scripts/build_deck.py        deck builder (stdlib Python): Tatoeba → public/deck/{manifest,level-NN}.json
 scripts/fetch_audio.py       recordings → data/audio/*.mp3 (local) → public/audio/level-NN-<hash>.pack
 scripts/build_words.py       Wiktionary (kaikki.org extract) → public/deck/words/level-NN.json (word info)
+scripts/build_collections.py grammar exercises, topics, A1–B2; rules in build_grammar.py, word lists in topics.py
 scripts/copy-tts-assets.mjs  ONNX Runtime + Piper phonemizer WASM → public/tts/<TTS_VERSION>/
 scripts/tts-version.mjs      TTS_VERSION = ort<ver>-piper<ver> (also injected as __TTS_VERSION__)
 public/deck/                 generated deck (committed)        public/audio/  generated bundles (committed)
@@ -64,6 +66,7 @@ src/lib/session.ts           rounds (due reviews first, then new), currentLevel(
 src/lib/scoring.ts           points, day stats, streaks, goal history (goalOn)
 src/lib/levels.ts            per-level numbers for the Home level cards, which levels show on Home
 src/lib/lists.ts             Favourites and Often missed (wrong ≥ 2 and under 75%)
+src/lib/collections.ts       grammar topics, topics, A1–B2: index, sentence lists, next sentences, recently played
 src/lib/words.ts             word info: loading per level, lines of the word box
 src/lib/answer.ts            typed-answer checking (case-insensitive, ae/oe/ue/ss unless strict), onTrack(), checkDictation()
 src/lib/audio/               index.ts (source chain, unlock), recordings.ts (bundles), piper.ts, webspeech.ts
@@ -119,6 +122,28 @@ rare verb forms (*ich besser*) lose. Fallbacks: verbs/adjectives used as nouns, 
 known parts. Coverage 98%. Always run with `--report` and read the random samples. ~3.4 MB raw in 30
 files, precached (they're JSON under `deck/`); loaded per level when a round starts. Setting `wordInfo`.
 
+## Collections: grammar, topics, A1–B2
+
+`scripts/build_collections.py` derives these from the finished deck. **Run it again after any change to the deck,
+word info or recordings** (`collections.test.ts` fails when the files no longer fit the deck). Always read the
+`--report` samples.
+
+- **Topics** (16) and **A1–B2** are lists of deck sentence ids; playing one counts for its level as usual. Topics come
+  from hand-written word lists matched to the missing word's base form, or the last part of a compound. A1–B2 is our own
+  estimate (commonness of the word's most frequent form, sentence length, grammar), and the app says so; 8,000 harder
+  sentences are in none of them.
+- **Grammar** (20 topics, up to 300 exercises each): the same sentences with the gap moved to an article, ending, verb form …
+  Rules check gender, verb forms and hat/ist against the word info, and skip unclear cases. Choices that could also be
+  right (kann/darf, weil/da, zu/nach) are never offered together. Each exercise has a one-line rule (`n`), shown
+  instead of the word info, and `b`, the base word shown when typing.
+- Grammar progress is stored like extra levels 101–120 (`GRAMMAR_LEVELS`, chunks `v2p101` …; no Firestore rule change).
+  Exercise id = topic number × 10⁹ + sentence id. Keep topic numbers fixed. Use `progressLevels()` wherever all progress
+  levels are needed, and `playedCount`/`masteredCount` for the 30 levels only. Dropping exercises leaves orphaned progress
+  until the next `DECK_VERSION` bump.
+- Pages `#/practice/grammar|topics|cefr` (tabs on Levels), `#/set/<id>`; rounds `#/play?kind=mixed|review&set=<id>`.
+  Collections don't add level cards to Home and don't auto-save recording bundles (they span many levels);
+  `settings.recentSets` shows the last three on Home.
+
 ## Audio (natural first)
 
 1. **Native-speaker recording** (CC BY / CC BY-NC only; NC means non-commercial use only). Stored as
@@ -137,7 +162,7 @@ sentences with one recording; the per-recording endpoint is rate-limited (~1 req
 ## Offline
 
 `vite-plugin-pwa` (generateSW, `autoUpdate`, `clientsClaim` + `skipWaiting` so the very first visit is
-controlled). Precache = app shell + all deck JSON incl. word info (~10 MB, ~80 entries). Runtime cache `tts-runtime` for the voice
+controlled). Precache = app shell + all deck JSON incl. word info (~12 MB, ~105 entries). Runtime cache `tts-runtime` for the voice
 runtime files under `/tts/<TTS_VERSION>/`. **Recordings are never put in Cache Storage** (see pitfalls).
 
 ## Sync (optional, Firebase)

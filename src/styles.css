@@ -1373,3 +1373,66 @@ table.data td:first-child {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ---------- collections (grammar, topics, A1–B2) ---------- */
+.seg.practice-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+}
+.seg.practice-tabs a {
+  padding: 8px 4px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.seg.practice-tabs a[aria-current='page'] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.set-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+}
+.set-row:last-child {
+  border-bottom: 0;
+}
+.set-row:hover {
+  background: var(--surface-2);
+}
+.set-name .badge {
+  margin-left: 8px;
+}
+.set-count {
+  font-variant-numeric: tabular-nums;
+}
+.set-about,
+.set-meter {
+  grid-column: 1 / -1;
+}
+.set-meter {
+  margin-top: 4px;
+}
+.list-row.no-icon {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.practice-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px 0;
+}
+.practice-links .btn {
+  padding-left: 6px;
+  padding-right: 6px;
+}

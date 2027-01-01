@@ -7,6 +7,7 @@
  */
 import { loadManifest } from '../deck';
 import { applySync, delKv, deviceId, getKv, loadAll, setKv } from '../db';
+import { progressLevels } from '../collections';
 import { allChunkIds, syncOnce, type LocalState, type SyncResult } from './core';
 import { formatCode, generateCode, normalizeCode, syncIdFor } from './code';
 import { emulatorHost, firebaseConfig } from './config';
@@ -131,7 +132,7 @@ export async function startSync(existing?: string): Promise<string> {
   if (!code) throw new Error('That sync code is not valid. It has 24 letters and numbers.');
   changedByUser = true;
   const manifest = await loadManifest();
-  const levels = manifest.levels.map((l) => l.n);
+  const levels = progressLevels(manifest.levels);
   config = { code: formatCode(code), syncId: await syncIdFor(code), lastSeen: {}, lastSync: 0 };
   await setKv('sync', config);
   // a reset made before joining only applied to this device
@@ -185,7 +186,7 @@ export function syncNow(): Promise<void> {
     const local: LocalState = {
       deviceId: dev,
       deck: manifest.version,
-      levels: manifest.levels.map((l) => l.n),
+      levels: progressLevels(manifest.levels),
       progress: data.progress,
       ownDays: data.days,
       otherDays: data.otherDays,

@@ -11,6 +11,7 @@ import { useVoice } from './useVoice';
 import { VoiceBanner } from './VoiceBanner';
 import { useOffline } from './useOffline';
 import { refreshCounts, removeSavedRecordings, saveAllRecordings, stopSavingRecordings } from '../lib/offline';
+import { progressLevels } from '../lib/collections';
 import { allChunkIds } from '../lib/sync/core';
 import { markDirty, syncNow } from '../lib/sync/engine';
 import { SyncSection, useSync } from './Sync';
@@ -121,7 +122,7 @@ export function SettingsPage({ joinCode }: { joinCode?: string }) {
   const syncing = sync.state !== 'off' && sync.state !== 'unavailable';
   const resyncAll = () => {
     if (!syncing || !manifest) return;
-    markDirty(allChunkIds(manifest.levels.map((l) => l.n), manifest.version));
+    markDirty(allChunkIds(progressLevels(manifest.levels), manifest.version));
     syncNow();
   };
   const voice = useVoice();

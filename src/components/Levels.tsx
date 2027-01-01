@@ -5,6 +5,7 @@ import { useStore } from '../store';
 import { IconArrowLeft, IconCheck, IconPlay, IconReset } from './Icons';
 import { confirmResetLevel } from './LevelCard';
 import { SentenceRow } from './SentenceRow';
+import { PracticeTabs } from './Sets';
 import { useSync } from './Sync';
 import { statOf } from '../lib/levels';
 import { count } from '../lib/text';
@@ -14,7 +15,8 @@ export function Levels() {
   if (!manifest) return null;
   const mine = currentLevel(playedPerLevel, manifest.levels, settings.currentLevel);
   return (
-    <div className="stack" style={{ gap: 20 }}>
+    <div className="stack" style={{ gap: 16 }}>
+      <PracticeTabs current="levels" />
       <div>
         <h1>Levels</h1>
         <p className="muted small" style={{ margin: '4px 0 0' }}>

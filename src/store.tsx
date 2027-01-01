@@ -8,6 +8,7 @@ import { isDue, isMastered, markKnown, newProgress, review, unmarkKnown, type Pr
 import { DEFAULT_SETTINGS, deviceSettings, onlyDeviceSettings, type Settings } from './lib/settings';
 import { piper } from './lib/audio';
 import { allChunkIds, mergeFavorites, newer, progressChunk, sumDays, type Favorites } from './lib/sync/core';
+import { isGrammarLevel, progressLevels, withRecent } from './lib/collections';
 import { favoriteIds as favoriteIdsOf, isOftenMissed } from './lib/lists';
 import { initSync, markDirty, onSyncApplied } from './lib/sync/engine';
 import { afterFirstScreen, mark } from './lib/startup';
@@ -32,6 +33,9 @@ interface Store {
   dueCount: number;
   playedPerLevel: Map<number, number>;
   masteredPerLevel: Map<number, number>;
+  /** sentences of the 30 levels played and mastered (without grammar exercises) */
+  playedCount: number;
+  masteredCount: number;
   /** per-level numbers for the level cards */
   levelStats: Map<number, LevelStat>;
   /** the level you are on (Home "Play" continues here) */
@@ -40,6 +44,8 @@ interface Store {
   homeLevels: number[];
   /** show or hide levels on Home */
   pinLevels(levels: number[], on: boolean): void;
+  /** remember a collection as played last; its sentences come from many levels, which don't get cards on Home */
+  startSet(id: string): void;
   /** "Reset level": delete the progress of every sentence in the level (on all synced devices). Returns how many. */
   resetLevel(lv: number): Promise<number>;
   /** favourite sentences (with when they changed, for sync) */
@@ -110,7 +116,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         if (data.progress.length) {
           await migrateProgress(await levelIndex());
           data = await loadAll();
-          markDirty(allChunkIds(m.levels.map((l) => l.n), m.version));
+          markDirty(allChunkIds(progressLevels(m.levels), m.version));
         }
         await setKv('deckVersion', m.version);
       }
@@ -269,15 +275,21 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const derived = useMemo(() => {
     let dueCount = 0;
     let missedCount = 0;
+    let playedCount = 0;
+    let masteredCount = 0;
     const playedPerLevel = new Map<number, number>();
     const masteredPerLevel = new Map<number, number>();
     for (const p of progress.values()) {
       if (isDue(p, now)) dueCount++;
       if (isOftenMissed(p)) missedCount++;
+      if (!isGrammarLevel(p.lv)) {
+        playedCount++;
+        if (isMastered(p)) masteredCount++;
+      }
       playedPerLevel.set(p.lv, (playedPerLevel.get(p.lv) ?? 0) + 1);
       if (isMastered(p)) masteredPerLevel.set(p.lv, (masteredPerLevel.get(p.lv) ?? 0) + 1);
     }
-    return { dueCount, missedCount, playedPerLevel, masteredPerLevel, levelStats: levelStatsOf(progress.values(), now) };
+    return { dueCount, missedCount, playedCount, masteredCount, playedPerLevel, masteredPerLevel, levelStats: levelStatsOf(progress.values(), now) };
   }, [progress, now]);
 
   const levelCount = manifest?.levels.length ?? 0;
@@ -292,6 +304,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     (levels: number[], on: boolean) => {
       const next = withPinned(settingsRef.current.pinnedLevels, fallbackPinned.current, levels, on);
       if (next) updateSettings({ pinnedLevels: next });
+    },
+    [updateSettings],
+  );
+  const homeRef = useRef(homeLevels);
+  homeRef.current = homeLevels;
+  const startSet = useCallback(
+    (id: string) => {
+      const cur = settingsRef.current;
+      if (cur.recentSets?.[0] === id && cur.pinnedLevels) return;
+      updateSettings({ recentSets: withRecent(cur.recentSets, id), pinnedLevels: cur.pinnedLevels ?? homeRef.current });
     },
     [updateSettings],
   );
@@ -312,6 +334,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     currentLevel: current,
     homeLevels,
     pinLevels,
+    startSet,
     resetLevel,
     favorites,
     favoriteIds,

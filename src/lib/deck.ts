@@ -1,4 +1,5 @@
 /** Sentence deck: types and lazy loading of level files from /deck. */
+import { GRAMMAR_LEVELS, isGrammarLevel, loadGrammar } from './collections';
 
 export type AudioLicense = 'BY' | 'BY-NC';
 
@@ -21,8 +22,16 @@ export interface Item {
   au?: [number, string, AudioLicense];
   /** where the recording sits in its level bundle (audio/level-NN.pack): [offset, length] */
   ap?: [number, number];
-  /** deck level this item belongs to (added on load) */
+  /** deck level this item belongs to, or the number of its grammar topic (added on load) */
   lv: number;
+  /** grammar exercises: the sentence's Tatoeba id (`id` is the exercise's own) */
+  sid?: number;
+  /** grammar exercises: the deck level whose bundle has the recording */
+  al?: number;
+  /** grammar exercises: which rule applies, shown after the answer */
+  n?: string;
+  /** grammar exercises: base word ("gut", "gehen"), shown when you have to type the form */
+  b?: string;
 }
 
 export interface LevelInfo {
@@ -70,7 +79,22 @@ export function loadManifest(): Promise<Manifest> {
 export function loadLevel(n: number): Promise<Item[]> {
   let p = levelCache.get(n);
   if (!p) {
-    p = loadManifest()
+    const raw = isGrammarLevel(n) ? loadGrammar<RawItem>(n).then((x) => x.map((it) => ({ ...it, r: 0 }))) : loadDeckLevel(n);
+    p = raw.then((list) => {
+      const items = list.map((it) => ({ ...it, lv: n }) as Item);
+      for (const it of items) byId.set(it.id, it);
+      return items;
+    });
+    p.catch(() => levelCache.delete(n));
+    levelCache.set(n, p);
+  }
+  return p;
+}
+
+type RawItem = Omit<Item, 'lv'>;
+
+function loadDeckLevel(n: number): Promise<RawItem[]> {
+  return loadManifest()
       .then((m) => {
         const info = m.levels.find((l) => l.n === n);
         if (!info) throw new Error(`no level ${n}`);
@@ -78,26 +102,18 @@ export function loadLevel(n: number): Promise<Item[]> {
       })
       .then((r) => {
         if (!r.ok) throw new Error(`level ${n}: HTTP ${r.status}`);
-        return r.json() as Promise<Omit<Item, 'lv'>[]>;
-      })
-      .then((raw) => {
-        const items = raw.map((it) => ({ ...it, lv: n }) as Item);
-        for (const it of items) byId.set(it.id, it);
-        return items;
+        return r.json() as Promise<RawItem[]>;
       });
-    p.catch(() => levelCache.delete(n));
-    levelCache.set(n, p);
-  }
-  return p;
 }
 
-/** Which level every sentence of the current deck is in (loads all level files). */
+/** Which level every sentence of the current deck is in, and every grammar exercise's topic (loads all files). */
 export async function levelIndex(): Promise<Map<number, number>> {
   const m = await loadManifest();
-  const all = await Promise.all(m.levels.map((l) => loadLevel(l.n)));
+  const levels = [...m.levels.map((l) => l.n), ...GRAMMAR_LEVELS];
+  const all = await Promise.all(levels.map(loadLevel));
   const out = new Map<number, number>();
-  m.levels.forEach((l, i) => {
-    for (const it of all[i]) out.set(it.id, l.n);
+  levels.forEach((n, i) => {
+    for (const it of all[i]) out.set(it.id, n);
   });
   return out;
 }
@@ -129,6 +145,9 @@ export async function bundles(): Promise<Map<number, BundleInfo>> {
 export function remoteAudioUrl(au: NonNullable<Item['au']>): string {
   return `https://tatoeba.org/en/audio/download/${au[0]}`;
 }
+
+/** The sentence's id on Tatoeba. */
+export const sentenceId = (it: Item): number => it.sid ?? it.id;
 
 export function tatoebaUrl(id: number): string {
   return `https://tatoeba.org/en/sentences/show/${id}`;
