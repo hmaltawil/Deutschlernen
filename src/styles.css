@@ -1373,3 +1373,85 @@ table.data td:first-child {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ---------- tap a word: its meaning ---------- */
+.cloze-card {
+  position: relative;
+}
+.tap-word {
+  cursor: pointer;
+  border-radius: 4px;
+  -webkit-tap-highlight-color: transparent;
+}
+.tap-word:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+@media (hover: hover) {
+  .tap-word:not(.filled):hover {
+    background: var(--surface-2);
+  }
+}
+.tap-word.tapped:not(.filled) {
+  background: var(--accent-soft);
+}
+.choice.tapped {
+  border-color: var(--accent);
+}
+.tap-hint {
+  margin-top: 6px;
+}
+.word-pop {
+  position: absolute;
+  z-index: 20;
+  left: 12px;
+  right: 12px;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 48px 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 28px rgb(0 0 0 / 22%);
+}
+.word-pop-close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+}
+.word-also {
+  color: var(--ink-2);
+  border-top: 1px solid var(--line);
+  padding-top: 4px;
+  margin-top: 2px;
+}
+
+/* ---------- explanation of a sentence ---------- */
+.explain {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.explain-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  line-height: 1.5;
+}
+.explain-box p {
+  margin: 0;
+}
+.explain-box em {
+  font-family: var(--serif);
+  font-size: 1.05em;
+}
+.ex-key {
+  font-family: var(--serif);
+  color: var(--accent);
+}
