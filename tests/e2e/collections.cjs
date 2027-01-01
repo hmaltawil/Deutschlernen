@@ -23,7 +23,7 @@ const ok = (c, m) => {
   const shot = (n) => page.screenshot({ path: path.join(shots(), n + '.png') });
   const wide = () => page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   const cardId = () => page.$eval('.cloze-card', (e) => Number(e.dataset.id));
-  const next = () => page.click('.next-bar button');
+  const next = () => page.click('.next-bar .btn.primary');
 
   await page.goto(U + '#/');
   await page.waitForSelector('[data-testid=more-practice]');
@@ -48,6 +48,12 @@ const ok = (c, m) => {
     if (i === 0) {
       wrongId = id;
       ok(!!x, 'plays an exercise of the topic');
+      // tapping the noun must not give the article away before the answer
+      await page.evaluate((noun) => [...document.querySelectorAll('.cloze-card .tap-word')].find((w) => w.textContent === noun).click(), x.de.slice(x.c[1]).match(/\p{Lu}[\p{L}-]*/u)[0]);
+      await page.waitForSelector('.word-pop .word-head');
+      ok(!/^(der|die|das) /.test(await page.textContent('.word-pop .word-head')), 'tapping the noun shows no article before the answer');
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('.word-pop', { state: 'detached' });
     }
     const right = i > 0;
     const k = (await page.$$eval('.choice-word', (e) => e.map((y) => y.textContent))).findIndex((w) => (w === x.a) === right);

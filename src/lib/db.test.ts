@@ -28,7 +28,7 @@ describe('db', () => {
       const d = await loadAll();
       const local: LocalState = {
         deviceId: 'phone', deck: 2, levels: [1, 2], progress: d.progress, ownDays: d.days, otherDays: d.otherDays,
-        settings: d.settings, settingsUpdated: d.settingsUpdated, resetAt: d.resetAt, lastSeen: {}, dirty: allChunkIds([1, 2], 2),
+        settings: d.settings, settingsUpdated: d.settingsUpdated, settingsTimes: d.settingsTimes, resetAt: d.resetAt, lastSeen: {}, dirty: allChunkIds([1, 2], 2),
       };
       const pending = new Map<string, Chunk>();
       const r = await syncOnce(local, { get: async (id) => docs.get(id) ?? null, set: (id, c) => void pending.set(id, c) }, now);
@@ -38,7 +38,7 @@ describe('db', () => {
     await resetProgress();
     await setKv('resetAt', 0);
     const t0 = Date.now() - 10 * 86400000;
-    for (let i = 1; i <= 50; i++) await saveAnswer(review(newProgress(i, 1, t0), true, t0), { ...emptyDay('2026-10-25'), points: 4 * i });
+    for (let i = 1; i <= 50; i++) await saveAnswer(review(newProgress(i, 1, t0), true, t0), { ...emptyDay('2026-10-25'), points: 4 });
     await syncDevice(t0);
     const backup = { ...(await exportBackup()), exported: new Date(t0 + 1000).toISOString(), otherDays: { laptop: [{ ...emptyDay('2026-10-24'), points: 30 }] } };
     await resetProgress(); // by accident…
@@ -50,7 +50,7 @@ describe('db', () => {
     expect(all.progress).toHaveLength(50);
     expect(all.progress.every((p) => p.stage === 1)).toBe(true);
     // the laptop's points from the backup are kept (as this device's), so the streak history is back
-    expect(all.days.reduce((s, d) => s + d.points, 0)).toBe(200 + 30); // the day's last saved total (200) + the laptop's 30
+    expect(all.days.reduce((s, d) => s + d.points, 0)).toBe(200 + 30); // 50 answers × 4 points + the laptop's 30
     expect(all.otherDays).toEqual({});
   });
   it('re-files a backup from an older deck under the current levels and keeps device settings', async () => {
@@ -73,8 +73,8 @@ describe('db', () => {
     await setKv('resetAt', 0);
     await setKv('levelResets', {});
     await saveAnswer(newProgress(1, 4, 1000), { ...emptyDay('2026-11-04'), points: 4 });
-    await saveAnswer(newProgress(2, 4, 1000), { ...emptyDay('2026-11-04'), points: 8 });
-    await saveAnswer(newProgress(3, 5, 1000), { ...emptyDay('2026-11-04'), points: 12 });
+    await saveAnswer(newProgress(2, 4, 1000), { ...emptyDay('2026-11-04'), points: 4 });
+    await saveAnswer(newProgress(3, 5, 1000), { ...emptyDay('2026-11-04'), points: 4 });
     const backup = await exportBackup();
     expect(await resetLevel(4, 'v2p4', 5000)).toBe(2);
     let all = await loadAll();
@@ -105,6 +105,39 @@ describe('db', () => {
     (await db()).close(); // what Safari effectively does to a backgrounded app
     await saveAnswer(newProgress(42, 1, 1000), { ...emptyDay('2026-11-04'), points: 4 });
     expect((await loadAll()).progress.map((p) => p.id)).toEqual([42]);
+  });
+  it('adds each answer to the stored day, so two open tabs both count', async () => {
+    await resetProgress();
+    const add = { ...emptyDay('2026-11-05'), points: 4, correct: 1 };
+    const totals = await Promise.all([saveAnswer(newProgress(1, 1, 1000), add), saveAnswer(newProgress(2, 1, 1000), add)]);
+    expect(totals.map((t) => t.points)).toEqual([4, 8]);
+    // the same save tried again (connection lost just after it) doesn't count twice
+    await saveAnswer(newProgress(2, 1, 1000), add);
+    expect((await loadAll()).days).toEqual([{ ...emptyDay('2026-11-05'), points: 8, correct: 2 }]);
+  });
+  it('points of an answer that could not be saved are added with the next one', async () => {
+    await resetProgress();
+    const add = { ...emptyDay('2026-11-05'), points: 4, correct: 1 };
+    await expect(saveAnswer({ ...newProgress(1, 1, 1000), id: undefined as unknown as number }, add)).rejects.toThrow();
+    await saveAnswer(newProgress(2, 1, 1000), add);
+    expect((await loadAll()).days[0].points).toBe(8);
+  });
+  it('saves only the changed settings and when each changed', async () => {
+    await setKv('settings', { ...DEFAULT_SETTINGS, roundSize: 20 });
+    await setKv('settingsUpdated', 100);
+    await setKv('settingsTimes', undefined);
+    await saveSettings({ dailyGoal: 500 }, 200);
+    await saveSettings({ theme: 'dark' });
+    let d = await loadAll();
+    expect(d.settings).toMatchObject({ roundSize: 20, dailyGoal: 500, theme: 'dark' });
+    expect(d.settingsTimes).toEqual({ '*': 100, dailyGoal: 200 });
+    // a setting changed while a sync was running is kept
+    await applySync({
+      progressPut: [], progressDelete: [], ownDays: null, otherDays: {}, favorites: null, hidden: null, resetAt: 0, levelResets: {}, dropBefore: {}, lastSeen: {}, wrote: [],
+      settings: { value: { ...DEFAULT_SETTINGS, dailyGoal: 50, mode: 'text' }, updated: 150, times: { '*': 0, dailyGoal: 120, mode: 150 } },
+    });
+    d = await loadAll();
+    expect(d.settings).toMatchObject({ roundSize: 20, dailyGoal: 500, mode: 'text', theme: 'dark' });
   });
   it('recognises Safari\'s lost-connection errors', () => {
     expect(isConnectionLost(new DOMException('Connection to Indexed Database server lost. Refresh the page to try again', 'UnknownError'))).toBe(true);

@@ -1,18 +1,19 @@
 /** IndexedDB persistence: per-sentence progress, daily stats, settings, sync bookkeeping. */
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import type { Progress } from './srs';
-import type { DayStat } from './scoring';
-import { DEFAULT_SETTINGS, deviceSettings, type Settings } from './settings';
+import { emptyDay, type DayStat } from './scoring';
+import { DEFAULT_SETTINGS, deviceSettings, isDeviceKey, type Settings } from './settings';
 import { migrateHidden, type Hidden } from './hidden';
 import type { Item } from './deck';
-import { mergeFavorites, newer, progressChunk, sumDays, type Favorites, type SyncResult } from './sync/core';
+import { mergeFavorites, mergeSettings, newer, progressChunk, sameProgress, settingsTimesOf, sumDays, type Favorites, type SettingsTimes, type SyncResult } from './sync/core';
+import { tellTabs } from './tabs';
 
 interface LueckeDB extends DBSchema {
   progress: { key: number; value: Progress; indexes: { due: number } };
   /** this device's own daily stats */
   days: { key: string; value: DayStat };
   /**
-   * settings, device (id), settingsUpdated (ms), resetAt (ms), levelResets (chunk id → ms),
+   * settings, device (id), settingsUpdated (ms), settingsTimes (setting → ms), resetAt (ms), levelResets (chunk id → ms),
    * otherDays (other devices' daily stats, from sync), sync (sync config), syncDirty
    */
   kv: { key: string; value: unknown };
@@ -39,6 +40,8 @@ export interface LocalData {
   otherDays: Record<string, DayStat[]>;
   settings: Settings;
   settingsUpdated: number;
+  /** when each shared setting last changed */
+  settingsTimes: SettingsTimes;
   resetAt: number;
   /** "Reset level" times, by progress chunk id (see sync/core.ts) */
   levelResets: Record<string, number>;
@@ -126,12 +129,13 @@ export async function deviceId(): Promise<string> {
 
 export async function loadAll(): Promise<LocalData> {
   return withDb(async (d) => {
-    const [progress, days, settings, otherDays, settingsUpdated, resetAt, levelResets, favorites, hidden] = await Promise.all([
+    const [progress, days, settings, otherDays, settingsUpdated, settingsTimes, resetAt, levelResets, favorites, hidden] = await Promise.all([
       d.getAll('progress'),
       d.getAll('days'),
       d.get('kv', 'settings') as Promise<Partial<Settings> | undefined>,
       d.get('kv', 'otherDays') as Promise<Record<string, DayStat[]> | undefined>,
       d.get('kv', 'settingsUpdated') as Promise<number | undefined>,
+      d.get('kv', 'settingsTimes') as Promise<SettingsTimes | undefined>,
       d.get('kv', 'resetAt') as Promise<number | undefined>,
       d.get('kv', 'levelResets') as Promise<Record<string, number> | undefined>,
       d.get('kv', 'favorites') as Promise<Favorites | undefined>,
@@ -143,6 +147,7 @@ export async function loadAll(): Promise<LocalData> {
       otherDays: otherDays ?? {},
       settings: { ...DEFAULT_SETTINGS, ...(settings ?? {}) },
       settingsUpdated: settingsUpdated ?? 0,
+      settingsTimes: settingsTimesOf(settingsTimes, settingsUpdated ?? 0),
       resetAt: resetAt ?? 0,
       levelResets: levelResets ?? {},
       favorites: favorites ?? {},
@@ -151,56 +156,92 @@ export async function loadAll(): Promise<LocalData> {
   });
 }
 
-/** Save one answer atomically: the sentence's progress and the day's stats. */
-export async function saveAnswer(p: Progress | null, day: DayStat): Promise<void> {
-  return withDb(async (d) => {
-    const tx = d.transaction(['progress', 'days'], 'readwrite');
-    if (p) tx.objectStore('progress').put(p);
-    tx.objectStore('days').put(day);
-    await tx.done;
-  });
+/** Stats of answers whose save failed: added with the next answer, so their points aren't lost. */
+let unsaved: DayStat[] = [];
+
+/**
+ * Save one answer atomically: the sentence's progress, and what it adds to the day's stats
+ * (added to the stored total, so answers from two open tabs both count). Returns the day's new total.
+ */
+export async function saveAnswer(p: Progress, add: DayStat): Promise<DayStat> {
+  const adds = sumDays([unsaved, [add]]);
+  unsaved = [];
+  try {
+    const day = await withDb(async (d) => {
+      const tx = d.transaction(['progress', 'days'], 'readwrite');
+      const progress = tx.objectStore('progress');
+      const days = tx.objectStore('days');
+      const cur = await progress.get(p.id);
+      // already there: the connection was lost just after saving, and this is the second try
+      if (!cur || !sameProgress(cur, p)) {
+        progress.put(p);
+        for (const a of adds) days.put(sumDays([[(await days.get(a.date)) ?? emptyDay(a.date), a]])[0]);
+      }
+      const total = (await days.get(add.date)) ?? add;
+      await tx.done;
+      return total;
+    });
+    tellTabs({ type: 'progress', progress: p, day });
+    return day;
+  } catch (e) {
+    unsaved = sumDays([unsaved, adds]);
+    throw e;
+  }
 }
 
 /** Star or unstar a sentence. */
 export async function saveFavorite(id: number, on: boolean, lv: number, at = Date.now()): Promise<Favorites> {
   return withDb(async (d) => {
     const tx = d.transaction('kv', 'readwrite');
-    const favs = { ...(((await tx.store.get('favorites')) ?? {}) as Favorites), [id]: [on ? 1 : 0, at, lv] as [0 | 1, number, number] };
+    const changed: Favorites = { [id]: [on ? 1 : 0, at, lv] };
+    const favs = { ...(((await tx.store.get('favorites')) ?? {}) as Favorites), ...changed };
     await tx.store.put(favs, 'favorites');
     await tx.done;
+    tellTabs({ type: 'favorites', favorites: changed });
     return favs;
   });
 }
 
 /** Hide sentences or show them again (entries from hideEntries). */
 export async function saveHidden(entries: Hidden): Promise<void> {
-  return withDb(async (d) => {
+  await withDb(async (d) => {
     const tx = d.transaction('kv', 'readwrite');
     await tx.store.put(mergeFavorites(((await tx.store.get('hidden')) ?? {}) as Hidden, entries), 'hidden');
     await tx.done;
   });
+  tellTabs({ type: 'hidden', hidden: entries });
 }
 
 export async function saveProgress(p: Progress): Promise<void> {
   await withDb((d) => d.put('progress', p));
+  tellTabs({ type: 'progress', progress: p });
 }
 
-/** Save the settings; `updated` (when the shared settings last changed, for sync) only if given. */
-export async function saveSettings(s: Settings, updated?: number): Promise<void> {
-  return withDb(async (d) => {
+/** Save changed settings; `at` (when shared settings in it changed, for sync) only if given. */
+export async function saveSettings(patch: Partial<Settings>, at?: number): Promise<void> {
+  await withDb(async (d) => {
     const tx = d.transaction('kv', 'readwrite');
-    tx.store.put(s, 'settings');
-    if (updated !== undefined) tx.store.put(updated, 'settingsUpdated');
+    const cur = ((await tx.store.get('settings')) ?? {}) as Partial<Settings>;
+    await tx.store.put({ ...DEFAULT_SETTINGS, ...cur, ...patch }, 'settings');
+    if (at !== undefined) {
+      const updated = ((await tx.store.get('settingsUpdated')) as number | undefined) ?? 0;
+      const times = { ...settingsTimesOf((await tx.store.get('settingsTimes')) as SettingsTimes | undefined, updated) };
+      // (later than the value it replaces, even if another device's clock runs ahead)
+      for (const k of Object.keys(patch)) if (!isDeviceKey(k)) times[k] = Math.max(at, (times[k] ?? times['*'] ?? 0) + 1);
+      await tx.store.put(times, 'settingsTimes');
+      await tx.store.put(Math.max(updated, ...Object.values(times)), 'settingsUpdated');
+    }
     await tx.done;
   });
+  tellTabs({ type: 'settings', patch });
 }
 
 /**
  * Apply what a sync brought in. Guards against overwriting answers made on this
- * device while the sync was running.
+ * device while the sync was running. Returns the settings as stored afterwards.
  */
-export async function applySync(r: SyncResult, deck?: number): Promise<void> {
-  return withDb(async (d) => {
+export async function applySync(r: SyncResult, deck?: number): Promise<Settings> {
+  const { settings, changed } = await withDb(async (d) => {
     const tx = d.transaction(['progress', 'days', 'kv'], 'readwrite');
     const progress = tx.objectStore('progress');
     const kv = tx.objectStore('kv');
@@ -219,21 +260,30 @@ export async function applySync(r: SyncResult, deck?: number): Promise<void> {
       await tx.objectStore('days').clear();
       for (const day of r.ownDays) await tx.objectStore('days').put(day);
     }
+    const sameStats = JSON.stringify((await kv.get('otherDays')) ?? {}) === JSON.stringify(r.otherDays);
     await kv.put(r.otherDays, 'otherDays');
     await kv.put(r.resetAt, 'resetAt');
     const merged = { ...r.levelResets };
     for (const [c, t] of Object.entries(localResets)) if (t > (merged[c] ?? 0)) merged[c] = t;
     await kv.put(merged, 'levelResets');
     if (r.favorites) await kv.put(mergeFavorites(((await kv.get('favorites')) ?? {}) as Favorites, r.favorites), 'favorites');
+    let settings = { ...DEFAULT_SETTINGS, ...(((await kv.get('settings')) ?? {}) as Partial<Settings>) };
     if (r.hidden) await kv.put(mergeFavorites(((await kv.get('hidden')) ?? {}) as Hidden, r.hidden), 'hidden');
     if (r.settings) {
-      // keep this device's own settings as they are now (they may have changed during the sync)
-      const cur = ((await kv.get('settings')) ?? {}) as Partial<Settings>;
-      await kv.put({ ...DEFAULT_SETTINGS, ...r.settings.value, ...deviceSettings(cur) }, 'settings');
-      await kv.put(r.settings.updated, 'settingsUpdated');
+      // merged again with the settings as they are now: they may have changed during the sync
+      const updated = ((await kv.get('settingsUpdated')) as number | undefined) ?? 0;
+      const times = settingsTimesOf((await kv.get('settingsTimes')) as SettingsTimes | undefined, updated);
+      const m = mergeSettings({ value: settings, times }, r.settings);
+      settings = { ...DEFAULT_SETTINGS, ...m.value };
+      await kv.put(settings, 'settings');
+      await kv.put(m.times, 'settingsTimes');
+      await kv.put(m.updated, 'settingsUpdated');
     }
     await tx.done;
+    return { settings, changed: !!(r.progressPut.length || r.progressDelete.length || r.ownDays || r.settings || r.favorites || r.hidden || !sameStats) };
   });
+  if (changed) tellTabs({ type: 'reload' });
+  return settings;
 }
 
 export async function exportBackup(): Promise<Backup> {
@@ -274,7 +324,8 @@ export interface ImportResult {
  */
 export async function importBackup(raw: unknown, levelOf?: Map<number, number>, deck?: number): Promise<ImportResult> {
   const b = validateBackup(raw);
-  return withDb(async (d) => {
+  unsaved = [];
+  const result = await withDb(async (d) => {
     const tx = d.transaction(['progress', 'days', 'kv'], 'readwrite');
     const kv = tx.objectStore('kv');
     const resetAt = ((await kv.get('resetAt')) as number | undefined) ?? 0;
@@ -299,17 +350,21 @@ export async function importBackup(raw: unknown, levelOf?: Map<number, number>, 
     for (const day of own) tx.objectStore('days').put(day);
     kv.put({ ...DEFAULT_SETTINGS, ...b.settings, ...deviceSettings(cur) }, 'settings');
     kv.put(Date.now(), 'settingsUpdated');
+    kv.put({ '*': Date.now() }, 'settingsTimes');
     kv.put(resetSinceBackup ? {} : (b.otherDays ?? {}), 'otherDays');
     if (b.favorites) kv.put(mergeFavorites(((await kv.get('favorites')) ?? {}) as Favorites, b.favorites), 'favorites');
     if (b.hidden) kv.put(mergeFavorites(((await kv.get('hidden')) ?? {}) as Hidden, b.hidden), 'hidden');
     await tx.done;
     return { restored, dropped };
   });
+  tellTabs({ type: 'reload' });
+  return result;
 }
 
 /** Delete all progress, points and streaks. With sync on, the reset reaches every device. */
 export async function resetProgress(): Promise<void> {
-  return withDb(async (d) => {
+  unsaved = [];
+  await withDb(async (d) => {
     const tx = d.transaction(['progress', 'days', 'kv'], 'readwrite');
     await Promise.all([
       tx.objectStore('progress').clear(),
@@ -319,6 +374,7 @@ export async function resetProgress(): Promise<void> {
       tx.done,
     ]);
   });
+  tellTabs({ type: 'reload' });
 }
 
 /**
@@ -327,7 +383,7 @@ export async function resetProgress(): Promise<void> {
  * Points and streaks stay. Returns how many sentences were reset.
  */
 export async function resetLevel(lv: number, chunk: string, at = Date.now()): Promise<number> {
-  return withDb(async (d) => {
+  const result = await withDb(async (d) => {
     const tx = d.transaction(['progress', 'kv'], 'readwrite');
     let removed = 0;
     for (const p of await tx.objectStore('progress').getAll()) {
@@ -341,6 +397,8 @@ export async function resetLevel(lv: number, chunk: string, at = Date.now()): Pr
     await tx.done;
     return removed;
   });
+  tellTabs({ type: 'reload' });
+  return result;
 }
 
 /**

@@ -161,6 +161,25 @@ describe('two devices', () => {
     expect(remote.writes - w0).toBe(3); // p2 + days + meta
   });
 
+  it('different settings changed on two devices both survive', async () => {
+    const remote = new FakeRemote();
+    let A = device('A', {});
+    let B = device('B', {});
+    A = await sync(remote, A, 10);
+    B = await sync(remote, B, 20);
+    // daily goal on A, then (before A's change arrives) another level on B
+    A = { ...A, settings: { ...A.settings, dailyGoal: 500 }, settingsTimes: { ...A.settingsTimes, dailyGoal: 1000 }, settingsUpdated: 1000, dirty: ['settings'] };
+    B = { ...B, settings: { ...B.settings, currentLevel: 7 }, settingsTimes: { ...B.settingsTimes, currentLevel: 2000 }, settingsUpdated: 2000, dirty: ['settings'] };
+    A = await sync(remote, A, 3000);
+    B = await sync(remote, B, 3100);
+    A = await sync(remote, A, 3200);
+    for (const d of [A, B]) expect(d.settings).toMatchObject({ dailyGoal: 500, currentLevel: 7 });
+    // and nothing is left to send
+    const before = remote.docs.get('settings')!.data;
+    B = await sync(remote, { ...B, dirty: ['settings'] }, 4000);
+    A = await sync(remote, { ...A, dirty: ['settings'] }, 4100);
+    expect(remote.docs.get('settings')!.data).toBe(before);
+  });
   it('newer settings win', async () => {
     const remote = new FakeRemote();
     let A = device('A', { settings: { ...DEFAULT_SETTINGS, dailyGoal: 500 }, settingsUpdated: 1000 });
@@ -168,7 +187,7 @@ describe('two devices', () => {
     A = await sync(remote, A, 1100);
     B = await sync(remote, B, 1200);
     expect(B.settings.dailyGoal).toBe(500);
-    B = { ...B, settings: { ...B.settings, mode: 'text' }, settingsUpdated: 2000, dirty: ['settings'] };
+    B = { ...B, settings: { ...B.settings, mode: 'text' }, settingsTimes: { ...B.settingsTimes, mode: 2000 }, settingsUpdated: 2000, dirty: ['settings'] };
     B = await sync(remote, B, 2100);
     A = await sync(remote, A, 2200);
     expect(A.settings.mode).toBe('text');

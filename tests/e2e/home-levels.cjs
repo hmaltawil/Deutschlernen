@@ -48,7 +48,7 @@ const ok = (c, m) => (console.log(`${c ? 'PASS' : 'FAIL'}  ${m}`), c || failed++
       await page.keyboard.press(String((wrong.includes(i) ? (right + 1) % 4 : right) + 1));
       await page.waitForSelector('.feedback');
       await page.waitForTimeout(380);
-      await page.click('.next-bar button');
+      await page.click('.next-bar .primary');
     }
     return seen;
   };

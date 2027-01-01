@@ -3,9 +3,10 @@ import { checkAnswer, checkDictation, DICT_WORD, onTrack, type DictationResult, 
 import { nextInSet, setProgress, setRefs } from '../lib/collections';
 import { getItems, loadLevel, sentenceId, tatoebaUrl, type Item } from '../lib/deck';
 import { pointsFor } from '../lib/scoring';
-import { choices, currentLevel, makeCards, pickNew, pickReviews, requeue, type Card, type Mode, type RoundKind } from '../lib/session';
-import { DAY, mastery, type Progress } from '../lib/srs';
+import { choices, currentLevel, makeCards, pickNew, pickReviews, requeue, reviewedToday, reviewLimits, type Card, type Mode, type RoundKind } from '../lib/session';
+import { daysUntilDue, mastery, type Progress } from '../lib/srs';
 import { piper, play, preload, stop, plannedSource, type Source } from '../lib/audio';
+import { playSfx, SFX_MS } from '../lib/audio/sfx';
 import { VOICES, type Settings } from '../lib/settings';
 import { useStore } from '../store';
 import { go } from '../router';
@@ -13,12 +14,14 @@ import { IconCheck, IconPlay, IconStar, IconVolume, IconX } from './Icons';
 import { Ring } from './Ring';
 import { syncSoon } from '../lib/sync/engine';
 import { applyUpdateIfReady, ensureLevelSaved } from '../lib/offline';
-import { loadWords } from '../lib/words';
+import { loadWords, type WordInfo } from '../lib/words';
 import { count } from '../lib/text';
 import { favoriteRefs, oftenMissed } from '../lib/lists';
 import { withoutHidden } from '../lib/hidden';
 import { HideMenu } from './HideMenu';
 import { WordBox } from './WordBox';
+import { ExplainBox } from './ExplainBox';
+import { TapText, TapWord, WordPopover, type Tapped } from './WordTap';
 
 interface Outcome {
   points: number;
@@ -91,12 +94,20 @@ export function Play({ kind, level, set }: { kind: RoundKind; level?: number; se
       const hidden = store.hiddenIds;
       const refs = set ? await setRefs(set) : null;
       const pool = withoutHidden(refs ? setProgress(refs, prog) : prog.values(), hidden).filter((p) => !level || p.lv === level);
-      const reviews = pickReviews(pool, now, settings.roundSize, kind);
-      const reviewItems = await getItems(reviews);
+      const due = pickReviews(pool, now, settings.roundSize, kind);
+      // Play mixes reviews with new sentences: limits keep a pile of reviews from filling every round
+      const limits =
+        kind === 'mixed'
+          ? reviewLimits(settings.roundSize, settings.reviewsPerRound, settings.reviewsPerDay, reviewedToday(prog.values(), now))
+          : { round: due.length, fill: due.length };
+      let reviewItems = await getItems(due.slice(0, limits.round));
       const need = kind === 'review' ? 0 : settings.roundSize - reviewItems.length;
       const from = level ?? currentLevel(store.donePerLevel, manifest.levels, settings.currentLevel);
       const skip = { has: (id: number) => prog.has(id) || hidden.has(id) };
       const fresh = need <= 0 ? [] : refs ? await getItems(nextInSet(refs, skip, need)) : await pickNew(skip, need, from, level ?? manifest.levels.length, loadLevel);
+      // no new sentences left to fill the round: more reviews instead
+      const more = due.slice(limits.round, Math.min(limits.fill, settings.roundSize - fresh.length));
+      if (more.length) reviewItems = [...reviewItems, ...(await getItems(more))];
       if (cancelled) return;
       if (set) store.startSet(set);
       else store.pinLevels([...new Set(fresh.map((x) => x.lv))], true); // levels you play show on Home
@@ -168,8 +179,11 @@ export function Play({ kind, level, set }: { kind: RoundKind; level?: number; se
   const onNext = useCallback(() => {
     stop();
     if (nextIdx >= 0) setIdx(nextIdx);
-    else setPhase('done');
-  }, [nextIdx]);
+    else {
+      if (settings.sounds) playSfx('done');
+      setPhase('done');
+    }
+  }, [nextIdx, settings.sounds]);
 
   if (phase === 'loading') return <div className="spinner" aria-label="Loading" />;
   if (phase === 'error') return <div className="card">Could not load sentences: {err}</div>;
@@ -269,6 +283,7 @@ export function Play({ kind, level, set }: { kind: RoundKind; level?: number; se
         onNext={onNext}
         isLast={nextIdx < 0}
         stage={store.progress.get(card.item.id)?.stage ?? 0}
+        wasKnown={!!store.progress.get(card.item.id)?.known}
         fav={store.favoriteIds.has(card.item.id)}
         onFav={() => store.toggleFavorite(card.item.id, card.item.lv)}
         hidden={store.hiddenIds.has(card.item.id)}
@@ -294,20 +309,37 @@ function Masked({ text }: { text: string }) {
   return <>{parts}</>;
 }
 
+const TAP_HINT = 'luecke-tap-hint';
+function tapHintSeen(): boolean {
+  try {
+    return localStorage.getItem(TAP_HINT) === '1';
+  } catch {
+    return true;
+  }
+}
+function markTapHintSeen() {
+  try {
+    localStorage.setItem(TAP_HINT, '1');
+  } catch {
+    /* private mode: the hint just stays */
+  }
+}
+
 /** The sentence after a dictation: words you got right as usual, missed ones in red. */
-function DictSentence({ text, words }: { text: string; words: DictWord[] }) {
+function DictSentence({ text, words, onTap }: { text: string; words: DictWord[]; onTap(word: string, start: number, el: HTMLElement): void }) {
   const parts: JSX.Element[] = [];
   let last = 0;
   let k = 0;
   for (const m of text.matchAll(DICT_WORD)) {
-    if (m.index! > last) parts.push(<span key={`s${last}`}>{text.slice(last, m.index)}</span>);
+    const at = m.index!;
+    if (at > last) parts.push(<span key={`s${last}`}>{text.slice(last, at)}</span>);
     parts.push(
-      <span key={m.index} className={words[k]?.ok ? 'dict-ok' : 'dict-bad'}>
+      <TapWord key={at} className={words[k]?.ok ? 'dict-ok' : 'dict-bad'} onTap={(el) => onTap(m[0], at, el)}>
         {m[0]}
-      </span>,
+      </TapWord>,
     );
     k++;
-    last = m.index! + m[0].length;
+    last = at + m[0].length;
   }
   if (last < text.length) parts.push(<span key={`s${last}`}>{text.slice(last)}</span>);
   return <>{parts}</>;
@@ -326,9 +358,8 @@ function sourceLabel(src: Source | null, item: Item, voice: string) {
   return null;
 }
 
-function nextReviewText(p: Progress | null): string {
-  if (!p) return '';
-  const days = Math.round((p.due - p.last) / DAY);
+function nextReviewText(p: Progress): string {
+  const days = daysUntilDue(p, p.last);
   if (days <= 0) return 'You’ll see it again soon.';
   return `Next review in ${days} day${days === 1 ? '' : 's'}.`;
 }
@@ -339,6 +370,8 @@ interface CardProps {
   settings: Settings;
   isLast: boolean;
   stage: number;
+  /** marked "known" on an earlier day (it can still come up in Favourites) */
+  wasKnown: boolean;
   onAnswer(correct: boolean, given: string, hint: boolean, usedMode: Mode): Outcome;
   /** mark as known (or undo); resolves with the record from before the change */
   onKnown(known: boolean, restore: Progress | null): Promise<Progress | null>;
@@ -351,7 +384,7 @@ interface CardProps {
   onHide(items: Item[], on: boolean, word?: string): void;
 }
 
-function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onNext, fav, onFav, hidden, onHide }: CardProps) {
+function ClozeCard({ card, mode, settings, isLast, stage, wasKnown, onAnswer, onKnown, onNext, fav, onFav, hidden, onHide }: CardProps) {
   const { item } = card;
   const [startStage] = useState(stage);
   const [given, setGiven] = useState('');
@@ -370,7 +403,8 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
   const nextRef = useRef<HTMLButtonElement>(null);
   const answeredAt = useRef(0);
   const answered = verdict !== null;
-  const [known, setKnown] = useState(false);
+  const [known, setKnown] = useState(wasKnown);
+  const [startKnown] = useState(wasKnown);
   const [beforeKnown, setBeforeKnown] = useState<Progress | null>(null);
   const answerSaved = useRef<Promise<unknown> | null>(null);
   const [saveError, setSaveError] = useState(false);
@@ -380,6 +414,7 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
   const toggleKnown = useCallback(async () => {
     if (knownBusy.current) return;
     knownBusy.current = true;
+    nextRef.current?.focus({ preventScroll: true }); // Enter goes on, it doesn't undo this
     try {
       await answerSaved.current; // keep the order: the answer is stored before the "known" mark
       if (!known) {
@@ -402,6 +437,30 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
   // Choose/Type: hearing the sentence before answering gives the missing word away (setting)
   const canHear = answered || mode === 'listen' || dictation || settings.audioBeforeAnswer;
   const strict = settings.strictUmlauts;
+
+  // tap a word of the sentence (or, after answering, one of the choices) to see its meaning
+  const cardRef = useRef<HTMLFormElement>(null);
+  const [tapped, setTapped] = useState<Tapped | null>(null);
+  const [tapHint, setTapHint] = useState(() => !tapHintSeen());
+  const closeWord = useCallback(() => setTapped(null), []);
+  const show = (t: Tapped) => {
+    setTapped((cur) => (cur?.el === t.el ? null : t)); // the same word again closes it
+    if (tapHint) {
+      setTapHint(false);
+      markTapHintSeen();
+    }
+  };
+  const tapWord = (word: string, start: number, el: HTMLElement) =>
+    show({ word, el, ctx: { de: item.de, en: item.en, start, hidden: answered ? undefined : item.c[0] }, meaningOnly: !!item.sid && !answered });
+  // the missing word: the word info made for this very sentence, if there is one
+  const tapAnswer = (el: HTMLElement) =>
+    (item.sid ? Promise.resolve<Record<string, WordInfo>>({}) : loadWords(item.lv))
+      .then((all) => all[String(item.id)], () => undefined)
+      .then((info) => {
+        if (info) show({ word: item.a, el, ctx: {}, info });
+        else tapWord(item.a, item.c[0], el);
+      });
+  useEffect(() => setTapped(null), [answered]);
 
   // "Loop audio": after the sentence ends, play it again after a pause until you go on or stop
   const loopGen = useRef(0);
@@ -472,13 +531,20 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
       if (fromChoice) setChosen(value);
       const used: Mode = mode === 'listen' && revealedEarly ? 'text' : mode;
       // play first, while the tap is fresh (iPhone only lets sound start right after a tap)
-      if (settings.autoplay) speak();
+      if (settings.sounds) playSfx(v === 'correct' ? 'right' : 'wrong');
+      if (settings.autoplay) {
+        if (settings.sounds) {
+          stop();
+          const gen = ++loopGen.current; // (not if it is stopped or hidden meanwhile)
+          setTimeout(() => gen === loopGen.current && speak(), SFX_MS);
+        } else speak();
+      }
       const res = onAnswer(v === 'correct', value, hint || secondChance, used);
       setOutcome(res);
       answerSaved.current = res.saved.catch(() => {});
       res.saved.catch(() => setSaveError(true));
     },
-    [verdict, hidden, item.a, item.de, mode, dictation, revealedEarly, hint, onAnswer, settings.autoplay, settings.secondTry, speak, strict, secondChance],
+    [verdict, hidden, item.a, item.de, mode, dictation, revealedEarly, hint, onAnswer, settings.autoplay, settings.sounds, settings.secondTry, speak, strict, secondChance],
   );
 
   useEffect(() => {
@@ -548,7 +614,9 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
   // (counting letters doesn't work: "m" is three times as wide as "l"). fitBox: as wide as the
   // missing word; otherwise the same size for every word. Either way it grows while you type.
   const gap = answered ? (
-    <span className={`filled ${verdict === 'correct' ? 'ok' : 'bad'}`}>{item.a}</span>
+    <TapWord className={`filled ${verdict === 'correct' ? 'ok' : 'bad'}`} onTap={(el) => tapAnswer(el)}>
+      {item.a}
+    </TapWord>
   ) : typing ? (
     <span className={`blank-wrap${settings.fitBox ? '' : ' same-size'}`}>
       <input
@@ -583,7 +651,7 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
   );
 
   return (
-    <form className="card cloze-card" onSubmit={onSubmitForm} data-id={item.id}>
+    <form ref={cardRef} className="card cloze-card" onSubmit={onSubmitForm} data-id={item.id}>
       <div className="spread">
         <div className="row" style={{ gap: 6 }}>
           {card.retry ? (
@@ -642,15 +710,15 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
       <div className="sentence" lang="de">
         {dictation ? (
           answered && dict ? (
-            <DictSentence text={item.de} words={dict.expected} />
+            <DictSentence text={item.de} words={dict.expected} onTap={tapWord} />
           ) : (
             <Masked text={item.de} />
           )
         ) : (
           <>
-            {revealed ? before : <Masked text={before} />}
+            {revealed ? <TapText text={before} offset={0} onTap={tapWord} /> : <Masked text={before} />}
             {gap}
-            {revealed ? after : <Masked text={after} />}
+            {revealed ? <TapText text={after} offset={item.c[1]} onTap={tapWord} /> : <Masked text={after} />}
           </>
         )}
       </div>
@@ -661,6 +729,7 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
           Base word: <strong lang="de">{item.b}</strong>
         </div>
       )}
+      {tapHint && revealed && <div className="tiny muted tap-hint">Tap any word to see its meaning.</div>}
 
       {(mode === 'listen' || dictation) && !answered && !hidden && (
         <div className="row" style={{ marginTop: 14 }}>
@@ -699,7 +768,7 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
           {opts.map((o, i) => {
             const cls = !answered ? (hidden ? 'dim' : '') : o === item.a ? 'ok' : o === chosen ? 'bad' : 'dim';
             return (
-              <button key={o} type="button" className={`choice ${cls}`} disabled={answered || hidden} onClick={() => submit(o, true)} lang="de">
+              <button key={o} type="button" disabled={hidden && !answered} className={`choice ${cls}`} onClick={(e) => (answered ? show({ word: o, el: e.currentTarget, ctx: {} }) : submit(o, true))} title={answered ? 'Show the meaning' : undefined} lang="de">
                 <span className="kbd">{i + 1}</span>
                 <span className="choice-word">{o}</span>
               </button>
@@ -790,6 +859,7 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
           ) : (
             settings.wordInfo && <WordBox item={item} />
           )}
+          <ExplainBox item={item} />
           {typing && given && verdict !== 'correct' && (
             <div className="small">
               You wrote <span className="struck">{given}</span>
@@ -806,9 +876,11 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
               ))}
             </div>
           )}
-          {outcome && !card.retry && outcome.after && (
+          {outcome && !card.retry && outcome.after && !known && !outcome.after.known && (
             <div className="small muted">
-              {verdict === 'correct' ? (
+              {outcome.before && outcome.after.stage === outcome.before.stage && outcome.after.due === outcome.before.due ? (
+                <>Extra practice: your review schedule stays the same. </>
+              ) : verdict === 'correct' ? (
                 <>
                   Mastery {mastery(outcome.before?.stage ?? 0)}% → <strong>{mastery(outcome.after.stage)}%</strong> ·{' '}
                 </>
@@ -840,32 +912,31 @@ function ClozeCard({ card, mode, settings, isLast, stage, onAnswer, onKnown, onN
               Sentence #{sentenceId(item)} on Tatoeba
             </a>
           </div>
-          {outcome && (
-            <div className="known-row" aria-live="polite">
-              {known ? (
-                <>
-                  <span className="small">
-                    <IconCheck size={16} /> Marked as known — it won’t come back in reviews.
-                  </span>
-                  <button type="button" className="btn ghost" onClick={toggleKnown}>
-                    Undo
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button type="button" className="btn" onClick={toggleKnown} data-testid="known">
-                    <IconCheck size={18} /> I know this <span className="kbd">K</span>
-                  </button>
-                  <span className="tiny muted">Too easy? It won’t come back in reviews.</span>
-                </>
-              )}
-            </div>
-          )}
+          <div className="known-row" aria-live="polite">
+            {known && (
+              <span className="small">
+                <IconCheck size={16} /> Marked as known — it won’t come back in reviews.
+              </span>
+            )}
+          </div>
         </div>
       )}
 
+      {tapped && <WordPopover tapped={tapped} card={cardRef} onClose={closeWord} />}
+
       {(answered || hidden) && (
         <div className="next-bar">
+          {outcome &&
+            !hidden &&
+            (known ? (
+              <button type="button" className="btn big" onClick={toggleKnown} data-testid="unknown">
+                {startKnown ? 'Review again' : 'Undo known'}
+              </button>
+            ) : (
+              <button type="button" className="btn big" onClick={toggleKnown} data-testid="known" title="Too easy? It won’t come back in reviews.">
+                I know this <span className="kbd">K</span>
+              </button>
+            ))}
           <button type="button" ref={nextRef} className="btn primary big" onClick={onNext}>
             {isLast ? 'Finish' : 'Next'} <span className="kbd" style={{ color: 'inherit', borderColor: 'currentColor' }}>Enter</span>
           </button>

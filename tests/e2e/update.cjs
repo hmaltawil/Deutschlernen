@@ -55,7 +55,7 @@ function deploy() {
     await page.keyboard.press('1');
     await page.waitForSelector('.feedback');
     await page.waitForTimeout(400);
-    await page.click('.next-bar button');
+    await page.click('.next-bar .primary');
   };
 
   // 1. update arrives during a round → no reload until you quit

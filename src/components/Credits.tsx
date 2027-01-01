@@ -45,7 +45,13 @@ export function Credits() {
           <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">
             CC BY-SA 4.0
           </a>
-          . The word files of this app are shared under the same licence.
+          . The word files of this app are shared under the same licence. A few hundred meanings (small words, names of
+          countries and the like) were added by hand.
+        </p>
+        <h2>Explanations</h2>
+        <p style={{ margin: 0 }}>
+          The explanations behind the Explain button (Level 10 only, as a trial) were written by AI (Claude). They can
+          contain mistakes.
         </p>
         <h2>Neural voice</h2>
         <p style={{ margin: 0 }}>

@@ -35,7 +35,7 @@ const ok = (c, m) => { console.log(`${c ? 'PASS' : 'FAIL'}  ${m}`); if (!c) fail
   await page.click('[data-testid=known]');
   await page.waitForSelector('text=Marked as known');
   await page.screenshot({ path: path.join(OUT, 'k-card.png') });
-  await page.click('.known-row button:text("Undo")');
+  await page.click('[data-testid=unknown]');
   await page.waitForSelector('[data-testid=known]');
   ok(true, 'Undo brings the button back');
   await page.click('[data-testid=known]');

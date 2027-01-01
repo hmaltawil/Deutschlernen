@@ -1,11 +1,16 @@
 import type { GoalHistory } from './scoring';
-import type { Mode } from './session';
+import type { Mode, RoundReviews } from './session';
 import { DEFAULT_INTERVALS } from './srs';
 
 export type Theme = 'system' | 'light' | 'dark';
+export type TextSize = 'small' | 'normal' | 'large' | 'xlarge';
 
 export interface Settings {
   roundSize: number;
+  /** Play: most reviews in one round ('half' the round, a number, or 0 = no limit) */
+  reviewsPerRound: RoundReviews;
+  /** Play: most reviews in one day (0 = no limit) */
+  reviewsPerDay: number;
   dailyGoal: number;
   /** earlier daily goals, so a goal change doesn't rewrite past streak days (set when the goal changes) */
   goalHistory?: GoalHistory;
@@ -16,6 +21,11 @@ export interface Settings {
   voice: string;
   intervals: number[];
   theme: Theme;
+  /** stronger colours and borders, in light and dark */
+  highContrast: boolean;
+  textSize: TextSize;
+  /** a short sound for right and wrong answers and at the end of a round */
+  sounds: boolean;
   /** download a level's recording bundle when you start playing it */
   autoSaveRecordings: boolean;
   /** the level you chose last; Home and Play continue from here */
@@ -44,6 +54,8 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   roundSize: 10,
+  reviewsPerRound: 'half',
+  reviewsPerDay: 0,
   dailyGoal: 200,
   mode: 'mc',
   showHint: true,
@@ -52,6 +64,9 @@ export const DEFAULT_SETTINGS: Settings = {
   voice: 'de_DE-thorsten-medium',
   intervals: [...DEFAULT_INTERVALS],
   theme: 'system',
+  highContrast: false,
+  textSize: 'normal',
+  sounds: false,
   autoSaveRecordings: true,
   audioBeforeAnswer: false,
   typingColor: false,
@@ -65,11 +80,11 @@ export const DEFAULT_SETTINGS: Settings = {
 
 /**
  * Settings that belong to one device and are never taken from another one: the neural voice (it has to be
- * downloaded on each device), the theme, whether recordings are saved automatically, and the
- * ä/ö/ü/ß buttons (a phone keyboard has these letters, a computer keyboard often not).
+ * downloaded on each device), the look (theme, contrast, text size), sound effects, whether recordings
+ * are saved automatically, and the ä/ö/ü/ß buttons (a phone keyboard has these letters, a computer keyboard often not).
  */
-export const DEVICE_SETTINGS = ['voice', 'theme', 'autoSaveRecordings', 'umlautButtons'] as const satisfies readonly (keyof Settings)[];
-const isDeviceKey = (k: string) => (DEVICE_SETTINGS as readonly string[]).includes(k);
+export const DEVICE_SETTINGS = ['voice', 'theme', 'highContrast', 'textSize', 'sounds', 'autoSaveRecordings', 'umlautButtons'] as const satisfies readonly (keyof Settings)[];
+export const isDeviceKey = (k: string) => (DEVICE_SETTINGS as readonly string[]).includes(k);
 
 /** Only the device-only settings. */
 export function deviceSettings(s: Partial<Settings>): Partial<Settings> {

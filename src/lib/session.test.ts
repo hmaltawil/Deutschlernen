@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Item } from './deck';
-import { choices, currentLevel, makeCards, pickNew, pickReviews, requeue } from './session';
+import { choices, currentLevel, makeCards, pickNew, pickReviews, requeue, reviewedToday, reviewLimits } from './session';
 import { newProgress } from './srs';
 
 const item = (id: number, lv = 1): Item => ({
@@ -12,12 +12,26 @@ describe('session', () => {
   it('takes due reviews first, oldest first, up to round size', () => {
     const prog = [
       { ...newProgress(1, 1, T), due: T - 10 },
-      { ...newProgress(2, 1, T), due: T + 999 },
+      { ...newProgress(2, 1, T), due: T + 2 * 86_400_000 },
       { ...newProgress(3, 1, T), due: T - 50 },
     ];
     expect(pickReviews(prog, T, 10, 'mixed').map((p) => p.id)).toEqual([3, 1]);
     expect(pickReviews(prog, T, 1, 'review').map((p) => p.id)).toEqual([3]);
     expect(pickReviews(prog, T, 10, 'new')).toEqual([]);
+  });
+  it('limits reviews in a Play round, per round and per day', () => {
+    expect(reviewLimits(10, 'half', 0, 99)).toEqual({ round: 5, fill: 10 });
+    expect(reviewLimits(5, 'half', 0, 0)).toEqual({ round: 3, fill: 5 });
+    expect(reviewLimits(10, 3, 0, 0)).toEqual({ round: 3, fill: 10 });
+    expect(reviewLimits(10, 0, 0, 0)).toEqual({ round: 10, fill: 10 });
+    expect(reviewLimits(10, 15, 0, 0)).toEqual({ round: 10, fill: 10 });
+    expect(reviewLimits(10, 'half', 20, 18)).toEqual({ round: 2, fill: 2 });
+    expect(reviewLimits(10, 0, 20, 25)).toEqual({ round: 0, fill: 0 });
+  });
+  it('counts the sentences reviewed today', () => {
+    const now = new Date(2026, 10, 4, 12).getTime();
+    const old = newProgress(1, 1, now - 3 * 86_400_000);
+    expect(reviewedToday([old, { ...old, id: 2, last: now - 1000 }, newProgress(3, 1, now)], now)).toBe(1);
   });
   it('picks unplayed new items walking up levels', async () => {
     const levels: Record<number, Item[]> = { 1: [item(1), item(2)], 2: [item(3, 2), item(4, 2)] };

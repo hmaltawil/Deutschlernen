@@ -34,7 +34,7 @@ export default defineConfig({
         // Recordings are not cached here: they are saved per level as bundles (src/lib/audio/recordings.ts).
         globPatterns: ['**/*.{js,css,html,svg,png,json,webmanifest}'],
         globIgnores: ['tts/**', 'audio/**'],
-        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
         // take control on the very first visit, so going offline right away still works
